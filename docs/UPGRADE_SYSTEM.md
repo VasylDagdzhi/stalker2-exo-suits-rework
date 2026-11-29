@@ -86,7 +86,10 @@ label) instead of a `Composite`, or the line is grey and has no unit.
 
 - A technician installs a node only if it is in their `Upgrades` list with `Enabled = true` — DATA.
 - Vanilla lists grow by tier: Linza 157 → Konder 483 → Semenyc 998 → Harpia 1311 — DATA.
-- OXA replaces 15 lists; our additions append with `[*]` in `zzzz_MRG_Technicians.cfg`, which loads after OXA's `NPCPrototypes_OXA.cfg` — DATA.
+- OXA replaces 15 lists (`{bskipref}`, Harpia 1276 entries); our additions append with `[*]` in `zzzz_MRG_Technicians.cfg`, which loads after OXA's `NPCPrototypes_OXA.cfg` — GAME (servos, belt slots installed at Harpia, 2026-11-20).
+- **Only ONE file may append to a given technician.** Two files that each append with `[*]` overwrite each other: both land on the slot right after OXA's last entry, and the later file wins. Seen 2026-11-20: the belt's tech file and our servo file both appended to Harpia → belt refused; merged into one block per technician → user confirmed it works — GAME.
+  - So every technician addition (exo, belt, M134, M200, …) goes into the single generated `zzzz_MRG_Technicians.cfg` (DLC technicians: `zzzz_MRG_BeltTech_DLC1.cfg`), and mods that ship their own technician patch get it removed from their pak (belt `zz_AB_Tech*.cfg`, minigun's NPCPrototypes file).
+  - Verified 2026-11-29: no other mod pak patches a technician (OXA, MergedFix, MutWave's NPC file has only story NPCs); Harpia's block = 204 appended SIDs, all defined, no duplicates with OXA, nothing lost from the pre-exo block.
 - Quests add nodes at runtime with `AddTechnicianSkillOrUpgrade` (vanilla uses it only for Faust) — DATA.
 - `ThreshHoldItemCondition = 0.8` on every vanilla technician; refusal reason for low durability is a separate message (`TechnicianCantUpgradeItemDurabilityTooLow`) — DATA.
 - Refusal messages in the engine (`EUpgradeTooltipTechnicianProblem`): `TechnicianCantUpgradeItem` ("Технік не може покращити цей предмет"), `…DurabilityTooLow`, `…NotEnoughMoney` — DATA.
