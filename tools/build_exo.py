@@ -209,10 +209,14 @@ def weff(kg):
         lab = f'MRG_suitw_{key}'
         sign = '+' if kg > 0 else '-'
         num = ('%g' % abs(kg)).replace('.', ',')
-        KEYS_OUT[f'sid_effects_{lab}_name'] = [f'Вага костюма {sign}{num} кг', f'Suit weight {sign}{num} kg']
+        ua, pos = f'Вага костюма {sign}{num} кг', ('Negative' if kg > 0 else 'Positive')
+        # TEMPORARY label diagnosis (2026-11-29): the engine shows "Вага костюма +8 кг" as "+8 -кг". One variant per value:
+        #   8 kg (Steel inserts): no plus sign; 5 kg (Side plates): no space before the unit; 1.5 kg (Aramid): green.
+        ua, pos = {8: ('Вага костюма 8 кг', pos), 5: ('Вага костюма 5кг', pos), 1.5: ('Вага костюма +1,5 кг', 'Positive')}.get(kg, (ua, pos))
+        KEYS_OUT[f'sid_effects_{lab}_name'] = [ua, f'Suit weight {sign}{num} kg']
         WEFF[sid] = (f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_reductionWeight}}\n'
                      f'   SID = {sid}\n   ValueMin = {v}\n   ValueMax = {v}\n   LocalizationSID = {lab}\n   ShowUpgradeEffectValue = false\n'
-                     f'   Positive = EBeneficial::{"Negative" if kg > 0 else "Positive"}\nstruct.end\n\n')
+                     f'   Positive = EBeneficial::{pos}\nstruct.end\n\n')
         # (2026-11-29) a Composite wrapper around it LOST the weight (suit stayed 30 kg) and still showed "+8 -кг":
         # ArmorItemWeight must sit directly in the upgrade's effect list. Reverted per user.
     return sid
