@@ -12,6 +12,7 @@ PZ_REF = {'Strike': 'Exoskeleton_Neutral_Armor_protectionPhysical', 'Fire': 'Exo
           'Rad': 'Exoskeleton_Neutral_Armor_protectionRadiation', 'Psy': 'Exoskeleton_Neutral_Armor_ProtectionPSY',
           'Dur': 'Exoskeleton_Neutral_Armor_wearing4', 'Stam': 'Exoskeleton_Neutral_Armor_regenerationStamina'}
 _PZ_DONE = set()
+PZ_NOBLOCK = f'{PZ}_MRG_RadContainer_5'     # defined, but no longer in the Panzer's list -> can never be installed
 
 
 def pz_set(rec, key, val):
@@ -90,6 +91,17 @@ for s_, part, t, row, lab, gives, kg, req, fd, why in PZ_NEW:
         body = (f'   Text = {tkey}_name\n   Hint = {tkey}_description\n   UpgradeTargetPart = EUpgradeTargetPartType::{part}\n'
                 f'   HorizontalPosition = {t - 1}\n   VerticalPosition = EUpgradeVerticalPosition::{row}\n   BaseCost = {cost}\n'
                 '   EffectPrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {e}\n' for i, e in enumerate(effs)) + '   struct.end\n')
+        # a patch replaces list entries by index but never removes one: vanilla entries past the end of our list survive
+        # (found in game: Ti skeleton kept vanilla's 2nd requirement, the tier-3 combo linings kept their either/or block).
+        # So requirement lists are padded with our last entry, and vanilla blocks are pointed at a never-installed SID.
+        vr = vrec(UB, sid) or ''
+        vreq, vblk = lst(vr, 'RequiredUpgradePrototypeSIDs'), lst(vr, 'BlockingUpgradePrototypeSIDs')
+        if reqs and len(vreq) > len(reqs):
+            reqs = reqs + [reqs[-1]] * (len(vreq) - len(reqs))
+            lns = [lines_for(row)] * len(reqs)
+        if vblk:
+            body += '   BlockingUpgradePrototypeSIDs : struct.begin {bskipref}\n' + ''.join(
+                f'      [{i}] = {PZ_NOBLOCK}\n' for i in range(len(vblk))) + '   struct.end\n'
         if reqs:
             body += '   RequiredUpgradePrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {x}\n' for i, x in enumerate(reqs)) + '   struct.end\n'
         if d.get('RequiredUpgradePrototypeSIDs') and not reqs:

@@ -377,3 +377,14 @@ They refkey the Еколог (`Anomaly_Scientific_Armor`) and override a few lis
 ### Bleeding and health effects
 - Bleeding: `DegenBleeding`, artifact values 0.5–4; tooltip `general_protectionBleed`.
 - Health regeneration: `RegenHealth`. The Heart of Chornobyl artifact gives 10; the auto-injector uses 1.
+
+## Patches never remove list entries (found in game 2026-11-29)
+
+A `{bpatch}` list with `{bskipref}` replaces entries **by index** but does not drop vanilla entries past the end of the
+new list, and an empty list clears nothing. Re-used vanilla nodes therefore keep hidden leftovers:
+
+- Panzer Ti skeleton kept vanilla's 2nd requirement (Nomex) after we wrote one requirement.
+- The tier-3 combo linings kept their vanilla either/or block although an older file "cleared" it with an empty list.
+
+Rules: pad requirement lists to the vanilla length by repeating the last entry; point vanilla blocks at a SID that is
+defined but never in the suit's list (`*_MRG_RadContainer_5`); always read the vanilla record (`vrec`) when re-using a node.
