@@ -210,21 +210,11 @@ def weff(kg):
         sign = '+' if kg > 0 else '-'
         num = ('%g' % abs(kg)).replace('.', ',')
         KEYS_OUT[f'sid_effects_{lab}_name'] = [f'Вага костюма {sign}{num} кг', f'Suit weight {sign}{num} kg']
-        # The tooltip line of an ArmorItemWeight effect is formatted by the engine as a reduction: our label
-        # "Вага костюма +8 кг" came out as "Вага костюма +8 -кг" (game 2026-11-29). So the real effect (<sid>_W) is
-        # hidden and the visible line is a Composite (prints just its label, no unit/sign added) that applies it.
-        # [1] overwrites the PenaltyLessWeight child inherited from the composite's refkey with a hidden zero.
-        WEFF[sid] = (f'{sid}_W : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_reductionWeight}}\n'
-                     f'   SID = {sid}_W\n   ValueMin = {v}\n   ValueMax = {v}\n   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\nstruct.end\n\n'
-                     f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_carryingCapacity}}\n'
+        WEFF[sid] = (f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_reductionWeight}}\n'
                      f'   SID = {sid}\n   ValueMin = {v}\n   ValueMax = {v}\n   LocalizationSID = {lab}\n   ShowUpgradeEffectValue = false\n'
-                     f'   Positive = EBeneficial::{"Negative" if kg > 0 else "Positive"}\n'
-                     f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n      [0] = {sid}_W\n      [1] = MRG_ZeroEffect\n   struct.end\n'
-                     'struct.end\n\n')
-        if 'MRG_ZeroEffect' not in WEFF:
-            WEFF['MRG_ZeroEffect'] = ('MRG_ZeroEffect : struct.begin {refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_PenaltyLessWeight}\n'
-                                      '   SID = MRG_ZeroEffect\n   ValueMin = 0\n   ValueMax = 0\n   LocalizationSID = Empty\n'
-                                      '   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\nstruct.end\n\n')
+                     f'   Positive = EBeneficial::{"Negative" if kg > 0 else "Positive"}\nstruct.end\n\n')
+        # (2026-11-29) a Composite wrapper around it LOST the weight (suit stayed 30 kg) and still showed "+8 -кг":
+        # ArmorItemWeight must sit directly in the upgrade's effect list. Reverted per user.
     return sid
 
 
