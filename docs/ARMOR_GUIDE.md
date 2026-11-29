@@ -388,3 +388,9 @@ new list, and an empty list clears nothing. Re-used vanilla nodes therefore keep
 
 Rules: pad requirement lists to the vanilla length by repeating the last entry; point vanilla blocks at a SID that is
 defined but never in the suit's list (`*_MRG_RadContainer_5`); always read the vanilla record (`vrec`) when re-using a node.
+
+The same applies to `EffectPrototypeSIDs`: the Panzer back frame kept vanilla's hidden `reductionWeight5`. Effect lists of
+re-used vanilla nodes are padded with `MRG_NoEffect` (hidden, value 0).
+
+**Open re-test (2026-11-29):** whether `ArmorItemWeight` can add weight. Temporary `WTEST` in `build_panzer.py`: Panzer
+Steel inserts = `+8` (plain), Nomex = `+10.0%`, Aramid = carry-limit penalty (reference).

@@ -13,6 +13,11 @@ PZ_REF = {'Strike': 'Exoskeleton_Neutral_Armor_protectionPhysical', 'Fire': 'Exo
           'Dur': 'Exoskeleton_Neutral_Armor_wearing4', 'Stam': 'Exoskeleton_Neutral_Armor_regenerationStamina'}
 _PZ_DONE = set()
 PZ_NOBLOCK = f'{PZ}_MRG_RadContainer_5'     # defined, but no longer in the Panzer's list -> can never be installed
+# TEMPORARY (2026-11-29): clean re-test of whether ArmorItemWeight can ADD suit weight. One variant per tier-1 node; install
+# one, read the suit weight, undo (G). Aramid backer keeps the carry-limit penalty as the reference. Set WTEST = {} to end it.
+WTEST = {'EXOprotectionPhysical_Left_1_1': 'MRG_WTest_Plus8kg', 'protectionThermal_Left_1_2': 'MRG_WTest_Plus10pct'}
+simple('MRG_WTest_Plus8kg', 'Exoskeleton_Neutral_Armor_reductionWeight', '8', '   Positive = EBeneficial::Negative\n')
+simple('MRG_WTest_Plus10pct', 'Exoskeleton_Neutral_Armor_reductionWeight', '10.0%', '   Positive = EBeneficial::Negative\n')
 
 
 def pz_set(rec, key, val):
@@ -66,6 +71,8 @@ PZ_SIDS, PZ_NEWSIDS = [], []
 for s_, part, t, row, lab, gives, kg, req, fd, why in PZ_NEW:
     sid = f'{PZ}_{s_}'
     effs = [pz_eff(g) for g in gives] + ([weff(kg)] if kg else [])
+    if s_ in WTEST:                                              # TEMPORARY suit-weight re-test (see WTEST)
+        effs = [pz_eff(g) for g in gives] + [WTEST[s_]]
     reqs = [f'{PZ}_{r}' for r in req]
     items = [f'Blueprint_{PZ}_Upgrade_{fd}'] if fd else []
     cost = TIER_COST[t - 1]
@@ -96,6 +103,16 @@ for s_, part, t, row, lab, gives, kg, req, fd, why in PZ_NEW:
         # So requirement lists are padded with our last entry, and vanilla blocks are pointed at a never-installed SID.
         vr = vrec(UB, sid) or ''
         vreq, vblk = lst(vr, 'RequiredUpgradePrototypeSIDs'), lst(vr, 'BlockingUpgradePrototypeSIDs')
+        veff = lst(vr, 'EffectPrototypeSIDs')
+        if len(veff) > len(effs):                                # overwrite leftover vanilla effects with a hidden zero
+            if 'MRG_NoEffect' not in _PZ_DONE:
+                simple('MRG_NoEffect', 'Exoskeleton_Neutral_Armor_reductionWeight', '0',
+                       '   LocalizationSID = Empty\n   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\n')
+                _PZ_DONE.add('MRG_NoEffect')
+            effs = effs + ['MRG_NoEffect'] * (len(veff) - len(effs))
+            body = re.sub(r'   EffectPrototypeSIDs : struct\.begin \{bskipref\}\n.*?   struct\.end\n',
+                          lambda _: '   EffectPrototypeSIDs : struct.begin {bskipref}\n' + ''.join(
+                              f'      [{i}] = {e}\n' for i, e in enumerate(effs)) + '   struct.end\n', body, count=1, flags=re.S)
         if reqs and len(vreq) > len(reqs):
             reqs = reqs + [reqs[-1]] * (len(vreq) - len(reqs))
             lns = [lines_for(row)] * len(reqs)
