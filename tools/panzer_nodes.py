@@ -57,6 +57,6 @@ NEW = [
   'Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster.'),
  ('MRG_HipActuators', 'PistolGrip', 2, 'Top', 'Hip actuators', ['Cap+10kg'], 0, ['MRG_HipPack'], None,
   'Powered hip joints that take the belt load off the wearer.'),
- ('MRG_AutoInjector', 'PistolGrip', 2, 'Down', 'Auto-injector', ['Health regen'], 0, ['MRG_Hemostatic'], 4,
+ ('MRG_AutoInjector', 'PistolGrip', 2, 'Down', 'Auto-injector', ['Health regen'], 0, ['MRG_Hemostatic'], None,
   'Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration.'),
 ]
