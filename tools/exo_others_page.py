@@ -165,9 +165,9 @@ def main():
     page = CSS + f'''
 <main>
   <header class="intro">
-    <span class="eyebrow">Exoskeleton rework · review before build</span>
+    <span class="eyebrow">Exoskeleton rework · built 2026-11-29, in testing</span>
     <h1>All ten exoskeletons, rebuilt like the Panzer</h1>
-    <p>Each suit gets the Panzer's four columns: chest plates, outer shell and NBC, power and frame, belt and life support. The modules column stays as it is. Nothing is installed until you approve this.</p>
+    <p>Each suit gets the Panzer's four columns: chest plates, outer shell and NBC, power and frame, belt and life support. The modules column stays as it is. Installed on 2026-11-29 and waiting for in-game testing.</p>
   </header>
   <div class="rules">
     <div class="rule"><span class="eyebrow">Protection</span><h3>Same material, same protection</h3>

@@ -131,3 +131,15 @@ line shows as green "Збільшення максимальної ваги 10" 
 - Movement speed from suit durability (no provider reads armor durability).
 - Protection that decays per type (one global `ArmorDurabilityParamsCoef`).
 - Built-in radiation-protected artifact slots (parked until the equipment-slot work).
+
+## 9. Building trees for several suits (v3, 2026-11-29)
+
+- `tools/build_trees.py` builds every exo from one role list (`panzer_nodes.NEW`, + `GEN3` for the «Штурм»), with per-suit
+  numbers from `tools/exo_plan.py` (same material = same absolute protection, as % of each suit's base).
+- A vanilla node with prerequisites cannot fill a role without any: a patch cannot clear vanilla requirements. The planner
+  skips such matches (the node fills the tier-2 role of its layer, or leaves the tree).
+- A new node gets an `MRG_` name when its role name is vanilla-style: a vanilla record of that name can exist outside the
+  suit's tree and the two merge (found on the Loners' exo: a stray vanilla block and blueprint appeared).
+- Base protection of a suit is changed by a `{bpatch}` `Protection` block on the item (Varta battle exo, «Штурм»);
+  `BaseDurability` likewise. `AddSprintEffect` on the item's own effect list = sprint built in (untested).
+- `tools/build_verify.sh`: build + effective model + grid/requirement checks + technician coverage in one run.

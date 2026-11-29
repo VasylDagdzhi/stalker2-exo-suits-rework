@@ -15,54 +15,6 @@
   "Збільшення максимальної ваги +15 кг",
   "Max carry weight +15 kg"
  ],
- "sid_effects_MRG_suitw_p8_name": [
-  "Вага костюма +8 кг",
-  "Suit weight +8 kg"
- ],
- "sid_effects_MRG_suitw_m2_name": [
-  "Вага костюма -2 кг",
-  "Suit weight -2 kg"
- ],
- "sid_effects_MRG_suitw_m3_name": [
-  "Вага костюма -3 кг",
-  "Suit weight -3 kg"
- ],
- "sid_effects_MRG_suitw_p4_name": [
-  "Вага костюма +4 кг",
-  "Suit weight +4 kg"
- ],
- "sid_effects_MRG_suitw_p0_5_name": [
-  "Вага костюма +0,5 кг",
-  "Suit weight +0,5 kg"
- ],
- "sid_effects_MRG_suitw_p1_name": [
-  "Вага костюма +1 кг",
-  "Suit weight +1 kg"
- ],
- "sid_effects_MRG_suitw_p1_5_name": [
-  "Вага костюма +1,5 кг",
-  "Suit weight +1,5 kg"
- ],
- "sid_effects_MRG_suitw_p3_name": [
-  "Вага костюма +3 кг",
-  "Suit weight +3 kg"
- ],
- "sid_effects_MRG_suitw_p2_name": [
-  "Вага костюма +2 кг",
-  "Suit weight +2 kg"
- ],
- "sid_effects_MRG_suitw_m4_name": [
-  "Вага костюма -4 кг",
-  "Suit weight -4 kg"
- ],
- "sid_effects_MRG_suitw_p10_name": [
-  "Вага костюма +10 кг",
-  "Suit weight +10 kg"
- ],
- "sid_effects_MRG_suitw_p5_name": [
-  "Вага костюма +5 кг",
-  "Suit weight +5 kg"
- ],
  "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_1_1_name": [
   "Сталеві вставки",
   "Steel inserts"
@@ -100,8 +52,8 @@
   "Ceramic face"
  ],
  "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_3_1_description": [
-  "Лицьовий шар із карбіду бору (клас NIJ IV: тримає бронебійну .30-06 M2). Броня сягає межі: гвинтівкові кулі, навіть бронебійні, зупиняються на плиті.",
-  "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+  "Лицьовий шар із карбіду бору (клас NIJ IV: тримає бронебійну .30-06 M2). На добротному костюмі гвинтівкові кулі, навіть бронебійні, зупиняються на плиті.",
+  "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). On a good suit underneath rifle rounds, AP included, stop at the plate."
  ],
  "sid_upgrades_MRG_Pz_reductionWeight_Left_2_2_name": [
   "Карбонові кожухи",
@@ -167,10 +119,6 @@
   "Військова композитна оболонка проти вогню і хімії.",
   "Military fire-and-chemical composite outer shell."
  ],
- "sid_effects_MRG_suitw_p2_5_name": [
-  "Вага костюма +2,5 кг",
-  "Suit weight +2,5 kg"
- ],
  "sid_upgrades_MRG_Pz_MRG_Rebreather_name": [
   "Ребризер",
   "Rebreather"
@@ -187,10 +135,6 @@
   "Композитний хімзахисний шар зі струмопровідною основою.",
   "Conductive chemical-barrier composite."
  ],
- "sid_effects_MRG_carry_10kg_name": [
-  "Збільшення максимальної ваги +10 кг",
-  "Max carry weight +10 kg"
- ],
  "sid_upgrades_MRG_Pz_EXOregenerationStamina_Right_1_1_name": [
   "Енергоблок",
   "Power cell"
@@ -206,10 +150,6 @@
  "sid_upgrades_MRG_Pz_protectionRadiation_Left_1_2_description": [
   "Свинцево-полімерний щит над тазом і тулубом, що береже кістковий мозок. Носимий свинець слабко тримає жорстке гамма, тож приріст помірний.",
   "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
- ],
- "sid_effects_MRG_carry_25kg_name": [
-  "Збільшення максимальної ваги +25 кг",
-  "Max carry weight +25 kg"
  ],
  "sid_upgrades_MRG_Pz_Backpack_Right_2_1_name": [
   "Вантажна рама",
@@ -243,10 +183,6 @@
   "Титановий хребет і шарніри: міцніший каркас дає приводам працювати з більшим навантаженням.",
   "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
  ],
- "sid_effects_MRG_carry_20kg_name": [
-  "Збільшення максимальної ваги +20 кг",
-  "Max carry weight +20 kg"
- ],
  "sid_upgrades_MRG_Pz_MRG_HeavyDrives_name": [
   "Потужні приводи",
   "Heavy drives"
@@ -254,14 +190,6 @@
  "sid_upgrades_MRG_Pz_MRG_HeavyDrives_description": [
   "Високомоментні приводи стегон і колін. Справжні силові екзоскелети (Sarcos Guardian XO) несуть близько 90 кг вантажу.",
   "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
- ],
- "sid_upgrades_MRG_Pz_PSY_Left_3_2_name": [
-  "Псі-демпфер",
-  "Psy damper"
- ],
- "sid_upgrades_MRG_Pz_PSY_Left_3_2_description": [
-  "Гасник псі-поля в комірному блоці (технологія Зони, реальних аналогів немає).",
-  "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
  ],
  "sid_upgrades_MRG_Pz_MRG_HipPack_name": [
   "Поясний енергоблок",
@@ -294,5 +222,113 @@
  "sid_upgrades_MRG_Pz_MRG_AutoInjector_description": [
   "Армійський автоін'єктор зі знеболювальним і коагулянтом, який костюм вводить сам, коли фіксує поранення: повільне відновлення здоров'я.",
   "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Psy1_name": [
+  "Псі-екран I",
+  "Psy screen I"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Psy1_description": [
+  "Екранована підкладка в шоломі й комірі, що приглушує слабкі псі-поля (технологія Зони, реальних аналогів немає).",
+  "Shielded lining in the helmet and collar that blunts weak psy fields (Zone technology, no real equivalent)."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Psy2_name": [
+  "Псі-екран II",
+  "Psy screen II"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Psy2_description": [
+  "Налаштований випромінювач у комірному блоці гасить частину поля.",
+  "Tuned emitter in the collar unit that cancels part of the field."
+ ],
+ "sid_upgrades_MRG_Pz_PSY_Left_3_2_name": [
+  "Псі-демпфер",
+  "Psy damper"
+ ],
+ "sid_upgrades_MRG_Pz_PSY_Left_3_2_description": [
+  "Повноцінний гасник псі-поля з власним живленням (технологія Зони, реальних аналогів немає).",
+  "Full psi-field damper with its own power supply (Zone technology, no real equivalent)."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_CoolingUnit_name": [
+  "Блок охолодження й живлення",
+  "Cooling and power unit"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_CoolingUnit_description": [
+  "Підкостюм із рідинним охолодженням і друга силова шина: носій втомлюється значно менше, а приводи довше працюють на повну.",
+  "Liquid-cooled undersuit and a second power bus: the wearer tires far less and the drives run at full load longer."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_MedModule_name": [
+  "Медичний модуль",
+  "Medical module"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_MedModule_description": [
+  "Автоматична аптечка: гемостатична піна і дозувальний насос. Удвічі сильніше відновлення, ніж в автоін'єктора, кровотеча спиняється значно швидше.",
+  "Automated trauma kit: haemostatic foam and a dosing pump. Twice the auto-injector's regeneration, and bleeding stops much faster."
+ ],
+ "sid_effects_MRG_suitw_p8_name": [
+  "Вага костюма +8 кг",
+  "Suit weight +8 kg"
+ ],
+ "sid_effects_MRG_suitw_p1_5_name": [
+  "Вага костюма +1,5 кг",
+  "Suit weight +1,5 kg"
+ ],
+ "sid_effects_MRG_suitw_p5_name": [
+  "Вага костюма +5 кг",
+  "Suit weight +5 kg"
+ ],
+ "sid_effects_MRG_suitw_m2_name": [
+  "Вага костюма -2 кг",
+  "Suit weight -2 kg"
+ ],
+ "sid_effects_MRG_suitw_p4_name": [
+  "Вага костюма +4 кг",
+  "Suit weight +4 kg"
+ ],
+ "sid_effects_MRG_suitw_m3_name": [
+  "Вага костюма -3 кг",
+  "Suit weight -3 kg"
+ ],
+ "sid_effects_MRG_suitw_p0_5_name": [
+  "Вага костюма +0,5 кг",
+  "Suit weight +0,5 kg"
+ ],
+ "sid_effects_MRG_suitw_p1_name": [
+  "Вага костюма +1 кг",
+  "Suit weight +1 kg"
+ ],
+ "sid_effects_MRG_suitw_p2_5_name": [
+  "Вага костюма +2,5 кг",
+  "Suit weight +2,5 kg"
+ ],
+ "sid_effects_MRG_carry_10kg_name": [
+  "Збільшення максимальної ваги +10 кг",
+  "Max carry weight +10 kg"
+ ],
+ "sid_effects_MRG_suitw_p3_name": [
+  "Вага костюма +3 кг",
+  "Suit weight +3 kg"
+ ],
+ "sid_effects_MRG_carry_25kg_name": [
+  "Збільшення максимальної ваги +25 кг",
+  "Max carry weight +25 kg"
+ ],
+ "sid_effects_MRG_suitw_p2_name": [
+  "Вага костюма +2 кг",
+  "Suit weight +2 kg"
+ ],
+ "sid_effects_MRG_carry_20kg_name": [
+  "Збільшення максимальної ваги +20 кг",
+  "Max carry weight +20 kg"
+ ],
+ "sid_effects_MRG_suitw_p10_name": [
+  "Вага костюма +10 кг",
+  "Suit weight +10 kg"
+ ],
+ "sid_effects_MRG_suitw_p6_name": [
+  "Вага костюма +6 кг",
+  "Suit weight +6 kg"
+ ],
+ "sid_effects_MRG_suitw_m4_name": [
+  "Вага костюма -4 кг",
+  "Suit weight -4 kg"
  ]
 }

@@ -11,7 +11,7 @@ NEW = [
  ('EXOMaxDurability_Left_2_1', 'Barrel', 2, 'Down', 'Titanium frame', ['Dur+20%'], -2, ['MRG_Aramid'], None,
   'Titanium plate carrier and mounts instead of steel: stronger and lighter.'),
  ('EXOprotectionPhysical_Left_3_1', 'Barrel', 3, 'Top', 'Ceramic face', ['Strike+45%', 'Dur+10%'], 4, ['MRG_SidePlates'], 1,
-  'Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate.'),
+  'Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). On a good suit underneath rifle rounds, AP included, stop at the plate.'),
  ('reductionWeight_Left_2_2', 'Barrel', 3, 'Down', 'Carbon housings', [], -3, ['EXOMaxDurability_Left_2_1'], None,
   'Carbon-fibre covers for actuators and frame. Pure weight saving.'),
  # OUTER SHELL / NBC (Handguard). Values scale the base (fire 32.5, electro 32.5, chem 36; cap 90).
@@ -48,8 +48,6 @@ NEW = [
   'Titanium spine and joints: a stronger frame lets the actuators run at higher load.'),
  ('MRG_HeavyDrives', 'Body', 3, 'None', 'Heavy drives', ['Cap+20kg'], 0, ['AddRunEffect_Right_3_1'], None,
   'High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload.'),
- ('PSY_Left_3_2', 'Body', 3, 'Down', 'Psy damper', ['Psy+75%'], 0, ['protectionRadiation_Left_2_2'], 3,
-  'Psi-field damper in the collar unit (Zone technology, no real equivalent).'),
  # BELT & LIFE SUPPORT (PistolGrip): free now that the 5 protected artifact slots are built into the suit
  ('MRG_HipPack', 'PistolGrip', 1, 'Top', 'Hip power pack', ['Cap+10kg'], 0, [], None,
   'Second battery on the belt feeding the leg actuators.'),
@@ -59,4 +57,19 @@ NEW = [
   'Powered hip joints that take the belt load off the wearer.'),
  ('MRG_AutoInjector', 'PistolGrip', 2, 'Down', 'Auto-injector', ['Health regen'], 0, ['MRG_Hemostatic'], None,
   'Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration.'),
+ # PSY LINE (belt and life-support column, middle row): three tiers on every exo (user, 2026-11-29). Gains are absolute
+ # psy points (PsyAbs) turned into % of each suit's base by the tree builder; the vanilla tier-3 psy node keeps its SID.
+ ('MRG_Psy1', 'PistolGrip', 1, 'None', 'Psy screen I', ['PsyAbs+10'], 0, [], None,
+  'Shielded lining in the helmet and collar that blunts weak psy fields (Zone technology, no real equivalent).'),
+ ('MRG_Psy2', 'PistolGrip', 2, 'None', 'Psy screen II', ['PsyAbs+15'], 0, ['MRG_Psy1'], None,
+  'Tuned emitter in the collar unit that cancels part of the field.'),
+ ('PSY_Left_3_2', 'PistolGrip', 3, 'None', 'Psy damper', ['PsyAbs+20'], 0, ['MRG_Psy2'], 3,
+  'Full psi-field damper with its own power supply (Zone technology, no real equivalent).'),
+]
+# third-generation prototype («Штурм» ПСЗ-21W) only
+GEN3 = [
+ ('MRG_CoolingUnit', 'Body', 3, 'Down', 'Cooling and power unit', ['Stam+20%', 'Cap+10kg'], 0, ['protectionRadiation_Left_2_2'], None,
+  'Liquid-cooled undersuit and a second power bus: the wearer tires far less and the drives run at full load longer.'),
+ ('MRG_MedModule', 'PistolGrip', 3, 'Down', 'Medical module', ['Health regen 2', 'Bleed-2'], 0, ['MRG_AutoInjector'], None,
+  "Automated trauma kit: haemostatic foam and a dosing pump. Twice the auto-injector's regeneration, and bleeding stops much faster."),
 ]

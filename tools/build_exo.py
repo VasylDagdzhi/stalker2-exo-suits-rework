@@ -22,9 +22,14 @@ STD = ['Exoskeleton_Neutral_Armor', 'Exoskeleton_Mercenaries_Armor', 'Exoskeleto
 BATTLE = ['BattleExoskeleton_Varta_Armor']
 HEAVY = ['HeavyExoskeleton_Svoboda_Armor', 'HeavyExoskeleton_Dolg_Armor', 'HeavyExoskeleton_Monolith_Armor']
 ULT = 'HeavyExoskeleton_Varta_Armor'          # DLC Ultimate; cloned from the Neutral exo tree
-GROUP = {**{s: 'std' for s in STD}, **{s: 'battle' for s in BATTLE}, **{s: 'heavy' for s in HEAVY + [ULT]}}
-SUIT_W = {'std': 30, 'battle': 65, 'heavy': 55}
-CARRY = {'std': 60, 'battle': 105, 'heavy': 125}
+GROUP = {**{s: 'std' for s in STD}, **{s: 'battle' for s in BATTLE}, **{s: 'heavy' for s in HEAVY}, ULT: 'gen3'}
+SUIT_W = {'std': 30, 'battle': 65, 'heavy': 55, 'gen3': 40}
+CARRY = {'std': 60, 'battle': 105, 'heavy': 125, 'gen3': 125}
+# new base protection (user, 2026-11-29): Varta battle exo = slightly pricier Loners' exo; «Штурм» = 3rd-generation prototype
+BASE_PROT = {'BattleExoskeleton_Varta_Armor': {'Strike': 4.9, 'Burn': 26, 'Shock': 31, 'ChemicalBurn': 33, 'Radiation': 65, 'PSY': 45},
+             'HeavyExoskeleton_Varta_Armor': {'Strike': 6.3, 'Burn': 42, 'Shock': 42, 'ChemicalBurn': 42, 'Radiation': 80, 'PSY': 50}}
+ULT_DURABILITY = 1200
+SERVO_TIERS_P = [(15, 15, 0, 15), (15, 12, 5, 12), (15, 10, 5, 10)]  # «Штурм» prototype servos: sway -45, recoil -37, spread -10
 # material weights (kg): (standard, battle/heavy)
 W_STEEL, W_CERAMIC, W_TITAN, W_CARBON = (8, 10), (4, 5), (-2, -3), (-3, -4)
 W_LINING = {'ProtectionBurn': 0.5, 'ProtectionChemical': 1, 'ProtectionShock': 1}
@@ -260,17 +265,19 @@ simple('MRG_ServoSwayX30', 'IdleSwayXPos20Effect', '-30%')
 simple('MRG_ServoSwayY30', 'IdleSwayYPos20Effect', '-30%')
 simple('MRG_ServoRecoil25', 'RecoilPos20Effect', '-25%')
 EFF.append('// hand servos in three tiers (Stock middle row): totals sway -30%, recoil -25%, spread -10%\n')
-for i, (sway, rec, spr, show) in enumerate(SERVO_TIERS, 1):
-    kids = [f'MRG_Servo{i}_SwayX', f'MRG_Servo{i}_SwayY', f'MRG_Servo{i}_Recoil'] + ([f'MRG_Servo{i}_Spread'] if spr else [])
-    simple(kids[0], 'IdleSwayXPos10Effect', f'-{sway}%')
-    simple(kids[1], 'IdleSwayYPos10Effect', f'-{sway}%')
-    simple(kids[2], 'RecoilPos10Effect', f'-{rec}%')
-    if spr:
-        simple(kids[3], 'DispersionPos5Effect', f'-{spr}%')
-    EFF.append(f'MRG_ExoServo{i} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=HeavyExoskeleton_Monolith_Armor_accuracy}}\n'
-               f'   SID = MRG_ExoServo{i}\n   ValueMin = {show}%\n   ValueMax = {show}%\n'
-               f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n' + ''.join(f'      [{j}] = {k}\n' for j, k in enumerate(kids))
-               + '   struct.end\nstruct.end\n\n')
+for _pfx, _tiers in (('MRG_ExoServo', SERVO_TIERS), ('MRG_ExoServoP', SERVO_TIERS_P)):
+    for i, (sway, rec, spr, show) in enumerate(_tiers, 1):
+        kp = _pfx.replace('MRG_Exo', 'MRG_')
+        kids = [f'{kp}{i}_SwayX', f'{kp}{i}_SwayY', f'{kp}{i}_Recoil'] + ([f'{kp}{i}_Spread'] if spr else [])
+        simple(kids[0], 'IdleSwayXPos10Effect', f'-{sway}%')
+        simple(kids[1], 'IdleSwayYPos10Effect', f'-{sway}%')
+        simple(kids[2], 'RecoilPos10Effect', f'-{rec}%')
+        if spr:
+            simple(kids[3], 'DispersionPos5Effect', f'-{spr}%')
+        EFF.append(f'{_pfx}{i} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=HeavyExoskeleton_Monolith_Armor_accuracy}}\n'
+                   f'   SID = {_pfx}{i}\n   ValueMin = {show}%\n   ValueMax = {show}%\n'
+                   f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n' + ''.join(f'      [{j}] = {k}\n' for j, k in enumerate(kids))
+                   + '   struct.end\nstruct.end\n\n')
 
 # ------------------------------------------------------------------ classify every node of a suit
 def plan_suit(suit, ups, grp):
@@ -355,7 +362,7 @@ def servo_one(rec):
     return set_list(r, 'ConnectionLines', ['EConnectionLineState::None'])
 
 
-def speed_nodes(pre, kind, sprint_sid=None):
+def speed_nodes(pre, kind, sprint_sid=None, servo_eff='MRG_ExoServo'):
     """speed line nodes (Stock column) -> (records, sids, servo placement or None)"""
     recs, sids = [], []
     if kind in ('A', 'C'):
@@ -372,11 +379,11 @@ def speed_nodes(pre, kind, sprint_sid=None):
     # hand servo line, Stock middle row. A/B: our existing MRG_HandServos node becomes tier I (placed by the caller)
     first = pre + ('MRG_Servo1' if kind == 'C' else 'MRG_HandServos')
     if kind == 'C':
-        recs.append(node(first, SERVO_TXT(1), 'Stock', 0, 'None', ['MRG_ExoServo1'], cost=TIER_COST[0]))
+        recs.append(node(first, SERVO_TXT(1), 'Stock', 0, 'None', [servo_eff + '1'], cost=TIER_COST[0]))
         sids.append(first)
     s2, s3 = pre + 'MRG_Servo2', pre + 'MRG_Servo3'
-    recs.append(node(s2, SERVO_TXT(2), 'Stock', 1, 'None', ['MRG_ExoServo2'], reqs=[first], cost=TIER_COST[1]))
-    recs.append(node(s3, SERVO_TXT(3), 'Stock', 2, 'None', ['MRG_ExoServo3'], reqs=[s2], cost=TIER_COST[2]))
+    recs.append(node(s2, SERVO_TXT(2), 'Stock', 1, 'None', [servo_eff + '2'], reqs=[first], cost=TIER_COST[1]))
+    recs.append(node(s3, SERVO_TXT(3), 'Stock', 2, 'None', [servo_eff + '3'], reqs=[s2], cost=TIER_COST[2]))
     sids += [s2, s3]
     return recs, sids, (None if kind == 'C' else first)
 
@@ -407,9 +414,7 @@ NEW_SIDS = {}       # suit -> SIDs added to its upgrade list
 REPORT = []
 for s in STD + BATTLE + HEAVY:
     g = GROUP[s]
-    info, new = plan_suit(s, LISTS[s], g)
-    if s == PZ:
-        new = {}                                                 # the Panzer gets its own v2 tree below
+    new = {}                                                     # every exo gets its v3 tree from build_trees.py below
     pre = s + '_'
     for u, effs in new.items():
         if u == OLD_SERVO.get(s):
@@ -446,19 +451,21 @@ def lines_block(l):
     return '   ConnectionLines : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = EConnectionLineState::{x}\n' for i, x in enumerate(l)) + '   struct.end\n'
 
 
-exec(open(os.path.join(HERE, 'build_panzer.py'), encoding='utf-8').read())      # Panzer v2 tree + texts (fills BP/UPG/LISTS)
+exec(open(os.path.join(HERE, 'build_trees.py'), encoding='utf-8').read())      # v3 trees for all ten exos (fills BP/UPG/LISTS)
 for sid, v in ROW_MOVES.items():
-    if sid.startswith(PZ + '_'):
-        continue                                                 # Panzer layout comes from its v2 tree
+    if sid.startswith(REBUILT):
+        continue                                                 # layout comes from the v3 tree
     n = len(upg(sid).get('RequiredUpgradePrototypeSIDs', []))
     BP[sid].append(f'   VerticalPosition = EUpgradeVerticalPosition::{v}\n' + lines_block([lines_for(v)] * n if n else ['None']))
 for sid, l in LINE_FIX.items():
-    if sid.startswith(PZ + '_'):
+    if sid.startswith(REBUILT):
         continue
     BP[sid].append(lines_block(l))
 # user: the Faust psy quest upgrade stays visible on every suit; it still needs its quest flash drive to be installed
 BP['FaustPsyResist_Quest_1_1'].append('   HiddenWihoutItem = false\n')
 for sid, l in BLOCK_FIX.items():
+    if sid.startswith(REBUILT):
+        continue
     BP[sid].append('   BlockingUpgradePrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {x}\n' for i, x in enumerate(l)) + '   struct.end\n')
 UPG.insert(1, '// vanilla exo nodes: material-based effects (weight in kg), plus layout fixes from the schema review (overlaps\n'
               '// moved to the free row of the same tier, row typo, connection-line counts, one-way block)\n'
@@ -473,24 +480,15 @@ belt_txt = belt_txt.replace('// Triple Artifact Belt upgrades: 5000 coupons each
 
 # ------------------------------------------------------------------ Ultimate Heavy Varta: own copy of the Neutral tree
 NEU = 'Exoskeleton_Neutral_Armor'
-neu_list = [u for u in LISTS[NEU] if not u.startswith(SKIP)]
-neu_info, neu_new_heavy = plan_suit(NEU, LISTS[NEU], 'heavy')
+neu_list = [u for u in LISTS[NEU] if not u.startswith(SKIP)]       # technicians who service the Loners' exo service it too
 pre_u = ULT + '_'
-cmap = {u: pre_u + u[len(NEU) + 1:] for u in neu_list if upg(u)['exists']}
-ULT_RECS = []
-for u, c in cmap.items():
-    d = upg(u)
-    effs = neu_new_heavy.get(u, d.get('EffectPrototypeSIDs', []))
-    reqs = [cmap[r] for r in d.get('RequiredUpgradePrototypeSIDs', []) if r in cmap]
-    blocks = [cmap[r] for r in d.get('BlockingUpgradePrototypeSIDs', []) if r in cmap]
-    part = d['UpgradeTargetPart'].split('::')[-1]
-    h, v = d.get('HorizontalPosition', '0'), d.get('VerticalPosition', 'None').split('::')[-1]
-    ULT_RECS.append(node(c, d, part, h, v, effs, reqs=reqs, items=d.get('RequiredItemPrototypeSIDs', []), blocks=blocks))
-recs, sids, _ = speed_nodes(pre_u, 'A')
-ULT_RECS += recs
-ult_list = list(cmap.values()) + sids + ['FaustPsyResist_Quest_1_1', 'AB_Slots1', 'AB_Slots2']
-UPG.append(f'// {ULT} (Ultimate): own copy of the Neutral exoskeleton tree with heavy-suit values\n' + ''.join(ULT_RECS))
-NEW_SIDS[ULT] = list(cmap.values()) + sids
+cmap = {}
+# 3rd-generation prototype (user 2026-11-29): its whole tree is our own (build_trees, no blueprints); Stock line with the
+# stronger prototype servos (layout C: own servo I node)
+recs, sids, _ = speed_nodes(pre_u, 'C', servo_eff='MRG_ExoServoP')
+UPG.append(f'// {ULT} (Ultimate, 3rd generation): leg actuators and prototype arm servos (Stock column)\n' + ''.join(recs))
+ult_list = TREE_SIDS[ULT] + sids + ['FaustPsyResist_Quest_1_1', 'AB_Slots1', 'AB_Slots2']
+NEW_SIDS[ULT] = TREE_SIDS[ULT] + sids
 
 # ------------------------------------------------------------------ effects: hand servo package (edit in place)
 m = block(eff_txt, 'MRG_Panzer_HandServos')
@@ -507,7 +505,23 @@ def item_eff_list(s):
     else:
         base = lst(vrec(IB, s), 'EffectPrototypeSIDs')
     out = [e for e in base if not e.endswith('WeightEffect') and e not in SLOT_BLOCK]
+    if s == ULT:
+        out.append('AddSprintEffect')                                     # 3rd generation: sprint built in
     return [f'MRG_ExoCarry_{GROUP[s]}'] + out + SLOT_BLOCK              # exo class: 5 radiation-protected slots built in
+
+
+def set_protection(t, s):
+    """write the suit's full new base protection into its existing {bpatch} Protection block"""
+    m = block(t, s)
+    rec = m.group(0)
+    body = '   Protection : struct.begin {bpatch}\n' + ''.join(f'      {k} = {v}\n' for k, v in BASE_PROT[s].items()) + '   struct.end\n'
+    if re.search(r'^   Protection : struct\.begin', rec, re.M):
+        nrec = re.sub(r'^   Protection : struct\.begin.*?^   struct\.end\n', lambda _: body, rec, count=1, flags=re.M | re.S)
+    else:
+        nrec = re.sub(r'^struct\.end\n', lambda _: body + 'struct.end\n', rec, count=1, flags=re.M)
+    if s == ULT:
+        nrec = re.sub(r'^struct\.end\n', lambda _: f'   BaseDurability = {ULT_DURABILITY}.0\nstruct.end\n', nrec, count=1, flags=re.M)
+    return t.replace(rec, nrec)
 
 
 def patch_item(t, s, extra_list=None):
@@ -533,7 +547,9 @@ for s in STD + BATTLE + HEAVY:
         suit_txt = suit_txt.replace(m.group(0), set_list(m.group(0), 'UpgradePrototypeSIDs', with_new(LISTS[s], NEW_SIDS[s]))
                                     .replace('   UpgradePrototypeSIDs : struct.begin\n', '   UpgradePrototypeSIDs : struct.begin {bskipref}\n'))
 ult_txt = patch_item(ult_txt, ULT, ult_list)
-ult_txt = ult_txt.replace('   Weight = 55.0\n', '   Weight = 55.0\n   ArtifactSlots = 5\n', 1)
+ult_txt = ult_txt.replace(f'   Weight = {SUIT_W["gen3"]}.0\n', f'   Weight = {SUIT_W["gen3"]}.0\n   ArtifactSlots = 5\n', 1)
+armor_txt = set_protection(armor_txt, 'BattleExoskeleton_Varta_Armor')
+ult_txt = set_protection(ult_txt, ULT)
 exec(open(os.path.join(HERE, 'build_classes.py'), encoding='utf-8').read())    # artifact-slot classes, weight caps, Panzer marker
 
 # ------------------------------------------------------------------ technicians

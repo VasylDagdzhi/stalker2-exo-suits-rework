@@ -15,7 +15,7 @@ Decisions (user, 2026-11-29):
 Writes exo_plan.json for the review page."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from panzer_nodes import NEW as PZ
+from panzer_nodes import NEW as PZ, GEN3
 
 SUITS = {  # sid: (class, label, strike base incl. merged fix x1.4)
     'Exoskeleton_Dolg_Armor': ('std', 'Panzer (Duty)', 5.6),
@@ -51,21 +51,8 @@ SPRINT_ELSEWHERE = {'HeavyExoskeleton_Svoboda_Armor': 'this suit already gets sp
                     'HeavyExoskeleton_Dolg_Armor': 'this suit already gets sprint from its first leg-actuator upgrade',
                     'HeavyExoskeleton_Varta_Armor': 'sprint is built into this suit'}
 
-PSY = [  # three psy tiers (absolute gains; Panzer psy base 20 -> 65)
-    ('MRG_Psy1', 'PistolGrip', 1, 'None', 'Psy screen I', ['PsyAbs+10'], 0, [], None,
-     'Shielded lining in the helmet and collar that blunts weak psy fields (Zone technology, no real equivalent).'),
-    ('MRG_Psy2', 'PistolGrip', 2, 'None', 'Psy screen II', ['PsyAbs+15'], 0, ['MRG_Psy1'], None,
-     'Tuned emitter in the collar unit that cancels part of the field.'),
-    ('PSY_Left_3_2', 'PistolGrip', 3, 'None', 'Psy damper', ['PsyAbs+20'], 0, ['MRG_Psy2'], 3,
-     'Full psi-field damper with its own power supply.'),
-]
-GEN3 = [  # unique modules of the 3rd-generation prototype
-    ('MRG_CoolingUnit', 'Body', 3, 'Down', 'Cooling and power unit', ['Stam+20%', 'Cap+10kg'], 0, ['protectionRadiation_Left_2_2'], None,
-     'Liquid-cooled undersuit and a second power bus: the wearer tires far less and the drives run at full load longer.'),
-    ('MRG_MedModule', 'PistolGrip', 3, 'Down', 'Medical module', ['Health regen 2', 'Bleed-2'], 0, ['MRG_AutoInjector'], None,
-     'Automated trauma kit: haemostatic foam injection and a dosing pump. Twice the auto-injector\'s regeneration, bleeding stops much faster.'),
-]
-TEMPLATE = [n for n in PZ if n[0] != 'PSY_Left_3_2'] + PSY
+TEMPLATE = PZ
+NEEDS = {n[0]: n[7] for n in PZ + GEN3}
 
 
 def match_roles(nodes):
@@ -76,7 +63,7 @@ def match_roles(nodes):
     out, used = {}, set()
     def take(role, cands):
         for c in cands:
-            if c not in used:
+            if c not in used and not (v[c].get('req') and not NEEDS.get(role)):
                 out[role] = c; used.add(c); return
     phys = by(r'^EXOprotectionPhysical_')
     take('EXOprotectionPhysical_Left_3_1', [p for p in phys if re.search(r'_3_\d$', p)])
@@ -100,15 +87,18 @@ def match_roles(nodes):
     take('PSY_Left_3_2', [p for p in psy if re.search(r'_3_\d$', p)])
     take('MRG_Psy2', psy)
     take('PSY_Left_3_2', psy)
+    # second layers of the same kind fill the tier-2 role of that layer (those roles have prerequisites anyway)
+    take('MRG_SidePlates', phys)
+    take('MRG_HeatCoat', by(r'^protectionThermal_Left_'))
+    take('MRG_Faraday', by(r'^protectionElectrical_'))
+    take('MRG_Seals', by(r'^protectionChemical_Left_'))
     left = [k for k in v if k not in used]
     return out, left, v
 
 
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    model = json.load(open(os.path.join(here, 'model.json'), encoding='utf-8'))
-    plan = {}
-    for suit, (cls, label, strike) in SUITS.items():
+def suit_plan(suit, model):
+    if True:
+        cls, label, strike = SUITS[suit]
         nodes = {k.replace(suit + '_', ''): x for k, x in model[suit]['nodes'].items()}
         roles, left, vnodes = match_roles(nodes)
         if cls == 'gen3':
@@ -143,11 +133,17 @@ def main():
             rows.append({'role': sid, 'part': part, 'tier': tier, 'row': row, 'label': lab, 'gives': g2, 'kg': kg2,
                          'needs': needs, 'fd_panzer': fd if cls != 'gen3' else None, 'vanilla': van,
                          'vanilla_was': (vnodes[van].get('summary') if van else None), 'skip': SPRINT_ELSEWHERE.get(suit) if skip else None,
-                         'blueprint': [i.split('_')[-1] for i in vitems], 'why': why, 'unique': sid in [g[0] for g in GEN3]})
+                         'blueprint': [i.split('_')[-1] for i in vitems], 'items': list(vitems), 'why': why, 'unique': sid in [g[0] for g in GEN3]})
         totals = {k: min(CAP[k], round(base[k] * (1 + tot[k] / 100), 2)) for k in base}
-        plan[suit] = {'class': cls, 'label': label, 'base': base, 'rows': rows, 'totals': totals,
+        return {'class': cls, 'label': label, 'base': base, 'rows': rows, 'totals': totals,
                       'suit_kg': SUIT_KG[cls], 'carry': CARRY[cls], 'new_base': NEW_BASE.get(suit),
                       'dropped': [(k, vnodes[k].get('summary')) for k in left]}
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    model = json.load(open(os.path.join(here, 'model.json'), encoding='utf-8'))
+    plan = {s: suit_plan(s, model) for s in SUITS}
     json.dump(plan, open(os.path.join(here, 'exo_plan.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for s, p in plan.items():
         print(f"{s:34} {p['class']:6} {p['totals']}  dropped {[d[0] for d in p['dropped']]}")
