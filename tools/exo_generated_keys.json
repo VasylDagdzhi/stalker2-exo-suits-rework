@@ -1,7 +1,19 @@
 {
- "sid_effects_MRG_carry_kg_name": [
-  "Збільшення максимальної ваги, кг",
-  "Max carry weight, kg"
+ "sid_effects_MRG_carry_60kg_name": [
+  "Збільшення максимальної ваги +60 кг",
+  "Max carry weight +60 kg"
+ ],
+ "sid_effects_MRG_carry_105kg_name": [
+  "Збільшення максимальної ваги +105 кг",
+  "Max carry weight +105 kg"
+ ],
+ "sid_effects_MRG_carry_125kg_name": [
+  "Збільшення максимальної ваги +125 кг",
+  "Max carry weight +125 kg"
+ ],
+ "sid_effects_MRG_carry_15kg_name": [
+  "Збільшення максимальної ваги +15 кг",
+  "Max carry weight +15 kg"
  ],
  "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_1_1_name": [
   "Сталеві вставки",
@@ -123,6 +135,10 @@
   "Композитний хімзахисний шар зі струмопровідною основою.",
   "Conductive chemical-barrier composite."
  ],
+ "sid_effects_MRG_carry_10kg_name": [
+  "Збільшення максимальної ваги +10 кг",
+  "Max carry weight +10 kg"
+ ],
  "sid_upgrades_MRG_Pz_EXOregenerationStamina_Right_1_1_name": [
   "Енергоблок",
   "Power cell"
@@ -138,6 +154,10 @@
  "sid_upgrades_MRG_Pz_protectionRadiation_Left_1_2_description": [
   "Свинцево-полімерний щит над тазом і тулубом, що береже кістковий мозок. Носимий свинець слабко тримає жорстке гамма, тож приріст помірний.",
   "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+ ],
+ "sid_effects_MRG_carry_25kg_name": [
+  "Збільшення максимальної ваги +25 кг",
+  "Max carry weight +25 kg"
  ],
  "sid_upgrades_MRG_Pz_Backpack_Right_2_1_name": [
   "Вантажна рама",
@@ -170,6 +190,10 @@
  "sid_upgrades_MRG_Pz_EXOMaxDurability_Left_2_2_description": [
   "Титановий хребет і шарніри: міцніший каркас дає приводам працювати з більшим навантаженням.",
   "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+ ],
+ "sid_effects_MRG_carry_20kg_name": [
+  "Збільшення максимальної ваги +20 кг",
+  "Max carry weight +20 kg"
  ],
  "sid_upgrades_MRG_Pz_MRG_HeavyDrives_name": [
   "Потужні приводи",

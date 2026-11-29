@@ -76,7 +76,10 @@ label) instead of a `Composite`, or the line is grey and has no unit. An effect 
 line shows as green "Збільшення максимальної ваги 10" (GAME 2026-11-29), with no unit.
 - Effect labels are text keys `sid_effects_<LocalizationSID>_name` (an `Empty` label printed `sid_effects__name`).
   A custom label is a new `LocalizationSID` plus that key in our text chunk: carry uses `MRG_carry_kg` →
-  "Збільшення максимальної ваги, кг" (built 2026-11-29, untested).
+  "Збільшення максимальної ваги, кг 10" (GAME 2026-11-29: works, but the number comes after the label).
+- Units: the tooltip prints `<label> <number>` and adds no unit for plain-kg effects. To show "+10 кг", put the number
+  in the label (one `LocalizationSID` per value, `MRG_carry_<kg>kg`) and set `ShowUpgradeEffectValue = false`
+  (built 2026-11-29, untested).
 
 ## 5. Caps (`ObjEffectMaxParams`)
 

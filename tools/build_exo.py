@@ -228,8 +228,11 @@ def simple(sid, ref, val, extra=''):
 
 def carry(sid, kg, comp_ref, max_ref, pen_ref, show):
     # own label so the line says kilograms (effect labels are text keys sid_effects_<LocalizationSID>_name - game 2026-11-29)
-    simple(sid + '_Max', max_ref, kg, '   LocalizationSID = MRG_carry_kg\n')
-    KEYS_OUT['sid_effects_MRG_carry_kg_name'] = ['Збільшення максимальної ваги, кг', 'Max carry weight, kg']
+    # the tooltip prints "<label> <number>" with no unit, so the number goes into the label ("... +10 кг") and the bare
+    # number is hidden (user 2026-11-29: "10Kg not kg 10")
+    lab = f'MRG_carry_{str(kg).replace(".", "_")}kg'
+    simple(sid + '_Max', max_ref, kg, f'   LocalizationSID = {lab}\n   ShowUpgradeEffectValue = false\n')
+    KEYS_OUT[f'sid_effects_{lab}_name'] = [f'Збільшення максимальної ваги +{kg} кг', f'Max carry weight +{kg} kg']
     # PenaltyLessWeight has no label of its own: listed in an upgrade it would print "sid_effects__name" (game 2026-11-29)
     simple(sid + '_Comfort', pen_ref, kg, '   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\n')
     EFF.append(f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey={comp_ref}}}\n   SID = {sid}\n'
