@@ -101,7 +101,7 @@ Vanilla exo values (see `reference/vanilla_exo_weight_and_carry.txt`):
 
 - `ValueMin` / `ValueMax` hold the value.
 - A trailing `%` marks a relative value: protection `15.0%`, durability `20.0%`, speed `5%`. Negative percentages are improvements for sway, spread and recoil (`IdleSwayXPos20Effect` = `-20%`, `RecoilPos20Effect` = `-20%`).
-- `ArmorItemWeight` is plain kg: vanilla `-1`.
+- `ArmorItemWeight` is plain kg: vanilla `-1`. **It can only reduce weight.** Vanilla never uses a positive value, and in game a positive value (`+3`) also *lowered* the suit weight (user test, 2026-11-29). To make an upgrade heavier, take the same kg off both carry limits instead (`AdditionalInventoryWeight` and `PenaltyLessWeight` at `-N`, as vanilla `SleepinessNegativeCarryweightEffect` does), wrapped in a composite labelled `general_weight` with `Positive = EBeneficial::Negative`. The suit weight number then stays the same, but the load you can carry drops by exactly that much.
 - Artifact carry bonuses are plain kg (`ArtifactAdditionalInventoryWeight1` = `3`), and so are the backpack mod's (`6`).
 - Vanilla exo carry bonuses are written as **`20.0%`**. This rework uses plain kg like the artifacts. *Unverified:* confirm with the inventory max-weight readout (section 9).
 
@@ -333,6 +333,7 @@ Edit the `MRG_Servo*` values and the `MRG_Panzer_HandServos` children in `build_
 | Belt or other mod's upgrade vanished from a suit | Our `{bskipref}` list replaced theirs | Include `AB_Slots1`, `AB_Slots2` (and any other mod's SIDs) at the end of our list. |
 | Texts show raw keys | Key not in the B container, or a 0-byte `.utoc` installed | Rerun `add_keys_exo.py` and pack with a clean `raw_bpr/chunks`, then check the `.utoc` size is greater than 0. |
 | Old suit keeps old weight | Value stored in the save item | Test with a newly generated suit. |
+| "Adds weight" upgrade lowers the suit weight | Positive `ArmorItemWeight` is applied as a reduction | Use the carry-limit penalty composite (`weff()` in `build_exo.py`). |
 | Carry bonus far too big or tiny | Unit mismatch (`%` vs plain kg) | See checklist item 1. |
 | Ultimate Heavy Varta changes when the Neutral exo is edited | It shares the Neutral nodes | Use its own cloned tree (this rework). |
 | Belt upgrade shown twice (buying one marks both), and a servo/speed tier missing | The Triple Artifact Belt adds AB_Slots1/2 by **fixed list index** (`[23] = AB_Slots1`) and its patch applies after the merged fix in game. On suits whose whole list we replace, those indices overwrite our nodes (found in game 2026-11-29 on the Heavy Freedom exo; it also doubled the belt on 5 non-exo heavy suits). | `tools/strip_belt.py` removes the belt's records for every suit whose list the merged fix owns (our lists already carry both belt upgrades); repack the belt OverrideContent pak (mount `../../../Stalker2/Content/GameLite/`). Rerun after any belt update or after adding a suit to our lists. |

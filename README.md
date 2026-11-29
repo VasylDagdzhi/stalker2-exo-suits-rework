@@ -41,6 +41,8 @@ The first column is the standard value; the second is the value for the battle a
 | Capacity / backpack nodes | — | +15 kg on both limits (was +10%) | — | — |
 | Stamina nodes | servo tuning | stamina regeneration only (the old −1 kg removed) | — | — |
 
+**Weight of heavy materials** (steel and ceramic plates, linings): the game can only *reduce* a suit's weight through upgrades, so these upgrades take the same kilograms off both carry limits instead. The tooltip shows "Weight +N" in red. The suit's weight number stays the same, but the load you can carry drops by exactly that much.
+
 **Hand servos (all 10 suits, three tiers on the Stock middle row):**
 - Tier I: sway −10%, recoil −10%.
 - Tier II: sway −10%, recoil −8%, spread −5%.

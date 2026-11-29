@@ -180,9 +180,22 @@ def weff(kg):
     sid = f'MRG_ExoW_{key}'
     if sid not in WEFF:
         v = ('%g' % kg)
-        extra = ('   LocalizationSID = general_weight\n   Positive = EBeneficial::Negative\n' if kg > 0 else '')
-        WEFF[sid] = (f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_reductionWeight}}\n'
-                     f'   SID = {sid}\n   ValueMin = {v}\n   ValueMax = {v}\n{extra}struct.end\n\n')
+        if kg < 0:
+            WEFF[sid] = (f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_reductionWeight}}\n'
+                         f'   SID = {sid}\n   ValueMin = {v}\n   ValueMax = {v}\nstruct.end\n\n')
+        else:
+            # ArmorItemWeight only ever REDUCES weight in game (a positive value also lowered it - user test 2026-11-29),
+            # so added material weight is carried as the same kg taken off both carry limits (like vanilla sleepiness
+            # SleepinessNegativeCarryweightEffect). The tooltip shows "Weight +N" in red; the two parts stay hidden.
+            WEFF[sid] = (f'{sid}_Max : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_AdditionalInventoryWeight}}\n'
+                         f'   SID = {sid}_Max\n   ValueMin = -{v}\n   ValueMax = -{v}\n   LocalizationSID = Empty\n   Positive = EBeneficial::Negative\nstruct.end\n\n'
+                         f'{sid}_Comfort : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_PenaltyLessWeight}}\n'
+                         f'   SID = {sid}_Comfort\n   ValueMin = -{v}\n   ValueMax = -{v}\n   LocalizationSID = Empty\n   Positive = EBeneficial::Negative\nstruct.end\n\n'
+                         f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=Exoskeleton_Neutral_Armor_carryingCapacity}}\n'
+                         f'   SID = {sid}\n   ValueMin = {v}\n   ValueMax = {v}\n   LocalizationSID = general_weight\n   Text = Weight\n'
+                         f'   Positive = EBeneficial::Negative\n'
+                         f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n      [0] = {sid}_Max\n      [1] = {sid}_Comfort\n   struct.end\n'
+                         'struct.end\n\n')
     return sid
 
 
