@@ -78,7 +78,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PZ = 'Exoskeleton_Dolg_Armor'
 KEYS_OUT = {}                     # text keys generated here (written to exo_generated_keys.json for add_keys_exo.py)
 # weight-limit caps (ObjEffectMaxParams): vanilla +140 max weight / +90 no-penalty weight -> user wants past 140 kg
-CARRY_CAPS = {'PenaltyLessWeight': (1, 250), 'AdditionalInventoryWeight': (9, 250)}
+# The caps limit the TOTAL weight (base 80 max / 50 no-penalty included), not just the bonus: at 250 the fully upgraded
+# «Штурм» (80 + 225) showed "Максимум 250" with no yellow zone, because both limits were clipped to 250 (game 2026-11-29).
+CARRY_CAPS = {'PenaltyLessWeight': (1, 400), 'AdditionalInventoryWeight': (9, 400)}
 # artifact slots by suit class (user, 2026-11-29): (slots, radiation-protected); light suits keep vanilla
 CLASS_BASIC = ['Battle_Dolg_Armor', 'Battle_Spark_Armor', 'Battle_Svoboda_Armor', 'Default_Military_Armor', 'Battle_Dolg_End_Armor']
 CLASS_SEALED = ['SEVA_Neutral_Armor', 'SEVA_Dolg_Armor', 'SEVA_Spark_Armor', 'SEVA_Svoboda_Armor', 'SciSEVA_Scientific_Armor',

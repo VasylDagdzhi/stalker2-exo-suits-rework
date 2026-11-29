@@ -83,11 +83,15 @@ line shows as green "Збільшення максимальної ваги 10" 
 
 ## 5. Caps (`ObjEffectMaxParams`)
 
+**The caps limit the TOTAL value, not the bonus** (GAME 2026-11-29): with the carry caps at 250 the fully upgraded «Штурм»
+(base 80 + 225 bonus) showed "Максимум 250", and its no-penalty weight (50 + 225) was clipped to 250 too, so the
+carry bar had no yellow zone. The vanilla 140 cap was exactly the Panzer's 80 + 60, the "140 kg barrier".
+
 | Effect | Vanilla | Ours | Status |
 |---|---|---|---|
-| `AdditionalInventoryWeight` | 140 | 250 | DATA (the "140 kg barrier") |
-| `PenaltyLessWeight` | 90 | 250 | DATA |
-| Strike | — | 10 (merged fix) | DATA |
+| `AdditionalInventoryWeight` (max carry, total) | 140 | 400 | GAME (250 was too low) |
+| `PenaltyLessWeight` (no-penalty carry, total) | 90 | 400 | GAME (250 was too low) |
+| Strike | 4.5 | 10 (merged fix) | DATA |
 | Burn / Shock / Chem / PSY | 90 | 90 | DATA |
 | Radiation | 85 | 85 | DATA |
 
