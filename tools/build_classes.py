@@ -122,9 +122,6 @@ for eff_type, (idx, val) in CARRY_CAPS.items():
     entry = (f'      [{idx}] : struct.begin {{bpatch}}\n         EffectSID = EEffectType::{eff_type}\n         MaxValue = {val}\n      struct.end\n')
     max_txt = max_txt.replace('   MaxEffectValues : struct.begin {bpatch}\n', '   MaxEffectValues : struct.begin {bpatch}\n' + entry, 1)
 
-# 5. Panzer: Handguard (outer shell) marker moved off the Barrel marker to the left shoulder (tune from a screenshot)
-m = block(armor_txt, PZ)
-armor_txt = armor_txt.replace(m.group(0), re.sub(r'^struct\.end\n?$', lambda _: (
-    '   SectionSettings : struct.begin {bpatch}\n      [1] : struct.begin {bpatch}\n         LeftPosition = -80.0\n'
-    '         TopPosition = -100.0\n      struct.end\n   struct.end\nstruct.end\n'), m.group(0), count=1, flags=re.M))
+# 5. (removed 2026-11-29) moving the Panzer's Handguard marker to the shoulder made it an unusable yellow marker near the neck;
+#    the marker stays at its vanilla spot until a real marker position is measured from a screenshot.
 print('classes:', len(CLASS_REPORT))
