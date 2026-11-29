@@ -227,7 +227,9 @@ def simple(sid, ref, val, extra=''):
 
 
 def carry(sid, kg, comp_ref, max_ref, pen_ref, show):
-    simple(sid + '_Max', max_ref, kg)
+    # own label so the line says kilograms (effect labels are text keys sid_effects_<LocalizationSID>_name - game 2026-11-29)
+    simple(sid + '_Max', max_ref, kg, '   LocalizationSID = MRG_carry_kg\n')
+    KEYS_OUT['sid_effects_MRG_carry_kg_name'] = ['Збільшення максимальної ваги, кг', 'Max carry weight, kg']
     # PenaltyLessWeight has no label of its own: listed in an upgrade it would print "sid_effects__name" (game 2026-11-29)
     simple(sid + '_Comfort', pen_ref, kg, '   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\n')
     EFF.append(f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey={comp_ref}}}\n   SID = {sid}\n'
@@ -570,6 +572,23 @@ for _s in _pz_drop:
     _rest = re.sub(r'^   BlockingUpgradePrototypeSIDs : struct\.begin \{bskipref\}\n   struct\.end\n', '', _b, flags=re.M)
     if _rest.count('\n') > 2:
         raise SystemExit(f'old Panzer patch {_s} still sets fields: {_rest!r}')
+# Technician appends: "[*]" in a {bpatch} list does NOT append - it writes from index 0 up, overwriting OXA's first
+# entries (found 2026-11-29: Harpia's 204 entries wiped OXA [0..203], which hold the vanilla Panzer upgrades at 151-168,
+# so she refused them; the old 120-entry block stopped short of them). Number the entries explicitly, starting at the
+# technician's effective list length (OXA's 1276 where OXA replaces the list, else the vanilla length).
+_TECH_LEN = {k: len(v) for k, v in TL.items() if isinstance(v, list)}
+_TECH_LEN.update({'nikolaic': 483, 'nikolaicM': 483})          # not in techs.json; both inherit Konder's 483
+
+
+def _renumber(m):
+    t = m.group(1)
+    if t not in _TECH_LEN:
+        raise SystemExit(f'technician {t}: unknown list length, cannot number its appended upgrades')
+    n = iter(range(_TECH_LEN[t], 100000))
+    return re.sub(r'^      \[\*\] : struct\.begin', lambda _: f'      [{next(n)}] : struct.begin', m.group(0), flags=re.M)
+
+
+tech_txt = re.sub(r'^(\w+) : struct\.begin \{bpatch\}\n.*?^struct\.end\n', _renumber, tech_txt, flags=re.M | re.S)
 UPG.append('\n// Panzer records moved here from the merged fix\'s old zzzz_MRG_PanzerExo.cfg (definitions only)\n' + '\n'.join(_pz_defs))
 wr(P_NEW_UPG, ''.join(UPG))
 for rel, t in ((P_SUIT, suit_txt), (P_ARMOR, armor_txt), (P_ULT, ult_txt), (P_SHARED, shared_txt),

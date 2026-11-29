@@ -73,7 +73,10 @@ Tooltip lesson (GAME 2026-11-29): list the real effects in the upgrade (e.g. `_M
 label) instead of a `Composite`, or the line is grey and has no unit. An effect whose `LocalizationSID` is `Empty`
 (vanilla `PenaltyLessWeight`) prints the raw key `sid_effects__name` when listed in an upgrade: give it
 `ShowUpgradeEffect = false` and `ShowUpgradeEffectValue = false` (GAME 2026-11-29). The `AdditionalInventoryWeight`
-line shows as green "Збільшення максимальної ваги 10" (GAME 2026-11-29).
+line shows as green "Збільшення максимальної ваги 10" (GAME 2026-11-29), with no unit.
+- Effect labels are text keys `sid_effects_<LocalizationSID>_name` (an `Empty` label printed `sid_effects__name`).
+  A custom label is a new `LocalizationSID` plus that key in our text chunk: carry uses `MRG_carry_kg` →
+  "Збільшення максимальної ваги, кг" (built 2026-11-29, untested).
 
 ## 5. Caps (`ObjEffectMaxParams`)
 
@@ -90,9 +93,16 @@ line shows as green "Збільшення максимальної ваги 10" 
 - A technician installs a node only if it is in their `Upgrades` list with `Enabled = true` — DATA.
 - Vanilla lists grow by tier: Linza 157 → Konder 483 → Semenyc 998 → Harpia 1311 — DATA.
 - OXA replaces 15 lists (`{bskipref}`, Harpia 1276 entries); our additions append with `[*]` in `zzzz_MRG_Technicians.cfg`, which loads after OXA's `NPCPrototypes_OXA.cfg` — GAME (servos, belt slots installed at Harpia, 2026-11-20).
-- **Only ONE file may append to a given technician.** Two files that each append with `[*]` overwrite each other: both land on the slot right after OXA's last entry, and the later file wins. Seen 2026-11-20: the belt's tech file and our servo file both appended to Harpia → belt refused; merged into one block per technician → user confirmed it works — GAME.
-  - So every technician addition (exo, belt, M134, M200, …) goes into the single generated `zzzz_MRG_Technicians.cfg` (DLC technicians: `zzzz_MRG_BeltTech_DLC1.cfg`), and mods that ship their own technician patch get it removed from their pak (belt `zz_AB_Tech*.cfg`, minigun's NPCPrototypes file).
-  - Verified 2026-11-29: no other mod pak patches a technician (OXA, MergedFix, MutWave's NPC file has only story NPCs); Harpia's block = 204 appended SIDs, all defined, no duplicates with OXA, nothing lost from the pre-exo block.
+- **`[*]` does NOT append to a technician's list — it writes from index 0 upward** and overwrites OXA's first entries
+  (found 2026-11-29). Harpia: our 204 `[*]` entries replaced OXA [0..203], which hold the vanilla Panzer upgrades
+  (151–168) → she refused exactly those; the older 120-entry block stopped short of them, so they worked before. The
+  2026-11-20 "two files overwrite each other" symptom was the same thing (both files started at 0) — GAME + DATA.
+  - Rule: number appended entries explicitly from the technician's effective list length: OXA's 1276 where OXA replaces
+    the list, otherwise the vanilla length (Linza 157, Konder-line 483, Semenyc-line 998, Harpia-line 1311, Banzai 31).
+    `build_exo.py` does this for every technician (`_TECH_LEN` from `techs.json`).
+  - Every technician we patched lost its first N OXA upgrades (all items, not only exos) until this fix.
+  - Keep all technician additions in one generated file anyway, so the numbering is computed in one place.
+  - The DLC1 belt file (`zzzz_MRG_BeltTech_DLC1.cfg`) still uses `[*]`; DLC1 data is not in this install, so it has no effect now — renumber it when DLC1 is installed.
 - Quests add nodes at runtime with `AddTechnicianSkillOrUpgrade` (vanilla uses it only for Faust) — DATA.
 - `ThreshHoldItemCondition = 0.8` on every vanilla technician; refusal reason for low durability is a separate message (`TechnicianCantUpgradeItemDurabilityTooLow`) — DATA.
 - Refusal messages in the engine (`EUpgradeTooltipTechnicianProblem`): `TechnicianCantUpgradeItem` ("Технік не може покращити цей предмет"), `…DurabilityTooLow`, `…NotEnoughMoney` — DATA.
