@@ -54,7 +54,7 @@ Related: [ARMOR_GUIDE.md](ARMOR_GUIDE.md) (recipes, symptom table), [TECHNICIANS
 | `AdditionalInventoryWeight` | plain kg (`60`) | raises max carry. Panzer: base 80 + suit 60 = 140 | GAME (2026-11-29: 30 kg suit, 140 max, +60 bonus) |
 | `PenaltyLessWeight` | plain kg | raises the weight you carry without the slowdown | DATA |
 | `Composite` | display value only | applies `ApplyExtraEffectPrototypeSIDs`; the tooltip prints the bare number in grey, no unit | GAME |
-| `ArmorItemWeight` | plain kg, vanilla `-1` | negative lowers suit weight. Positive: first test also *lowered* weight; clean re-test running (Steel inserts `+8`, Nomex `+10%`) | OPEN |
+| `ArmorItemWeight` | plain kg, vanilla `-1` | `+8` (Steel inserts test) previews **-8.00 кг** on the suit (the weight line under the price) and is labelled red "Зменшення ваги -8" — a positive value also REDUCES. Pending: preview of a negative value (Ti frame `-2`) and of `+10%` (Nomex) | GAME (2026-11-29) / OPEN |
 | `MovementSpeedEffect` | `5%` | speed | DATA |
 | `RegenStamina` | `10%` | stamina regeneration | GAME (tooltip) |
 | protection types (Strike/Burn/Shock/Chem/Rad/PSY) | `%` of the suit's **base** value | added protection | DATA |
@@ -93,7 +93,7 @@ line shows as green "Збільшення максимальної ваги 10" 
 - A technician installs a node only if it is in their `Upgrades` list with `Enabled = true` — DATA.
 - Vanilla lists grow by tier: Linza 157 → Konder 483 → Semenyc 998 → Harpia 1311 — DATA.
 - OXA replaces 15 lists (`{bskipref}`, Harpia 1276 entries); our additions append with `[*]` in `zzzz_MRG_Technicians.cfg`, which loads after OXA's `NPCPrototypes_OXA.cfg` — GAME (servos, belt slots installed at Harpia, 2026-11-20).
-- **`[*]` does NOT append to a technician's list — it writes from index 0 upward** and overwrites OXA's first entries
+- **`[*]` does NOT append to a technician's list — it writes from index 0 upward** (fix CONFIRMED in game 2026-11-29: Harpia installs the vanilla Panzer upgrades again) and overwrites OXA's first entries
   (found 2026-11-29). Harpia: our 204 `[*]` entries replaced OXA [0..203], which hold the vanilla Panzer upgrades
   (151–168) → she refused exactly those; the older 120-entry block stopped short of them, so they worked before. The
   2026-11-20 "two files overwrite each other" symptom was the same thing (both files started at 0) — GAME + DATA.
