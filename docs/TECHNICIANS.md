@@ -42,7 +42,7 @@ Early technicians (tier 1–2) have **no** exoskeleton plates or linings in vani
 |---|---|
 | **OXA Prototype** (`NPCPrototypes_OXA.cfg`) | Replaces the whole list (`{bskipref}`) of 15 technicians with the same 1276 entries: Linza, Konder, Hors, Stepsel, nikolaj, kovyraska_0, multik_0, semenyc_0, serzant_ivajlov_0, serzant_hmaruk_0, serz_ivaj_0, garpia_0, PowerPlug_Pripyat, medlak_0, Surup. Those 15 can install every vanilla exo upgrade. The other technicians keep their vanilla lists. |
 | **Quests** | `EQuestNodeType::AddTechnicianSkillOrUpgrade` nodes add `UpgradeSIDs` to a technician during the story. Example: E08_MQ03 adds `FaustPsyResist_Quest_1_1` to Harpia, Shurup, Konder, Kovyraska, Semyonych, Hmaruk, Multik, Linza, Stepsel and the Chemical Plant technician. Quests also fire `OnUpgradeInstallEvent_<upgrade SID>`. **Never rename or copy an upgrade a quest refers to**; the quest stops working. |
-| **Triple Artifact Belt** | Adds `AB_Slots1/2` at fixed list indices. The merged fix rewrites that as `[*]` appends, because OXA's longer lists would be overwritten. |
+| **Triple Artifact Belt** | Adds `AB_Slots1/2` at fixed list indices, both to technician lists and to every armor's upgrade list. The merged fix rewrites the technician part as `[*]` appends, because OXA's longer lists would be overwritten. The armor part is stripped by `tools/strip_belt.py` for the 18 suits whose lists the merged fix owns; those lists carry both belt upgrades themselves. |
 | **Merged fix** (`GameData/NPCPrototypes/zzzz_MRG_Technicians.cfg`) | Appends every upgrade it adds (containers, sprint, servos, leg actuators, the Ultimate Varta tree, the belt slots) with `[*]`. |
 
 ### Appending correctly
