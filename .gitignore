@@ -3,3 +3,6 @@ __pycache__/
 *.pak
 *.ucas
 *.utoc
+tools/grid.json
+tools/trees.json
+tools/exo_report.txt
