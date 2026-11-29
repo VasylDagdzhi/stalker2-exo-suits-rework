@@ -42,7 +42,9 @@ def pz_eff(g):
             carry(sid, kg, 'Exoskeleton_Neutral_Armor_carryingCapacity', 'Exoskeleton_Neutral_Armor_AdditionalInventoryWeight',
                   'Exoskeleton_Neutral_Armor_PenaltyLessWeight', kg)
             _PZ_DONE.add(sid)
-        return sid
+        # list the two real effects, not the composite: a Composite prints as a bare grey number in the tooltip,
+        # AdditionalInventoryWeight prints as the vanilla green "max carry weight" line; PenaltyLessWeight has no label
+        return [sid + '_Max', sid + '_Comfort']
     if g == 'Sprint':
         return 'AddSprintEffect'
     if g == 'Bleed-1':
@@ -59,6 +61,13 @@ def pz_eff(g):
     raise ValueError(g)
 
 
+def _flat(it):
+    out = []
+    for e in it:
+        out += e if isinstance(e, list) else [e]
+    return out
+
+
 # picture / icon for brand-new nodes, borrowed from a vanilla node of the same kind
 PZ_IMG = {'MRG_Aramid': 'EXOprotectionPhysical_Left_1_1', 'MRG_SidePlates': 'EXOprotectionPhysical_Left_3_1',
           'MRG_Membrane': 'protectionThermal_protectionChemica_Left_3_1', 'MRG_HeatCoat': 'protectionThermal_Left_1_2',
@@ -70,9 +79,9 @@ UPG.append('// Panzer v2 (Exoskeleton_Dolg_Armor): new nodes. Vanilla Panzer nod
 PZ_SIDS, PZ_NEWSIDS = [], []
 for s_, part, t, row, lab, gives, kg, req, fd, why in PZ_NEW:
     sid = f'{PZ}_{s_}'
-    effs = [pz_eff(g) for g in gives] + ([weff(kg)] if kg else [])
+    effs = _flat(pz_eff(g) for g in gives) + ([weff(kg)] if kg else [])
     if s_ in WTEST:                                              # TEMPORARY suit-weight re-test (see WTEST)
-        effs = [pz_eff(g) for g in gives] + [WTEST[s_]]
+        effs = _flat(pz_eff(g) for g in gives) + [WTEST[s_]]
     reqs = [f'{PZ}_{r}' for r in req]
     items = [f'Blueprint_{PZ}_Upgrade_{fd}'] if fd else []
     cost = TIER_COST[t - 1]

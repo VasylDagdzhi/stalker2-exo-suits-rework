@@ -8,6 +8,8 @@ It ships inside the author's merged compatibility patch `~mods\ZZZ-MergedFix`, w
 >
 > **Upgrade schema of all 10 exos:** [review page (artifact)](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U), private to the author's account. A copy is at [docs/exo_schema_review.html](docs/exo_schema_review.html). It shows ASCII layouts per suit (installed and before), every node with its slot, effects, requirements, exclusions and cost, the either/or table, the overlaps that were fixed, and technician coverage.
 
+- [docs/UPGRADE_SYSTEM.md](docs/UPGRADE_SYSTEM.md): how the upgrade system works, every capability with its test status
+
 ## v3 (2026-11-29): Panzer rework, artifact-slot classes, weight caps
 
 Installed, not yet tested in game. While testing, every exo upgrade temporarily costs 150 coupons and Gabela (Yaniv) stocks all exos.
