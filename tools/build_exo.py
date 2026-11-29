@@ -30,6 +30,22 @@ W_STEEL, W_CERAMIC, W_TITAN, W_CARBON = (8, 10), (4, 5), (-2, -3), (-3, -4)
 W_LINING = {'ProtectionBurn': 0.5, 'ProtectionChemical': 1, 'ProtectionShock': 1}
 W_COMBO, W_RAD1, W_RAD2 = 1.5, 3, 2
 SPEED = [5, 5, 8]
+SERVO_TIERS = [(10, 10, 0, 10), (10, 8, 5, 8), (10, 7, 5, 7)]       # sway, recoil, spread (%), tooltip value
+# old single servo nodes in the Body column, replaced by the Stock servo line
+OLD_SERVO = {'BattleExoskeleton_Varta_Armor': 'BattleExoskeleton_Varta_Armor_accuracy_Left_3_1',
+             'HeavyExoskeleton_Monolith_Armor': 'HeavyExoskeleton_Monolith_Armor_accuracy_Right_3_1',
+             'Exoskeleton_Dolg_Armor': 'Exoskeleton_Dolg_Armor_accuracy_Right_3_2'}
+# vanilla layout fixes (from the schema review): node -> new row; lines follow the node's own row
+ROW_MOVES = {'Exoskeleton_Mercenaries_Armor_AddRunEffect_Right_1_1': 'Down',          # overlapped radiation lining (Body 1 top)
+             'Exoskeleton_Monolith_Armor_carryingCapacity_Right_1_1': 'Down',         # overlapped radiation lining
+             'BattleExoskeleton_Varta_Armor_protectionRadiation_Right_1_1': 'Down',   # overlapped sprint
+             'HeavyExoskeleton_Svoboda_Armor_EXOregenerationStamina_Right_1_1': 'Down',  # overlapped titanium parts
+             'Exoskeleton_Dolg_Armor_protectionRadiation_Left_1_2': 'Down',           # overlapped servo tuning
+             'Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2': 'Down',           # overlapped capacity (Body 2 middle)
+             'HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2': 'Top'}         # vanilla typo 'top'
+LINE_FIX = {'Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_3_1': ['Down']}        # 2 lines for 1 requirement
+BLOCK_FIX = {'HeavyExoskeleton_Svoboda_Armor_PSY_Left_3_1': ['HeavyExoskeleton_Svoboda_Armor_protectionRadiation_Left_3_2']}  # one-way block
+BELT_POS = {'AB_Slots1': (1, 'Top', ['None']), 'AB_Slots2': (2, 'Top', ['Down'])}  # Stock column, all armors
 TIER_COST = [7500, 15000, 30000]
 # Stock-column layouts: A = Faust 0T, speed line on Down, servos 1T after speed I; B (heavy exos with our sprint node)
 # = sprint node carries speed I; C = servos live in the Body column (vanilla / Panzer)
@@ -48,6 +64,7 @@ P_SHARED = 'GameData/UpgradePrototypes/zzzz_MRG_SharedUpgrades.cfg'
 P_PANZER = 'GameData/UpgradePrototypes/zzzz_MRG_PanzerExo.cfg'
 P_EFF = 'GameData/EffectPrototypes/zzzz_MRG_Effects.cfg'
 P_TECH = 'GameData/NPCPrototypes/zzzz_MRG_Technicians.cfg'
+P_BELT = 'GameData/UpgradePrototypes/zzzz_MRG_BeltCost.cfg'
 P_NEW_UPG = 'GameData/UpgradePrototypes/zzzz_MRG_ExoRework.cfg'
 P_NEW_EFF = 'GameData/EffectPrototypes/zzzz_MRG_ExoEffects.cfg'
 
@@ -200,6 +217,18 @@ EFF.append('// hand servos (one package for every exoskeleton)\n')
 simple('MRG_ServoSwayX30', 'IdleSwayXPos20Effect', '-30%')
 simple('MRG_ServoSwayY30', 'IdleSwayYPos20Effect', '-30%')
 simple('MRG_ServoRecoil25', 'RecoilPos20Effect', '-25%')
+EFF.append('// hand servos in three tiers (Stock middle row): totals sway -30%, recoil -25%, spread -10%\n')
+for i, (sway, rec, spr, show) in enumerate(SERVO_TIERS, 1):
+    kids = [f'MRG_Servo{i}_SwayX', f'MRG_Servo{i}_SwayY', f'MRG_Servo{i}_Recoil'] + ([f'MRG_Servo{i}_Spread'] if spr else [])
+    simple(kids[0], 'IdleSwayXPos10Effect', f'-{sway}%')
+    simple(kids[1], 'IdleSwayYPos10Effect', f'-{sway}%')
+    simple(kids[2], 'RecoilPos10Effect', f'-{rec}%')
+    if spr:
+        simple(kids[3], 'DispersionPos5Effect', f'-{spr}%')
+    EFF.append(f'MRG_ExoServo{i} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey=HeavyExoskeleton_Monolith_Armor_accuracy}}\n'
+               f'   SID = MRG_ExoServo{i}\n   ValueMin = {show}%\n   ValueMax = {show}%\n'
+               f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n' + ''.join(f'      [{j}] = {k}\n' for j, k in enumerate(kids))
+               + '   struct.end\nstruct.end\n\n')
 
 # ------------------------------------------------------------------ classify every node of a suit
 def plan_suit(suit, ups, grp):
@@ -268,6 +297,22 @@ SPEED_TXT = lambda i: {'Text': f'sid_upgrades_MRG_ExoSpeed{i}_name', 'Hint': f's
                        'Image': SPRINT_IMG, 'Icon': SPRINT_ICON, 'IsModification': 'true'}
 
 
+HANDS_IMG = "Texture2D'/Game/GameLite/FPS_Game/UIRemaster/UITextures/PDA/Upgrades/Armors/armor_and_helmets_upgrades/T_ArmUpg_exo_hands_01.T_ArmUpg_exo_hands_01'"
+HANDS_ICON = "Texture2D'/Game/GameLite/FPS_Game/UIRemaster/UITextures/PDA/Upgrades/Icons/Armor/T_PDA_Upgrades_Icon_WeaponGrip.T_PDA_Upgrades_Icon_WeaponGrip'"
+SERVO_TXT = lambda i: {'Text': f'sid_upgrades_MRG_ExoServo{i}_name', 'Hint': f'sid_upgrades_MRG_ExoServo{i}_description',
+                       'Image': HANDS_IMG, 'Icon': HANDS_ICON, 'IsModification': 'true'}
+
+
+def servo_one(rec):
+    """turn our existing MRG_HandServos record into servo tier I (Stock 0 middle, no requirement)"""
+    r = set_field(set_field(rec, 'HorizontalPosition', 0), 'VerticalPosition', 'EUpgradeVerticalPosition::None')
+    r = set_field(set_field(r, 'Text', SERVO_TXT(1)['Text']), 'Hint', SERVO_TXT(1)['Hint'])
+    r = set_field(r, 'BaseCost', TIER_COST[0])
+    r = set_list(r, 'EffectPrototypeSIDs', ['MRG_ExoServo1'])
+    r = re.sub(r'^   RequiredUpgradePrototypeSIDs : struct\.begin.*?^   struct\.end\n', '', r, flags=re.M | re.S)
+    return set_list(r, 'ConnectionLines', ['EConnectionLineState::None'])
+
+
 def speed_nodes(pre, kind, sprint_sid=None):
     """speed line nodes (Stock column) -> (records, sids, servo placement or None)"""
     recs, sids = [], []
@@ -277,14 +322,21 @@ def speed_nodes(pre, kind, sprint_sid=None):
         recs.append(node(s2, SPEED_TXT(2), 'Stock', 1, 'Down', ['MRG_ExoSpeed2'], reqs=[s1], cost=TIER_COST[1]))
         recs.append(node(s3, SPEED_TXT(3), 'Stock', 2, 'Down', ['MRG_ExoSpeed3'], reqs=[s2], cost=TIER_COST[2]))
         sids = [s1, s2, s3]
-        servo = (1, 'Top', [s1]) if kind == 'A' else None
     else:                                                       # B: our sprint node is speed I
         s2, s3 = pre + 'MRG_Speed2', pre + 'MRG_Speed3'
         recs.append(node(s2, SPEED_TXT(2), 'Stock', 1, 'Down', ['MRG_ExoSpeed2'], reqs=[sprint_sid], cost=TIER_COST[1]))
         recs.append(node(s3, SPEED_TXT(3), 'Stock', 2, 'Down', ['MRG_ExoSpeed3'], reqs=[s2], cost=TIER_COST[2]))
         sids = [s2, s3]
-        servo = (1, 'Top', [sprint_sid])
-    return recs, sids, servo
+    # hand servo line, Stock middle row. A/B: our existing MRG_HandServos node becomes tier I (placed by the caller)
+    first = pre + ('MRG_Servo1' if kind == 'C' else 'MRG_HandServos')
+    if kind == 'C':
+        recs.append(node(first, SERVO_TXT(1), 'Stock', 0, 'None', ['MRG_ExoServo1'], cost=TIER_COST[0]))
+        sids.append(first)
+    s2, s3 = pre + 'MRG_Servo2', pre + 'MRG_Servo3'
+    recs.append(node(s2, SERVO_TXT(2), 'Stock', 1, 'None', ['MRG_ExoServo2'], reqs=[first], cost=TIER_COST[1]))
+    recs.append(node(s3, SERVO_TXT(3), 'Stock', 2, 'None', ['MRG_ExoServo3'], reqs=[s2], cost=TIER_COST[2]))
+    sids += [s2, s3]
+    return recs, sids, (None if kind == 'C' else first)
 
 
 def set_list(t, key, items):
@@ -306,7 +358,9 @@ for s in STD + BATTLE + HEAVY:
     src = armor_txt if s == 'Exoskeleton_Dolg_Armor' else suit_txt
     LISTS[s] = lst(block(src, s).group(0), 'UpgradePrototypeSIDs')
 
-UPG = [HDR, '// vanilla exo nodes: material-based effects (weight in kg via ArmorItemWeight)\n']
+UPG = [HDR]
+import collections
+BP = collections.defaultdict(list)     # vanilla node SID -> bpatch body parts (one record per SID)
 NEW_SIDS = {}       # suit -> SIDs added to its upgrade list
 REPORT = []
 for s in STD + BATTLE + HEAVY:
@@ -314,6 +368,8 @@ for s in STD + BATTLE + HEAVY:
     info, new = plan_suit(s, LISTS[s], g)
     pre = s + '_'
     for u, effs in new.items():
+        if u == OLD_SERVO.get(s):
+            continue
         if u in TXT:                                             # our own node: edit the record in place
             rec = TXT[u]
             nrec = set_list(rec, 'EffectPrototypeSIDs', effs)
@@ -321,8 +377,7 @@ for s in STD + BATTLE + HEAVY:
                 globals()[nm] = globals()[nm].replace(rec, nrec)
             TXT[u] = nrec
         else:
-            UPG.append(f'{u} : struct.begin {{bpatch}}\n   EffectPrototypeSIDs : struct.begin {{bskipref}}\n'
-                       + ''.join(f'      [{i}] = {e}\n' for i, e in enumerate(effs)) + '   struct.end\nstruct.end\n\n')
+            BP[u].append('   EffectPrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {e}\n' for i, e in enumerate(effs)) + '   struct.end\n')
         REPORT.append(f'{s:34} {u.replace(pre, ""):52} {", ".join(effs)}')
     kind = LAYOUT[s]
     sprint = pre + 'MRG_Sprint' if kind == 'B' else None
@@ -334,14 +389,36 @@ for s in STD + BATTLE + HEAVY:
         nrec = set_list(rec, 'EffectPrototypeSIDs', ['AddSprintEffect', 'MRG_ExoSpeed1'])
         nrec = set_field(set_field(nrec, 'Text', 'sid_upgrades_MRG_ExoSprintSpeed1_name'), 'Hint', 'sid_upgrades_MRG_ExoSprintSpeed1_description')
         shared_txt = shared_txt.replace(rec, nrec); TXT[sprint] = nrec
-    if servo:
-        sv = pre + 'MRG_HandServos'
-        rec = TXT[sv]
-        h, v, req = servo
-        nrec = set_field(set_field(rec, 'HorizontalPosition', h), 'VerticalPosition', 'EUpgradeVerticalPosition::' + v)
-        nrec = set_list(nrec, 'RequiredUpgradePrototypeSIDs', req)
-        nrec = set_list(nrec, 'ConnectionLines', ['EConnectionLineState::' + lines_for(v)] * len(req))
-        shared_txt = shared_txt.replace(rec, nrec); TXT[sv] = nrec
+    if servo:                                                    # A/B: existing hand-servo node becomes tier I
+        rec = TXT[servo]
+        nrec = servo_one(rec)
+        shared_txt = shared_txt.replace(rec, nrec); TXT[servo] = nrec
+    if s in OLD_SERVO:
+        LISTS[s] = [x for x in LISTS[s] if x != OLD_SERVO[s]]
+    LISTS[s] = [x for x in LISTS[s] if x.startswith(SKIP) or upg(x)['exists']]      # drop ghost entries (no record)
+
+# ------------------------------------------------------------------ vanilla layout / block fixes
+def lines_block(l):
+    return '   ConnectionLines : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = EConnectionLineState::{x}\n' for i, x in enumerate(l)) + '   struct.end\n'
+
+
+for sid, v in ROW_MOVES.items():
+    n = len(upg(sid).get('RequiredUpgradePrototypeSIDs', []))
+    BP[sid].append(f'   VerticalPosition = EUpgradeVerticalPosition::{v}\n' + lines_block([lines_for(v)] * n if n else ['None']))
+for sid, l in LINE_FIX.items():
+    BP[sid].append(lines_block(l))
+for sid, l in BLOCK_FIX.items():
+    BP[sid].append('   BlockingUpgradePrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {x}\n' for i, x in enumerate(l)) + '   struct.end\n')
+UPG.insert(1, '// vanilla exo nodes: material-based effects (weight in kg), plus layout fixes from the schema review (overlaps\n'
+              '// moved to the free row of the same tier, row typo, connection-line counts, one-way block)\n'
+              + ''.join(f'{sid} : struct.begin {{bpatch}}\n' + ''.join(parts) + 'struct.end\n\n' for sid, parts in BP.items()))
+belt_txt = rd(P_BELT)
+for sid, (h, v, ln) in BELT_POS.items():
+    rec = block(belt_txt, sid).group(0)
+    add = (f'   UpgradeTargetPart = EUpgradeTargetPartType::Stock\n   HorizontalPosition = {h}\n   VerticalPosition = EUpgradeVerticalPosition::{v}\n'
+           '   ConnectionLines : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = EConnectionLineState::{x}\n' for i, x in enumerate(ln)) + '   struct.end\n')
+    belt_txt = belt_txt.replace(rec, rec.replace('struct.end\n', add + 'struct.end\n', 1) if rec.count('struct.end') == 1 else rec[:rec.rindex('struct.end')] + add + 'struct.end\n')
+belt_txt = belt_txt.replace('// Triple Artifact Belt upgrades: 5000 coupons each', '// Triple Artifact Belt upgrades: 5000 coupons each; placed in the Stock column (tier 2/3 top) where no armor has nodes')
 
 # ------------------------------------------------------------------ Ultimate Heavy Varta: own copy of the Neutral tree
 NEU = 'Exoskeleton_Neutral_Armor'
@@ -357,8 +434,6 @@ for u, c in cmap.items():
     blocks = [cmap[r] for r in d.get('BlockingUpgradePrototypeSIDs', []) if r in cmap]
     part = d['UpgradeTargetPart'].split('::')[-1]
     h, v = d.get('HorizontalPosition', '0'), d.get('VerticalPosition', 'None').split('::')[-1]
-    if u.endswith('_MRG_HandServos'):
-        h, v, reqs = 1, 'Top', [pre_u + 'MRG_Speed1']
     ULT_RECS.append(node(c, d, part, h, v, effs, reqs=reqs, items=d.get('RequiredItemPrototypeSIDs', []), blocks=blocks))
 recs, sids, _ = speed_nodes(pre_u, 'A')
 ULT_RECS += recs
@@ -422,6 +497,8 @@ for t, have in eff_lists.items():
     for s, newsids in NEW_SIDS.items():
         if have & suit_sets[s] or t == 'supack_technician_banzaj_0':
             add += [x for x in newsids if x not in have and x not in add]
+            # belt slots sit on every suit: whoever services the suit must be able to install them too
+            add += [x for x in ('AB_Slots1', 'AB_Slots2') if x not in have and x not in add]
     if not add:
         continue
     TECH_REPORT[t] = len(add)
@@ -437,7 +514,7 @@ EFF += list(WEFF.values())
 wr(P_NEW_EFF, ''.join(EFF))
 wr(P_NEW_UPG, ''.join(UPG))
 for rel, t in ((P_SUIT, suit_txt), (P_ARMOR, armor_txt), (P_ULT, ult_txt), (P_SHARED, shared_txt), (P_PANZER, panzer_txt),
-               (P_EFF, eff_txt), (P_TECH, tech_txt)):
+               (P_EFF, eff_txt), (P_TECH, tech_txt), (P_BELT, belt_txt)):
     wr(rel, t)
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exo_report.txt'), 'w', encoding='utf-8').write(
     '\n'.join(REPORT) + '\n\nTECH ' + json.dumps(TECH_REPORT) + '\n\nULT ' + json.dumps(cmap, indent=0))

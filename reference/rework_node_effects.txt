@@ -74,7 +74,6 @@ BattleExoskeleton_Varta_Armor      protectionThermal_Left_3_2                   
 BattleExoskeleton_Varta_Armor      protectionChemical_protectionElectrical_Left_3_1     BattleExoskeleton_Varta_Armor_protectionElectrical1, BattleExoskeleton_Varta_Armor_protectionChemical1, MRG_ExoW_p1_5
 BattleExoskeleton_Varta_Armor      EXOregenerationStamina_Left_2_1                      BattleExoskeleton_Varta_Armor_regenerationStamina
 BattleExoskeleton_Varta_Armor      EXOMaxDurability_Left_2_2                            BattleExoskeleton_Varta_Armor_wearing4, MRG_ExoW_m3
-BattleExoskeleton_Varta_Armor      accuracy_Left_3_1                                    MRG_Panzer_HandServos
 BattleExoskeleton_Varta_Armor      protectionRadiation_Right_1_1                        BattleExoskeleton_Varta_Armor_protectionRadiation, MRG_ExoW_p3
 BattleExoskeleton_Varta_Armor      protectionRadiation_Right_2_1                        BattleExoskeleton_Varta_Armor_protectionRadiation2, MRG_ExoW_p2
 HeavyExoskeleton_Svoboda_Armor     EXOprotectionPhysical_Left_1_1                       HeavyExoskeleton_Svoboda_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p10
@@ -114,10 +113,9 @@ HeavyExoskeleton_Monolith_Armor    protectionChemical_protectionTherma_Left_3_1 
 HeavyExoskeleton_Monolith_Armor    protectionChemical_protectionElectrical_Left_3_2     HeavyExoskeleton_Monolith_Armor_protectionChemical2, HeavyExoskeleton_Monolith_Armor_protectionElectrical1, MRG_ExoW_p1_5
 HeavyExoskeleton_Monolith_Armor    EXOMaxDurability_Right_1_1                           HeavyExoskeleton_Monolith_Armor_wearing3, MRG_ExoW_m3
 HeavyExoskeleton_Monolith_Armor    protectionRadiation_Left_1_2                         HeavyExoskeleton_Monolith_Armor_protectionRadiation1, MRG_ExoW_p3
-HeavyExoskeleton_Monolith_Armor    accuracy_Right_3_1                                   MRG_Panzer_HandServos
 HeavyExoskeleton_Monolith_Armor    protectionRadiation_Left_2_1                         HeavyExoskeleton_Monolith_Armor_protectionRadiation2, MRG_ExoW_p2
 
-TECH {"Hors": 49, "Linza": 49, "garpia_0": 49, "SerzEremeev": 46, "medlak_0": 49, "LinzaM": 46, "multik_0": 49, "supack_technician_banzaj_fourth_0": 49, "Konder": 49, "nikolaj": 49, "serz_ivaj_0": 49, "semenyc_0": 49, "serzant_ivajlov_0": 49, "serzant_hmaruk_0": 49, "Surup": 49, "PowerPlug_Pripyat": 49, "kovyraska_0": 49, "supack_technician_banzaj_0": 49, "Stepsel": 49}
+TECH {"serzant_ivajlov_0": 72, "Linza": 72, "semenyc_0": 72, "supack_technician_banzaj_fourth_0": 72, "multik_0": 72, "nikolaj": 74, "garpia_0": 72, "LinzaM": 66, "supack_technician_banzaj_0": 72, "medlak_0": 72, "PowerPlug_Pripyat": 72, "serz_ivaj_0": 72, "Surup": 72, "SerzEremeev": 66, "serzant_hmaruk_0": 72, "Hors": 72, "Konder": 72, "kovyraska_0": 72, "Stepsel": 72}
 
 ULT {
 "Exoskeleton_Neutral_Armor_EXOprotectionPhysical_Left_1_1": "HeavyExoskeleton_Varta_Armor_EXOprotectionPhysical_Left_1_1",

@@ -192,20 +192,31 @@ At "Overweight" (above the max), walking is blocked too.
 
 These rules come from the vanilla layouts (`reference/upgrade_grid_*.txt`):
 
-- A tier holds either `Top` + `Down` or a single `None`. Never all three.
-- Root nodes sit at H 0 with `ConnectionLines [None]`.
+- Each tier has **three rows**: `Top`, `None` (middle) and `Down`. Vanilla uses all three in one tier, e.g. Neutral exo Body tier 2 has radiation on top, sprint in the middle and psy at the bottom. So a column holds at most 9 nodes.
+- Two nodes on the same column + tier + row are drawn on top of each other. Vanilla has several of these (section 11), and the artifact belt added two more on every armor.
+- Root nodes sit at H 0 with `ConnectionLines [None]`. A root at H 1 or 2 works but has no line into it (the belt slots).
 - A node's line value follows its **own** row: `Top` node → `Down`, `Down` node → `Top`, `None` node → `Middle`. There is one entry per required node.
-- In vanilla, the `Stock` column only holds the Faust psy quest node at 0 `Top`. It is the free column for new lines.
+- Requirements in vanilla always point one tier to the left in the same column. The exception is psy III on some suits, which also needs a tier-1 node.
+- In vanilla, the `Stock` column only holds the Faust psy quest node at 0 `Top`; no other armor upgrade in the game or in the installed mods uses it.
+- The Faust node is one shared record on every armor. Quests add it to technicians and fire on its install by SID, so **it cannot be moved or copied**.
 
-The rework's Stock column:
+The rework's Stock column (v2):
 
-| Position | Node |
-|---|---|
-| 0 Top | Faust |
-| 0 Down | speed I |
-| 1 Top | hand servos (requires speed I) |
-| 1 Down | speed II |
-| 2 Down | speed III |
+| Row | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|
+| Top | Faust psy (quest) | Belt slots I (all armors) | Belt slots II |
+| Middle | Hand servos I | Hand servos II | Hand servos III |
+| Bottom | Leg actuators I (Heavy Freedom/Duty: sprint + legs I) | Leg actuators II | Leg actuators III |
+
+The full layout of every suit is on the [review page](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U). A copy is in [exo_schema_review.html](exo_schema_review.html).
+
+### Verification tools
+
+Run these after every layout change:
+- `tools/schema.py` builds the effective model of all 10 suits: vanilla + MergedFix files, with the belt records via `BELT_UPG=<AB_Upgrades.cfg>`.
+- `tools/verify.py` reports overlaps, missing records, one-way or broken blocks, line counts and free slots.
+- `tools/coverage.py` reports technician coverage and unreachable nodes (see [TECHNICIANS.md](TECHNICIANS.md)).
+- `tools/gen_html.py` draws the ASCII schemas and the review page.
 
 ### Classifying nodes by effect
 
@@ -272,7 +283,8 @@ The game must be closed. Vortex hardlinks `~mods`, so never edit installed mod f
 
 1. **Carry units:** standard exo on, then off. The inventory max weight should read 140 with it on and 80 with it off. If it reads about 80.6, the game took the values as fractions; switch to the vanilla `NN.0%` style.
 2. **Suit weight:** the tooltip and inventory should show 30 / 65 / 55 kg. Use freshly generated suits (trader restock or a new spawn).
-3. **Upgrade screen:** the Stock column should show Faust, the speed line (0 Down → 1 Down → 2 Down) and the hand servos (1 Top). Check the Heavy Freedom/Duty layout: sprint at 0 Down.
+3. **Upgrade screen:** the Stock column should show Faust and the belt slots on top, hand servos I–III in the middle and leg actuators I–III at the bottom. On the Heavy Freedom/Duty exos, the bottom row starts with sprint. Compare with the [review page](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U).
+7. **"Needs" semantics:** on a Heavy Duty exo, buy chemical I only and check that electrical II unlocks. See [TECHNICIANS.md § 6](TECHNICIANS.md#6-needs-with-two-required-upgrades).
 4. **Speed tiers:** time a fixed run with tier 0 and with tier III. If nothing changes, `MovementSpeed` is not the right type; try `VelocityChange` with the same percentages.
 5. **Weight effects:** installing a steel plate raises the suit weight by 8 or 10 kg, and carbon housings lower it.
 6. **Technicians:** a technician who serviced the suit before (e.g. Harpia, Shurup) should offer the new nodes. Check the Ultimate Heavy Varta tree.
@@ -323,3 +335,7 @@ Edit the `MRG_Servo*` values and the `MRG_Panzer_HandServos` children in `build_
 | Old suit keeps old weight | Value stored in the save item | Test with a newly generated suit. |
 | Carry bonus far too big or tiny | Unit mismatch (`%` vs plain kg) | See checklist item 1. |
 | Ultimate Heavy Varta changes when the Neutral exo is edited | It shares the Neutral nodes | Use its own cloned tree (this rework). |
+| Two upgrade icons on top of each other, one can't be clicked | Two nodes on the same column + tier + row. Vanilla: Mercenary, Monolith, Varta, Heavy Freedom, Panzer (Body column); artifact belt slots on every armor (Body tiers 1–2, bottom) | Move one node to the free row of the same tier (bpatch `VerticalPosition` + `ConnectionLines`); belt slots moved to Stock tiers 2–3, top (v2). |
+| Node never appears | `VerticalPosition` value misspelled (vanilla Heavy Duty fire lining had `top`), or the list entry has no record (vanilla "ghost" entries) | Write the enum exactly (`Top` / `None` / `Down`); drop ghost entries from the suit list. |
+| Buying A doesn't lock B, but buying B locks A | One-way block (vanilla Heavy Freedom radiation III / psy III) | Give both nodes the other in `BlockingUpgradePrototypeSIDs`. |
+| Node on screen but no technician offers it | SID missing from every technician's `Upgrades` | See [TECHNICIANS.md](TECHNICIANS.md); run `tools/coverage.py`. |

@@ -4,7 +4,9 @@ A config rework of all 10 player exoskeletons in S.T.A.L.K.E.R. 2: Heart of Chor
 
 It ships inside the author's merged compatibility patch `~mods\ZZZ-MergedFix`, which loads after OXA Prototype, the Triple Artifact Belt, BPR and the New Armor Mod. These mods only change protection and upgrade lists; none of them touches exo weight or carry values.
 
-> **Status (2026-11-29):** installed, not yet tested in game. See the test checklist in [docs/ARMOR_GUIDE.md](docs/ARMOR_GUIDE.md#9-in-game-test-checklist).
+> **Status (2026-11-29):** v2 installed (servo tiers, vanilla layout fixes, technician fixes), not yet tested in game. See the test checklist in [docs/ARMOR_GUIDE.md](docs/ARMOR_GUIDE.md#9-in-game-test-checklist).
+>
+> **Upgrade schema of all 10 exos:** [review page (artifact)](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U), private to the author's account. A copy is at [docs/exo_schema_review.html](docs/exo_schema_review.html). It shows ASCII layouts per suit (installed and before), every node with its slot, effects, requirements, exclusions and cost, the either/or table, the overlaps that were fixed, and technician coverage.
 
 ## What it changes
 
@@ -39,7 +41,23 @@ The first column is the standard value; the second is the value for the battle a
 | Capacity / backpack nodes | — | +15 kg on both limits (was +10%) | — | — |
 | Stamina nodes | servo tuning | stamina regeneration only (the old −1 kg removed) | — | — |
 
-**Hand servos (all 10 suits):** weapon sway −30%, recoil −25%, spread −10%. The tooltip shows "Accuracy +25%".
+**Hand servos (all 10 suits, three tiers on the Stock middle row):**
+- Tier I: sway −10%, recoil −10%.
+- Tier II: sway −10%, recoil −8%, spread −5%.
+- Tier III: sway −10%, recoil −7%, spread −5%.
+
+The totals are sway −30%, recoil −25%, spread −10%. Each tier needs the one before. On the Varta battle, Heavy Monolith and Panzer exos, the old single servo node in the Body column was removed.
+
+**Vanilla fixes (v2):**
+- **Overlapping nodes:** moved to the free row of the same tier on the Mercenary, Monolith, Varta, Heavy Freedom and Panzer exos.
+- **Artifact belt slots:** moved off the vanilla nodes they covered, to Stock tiers 2–3 top, on every armor.
+- **Heavy Freedom:** the one-way block (radiation III / psy III) is now mutual.
+- **Heavy Duty:** the row typo is fixed.
+- **Ghost entries:** dropped from the suit lists.
+- **Panzer:** the ceramic-plate line count is fixed.
+- **Technicians:** Nikolaj can now install the belt slots.
+
+See [docs/TECHNICIANS.md](docs/TECHNICIANS.md).
 
 **Leg actuators (new Stock-column line):**
 - Tier I: +5% movement speed.
@@ -62,6 +80,9 @@ Details are in the guide.
 | Path | What |
 |---|---|
 | [docs/ARMOR_GUIDE.md](docs/ARMOR_GUIDE.md) | **Reusable guide** for adding or changing armor capabilities: game data model, effect types, units, the upgrade grid, override rules, technicians, texts, packing, engine limits, recipes, test checklist and a symptom table. |
+| [docs/TECHNICIANS.md](docs/TECHNICIANS.md) | How technicians decide what they can install: vanilla tiers, OXA's replaced lists, quest-added upgrades, how to append, the checklist for every new upgrade, and the "needs" semantics. |
+| [docs/exo_schema_review.html](docs/exo_schema_review.html) | Offline copy of the [review page](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U). |
+| `tools/schema.py`, `verify.py`, `coverage.py`, `gen_html.py`, `proposal.py` | Layout model of all 10 suits, overlap/link checks, technician coverage, the ASCII review page, and the v2 layout proposal. |
 | `tools/build_exo.py` | Generator. Reads the pristine MergedFix config files, writes the reworked ones. All values are constants at the top. |
 | `tools/add_keys_exo.py`, `tools/exo_upgrade_keys.json` | Adds the UA/EN texts of the new upgrade nodes to the text (LocalizationDatabase) chunk. |
 | `tools/pack_exo.ps1` | Copies the generated configs into the MergedFix staging folder, packs the P pak and the B text container, backs up and installs. The paths at the top point at the author's folders. |

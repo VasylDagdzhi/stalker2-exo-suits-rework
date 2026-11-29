@@ -1,0 +1,31 @@
+===== Exoskeleton_Neutral_Armor
+  BLOCK-MISSING protectionChemical_protectionTherma_Left_3_1 blocks protectionChemical_protectionTherma_Left_3_2
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0N Handguard0D Handguard1N Handguard2N Handguard2D Body0N Body2N Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== Exoskeleton_Mercenaries_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0N Handguard0D Handguard1N Handguard2N Body0N Body1N Body2:any PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== Exoskeleton_Svoboda_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0N Handguard1N Handguard1D Handguard2N Body0D Body2N PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== Exoskeleton_Monolith_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0N Handguard0D Handguard1N Handguard2N Body0N Body2N Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== BattleExoskeleton_Varta_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0T Handguard0N Handguard1N Handguard2N Body0N Body2:any PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== HeavyExoskeleton_Svoboda_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1T Barrel1D Barrel2N Handguard0N Handguard1N Handguard1D Handguard2T Handguard2D Body0N Body1N Body2N PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== HeavyExoskeleton_Dolg_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1T Barrel1D Barrel2N Handguard0N Handguard1N Handguard1D Handguard2N Body0N Body1N Body2N Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== HeavyExoskeleton_Monolith_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0T Barrel0N Barrel1N Barrel2N Handguard0N Handguard0D Handguard1N Handguard2N Body0N Body2N Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== Exoskeleton_Dolg_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Barrel2D Handguard0N Handguard1N Handguard1D Handguard2N Body0N Body1T Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
+===== HeavyExoskeleton_Varta_Armor
+  FLOATING AB_Slots1 at Stock H1 Top has no requirement
+  FREE Barrel0N Barrel0D Barrel1N Barrel2N Handguard0N Handguard0D Handguard1N Handguard2N Handguard2D Body0N Body2N Body2D PistolGrip0N PistolGrip1N PistolGrip1D PistolGrip2N
