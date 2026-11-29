@@ -1,0 +1,218 @@
+{
+ "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_1_1_name": [
+  "Сталеві вставки",
+  "Steel inserts"
+ ],
+ "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_1_1_description": [
+  "Сталеві плити спереду й ззаду (клас NIJ III: тримають гвинтівкову кулю 7,62×51). Дешево і важко.",
+  "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Aramid_name": [
+  "Арамідна підкладка",
+  "Aramid backer"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Aramid_description": [
+  "Кевларовий м'який шар за плитами (клас IIIA: тримає пістолетні кулі й уламки, ловить відколи плит). Арамід обвуглюється, а не горить.",
+  "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_SidePlates_name": [
+  "Бокові плити",
+  "Side plates"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_SidePlates_description": [
+  "Бокові, плечові та пахові плити на тому ж носії: влучання повз передню плиту теж зупиняються.",
+  "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+ ],
+ "sid_upgrades_MRG_Pz_EXOMaxDurability_Left_2_1_name": [
+  "Титановий носій",
+  "Titanium frame"
+ ],
+ "sid_upgrades_MRG_Pz_EXOMaxDurability_Left_2_1_description": [
+  "Титановий плитоносій і кріплення замість сталевих: міцніше й легше.",
+  "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+ ],
+ "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_3_1_name": [
+  "Керамічне чоло",
+  "Ceramic face"
+ ],
+ "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_3_1_description": [
+  "Лицьовий шар із карбіду бору (клас NIJ IV: тримає бронебійну .30-06 M2). Броня сягає межі: гвинтівкові кулі, навіть бронебійні, зупиняються на плиті.",
+  "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+ ],
+ "sid_upgrades_MRG_Pz_reductionWeight_Left_2_2_name": [
+  "Карбонові кожухи",
+  "Carbon housings"
+ ],
+ "sid_upgrades_MRG_Pz_reductionWeight_Left_2_2_description": [
+  "Кожухи приводів і каркаса з вуглепластику. Тільки економія ваги.",
+  "Carbon-fibre covers for actuators and frame. Pure weight saving."
+ ],
+ "sid_upgrades_MRG_Pz_protectionThermal_Left_1_2_name": [
+  "Шар номексу",
+  "Nomex layer"
+ ],
+ "sid_upgrades_MRG_Pz_protectionThermal_Left_1_2_description": [
+  "Вогнетривка арамідна тканина зовні: витримує кілька секунд у полум'ї спалаху.",
+  "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Membrane_name": [
+  "Бутилова мембрана",
+  "Butyl membrane"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Membrane_description": [
+  "Бар'єр із бутилкаучуку, як у протихімічних рукавицях і чоботах. Кислоти й отруйні рідини зупиняються тут.",
+  "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+ ],
+ "sid_upgrades_MRG_Pz_protectionElectrical_Left_1_1_name": [
+  "Діелектрична підкладка",
+  "Dielectric liner"
+ ],
+ "sid_upgrades_MRG_Pz_protectionElectrical_Left_1_1_description": [
+  "Ізолювальна гумова підкладка, як у спорядженні електромонтерів класів 0–4 (до 36 кВ).",
+  "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HeatCoat_name": [
+  "Тепловідбивне покриття",
+  "Heat coating"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HeatCoat_description": [
+  "Алюмінієве покриття, як у костюмах аеродромних рятувальників: відбиває більшість теплового випромінювання. Рятує поруч із «Жаркою».",
+  "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Seals_name": [
+  "Герметичні з'єднання",
+  "Sealed joints"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Seals_description": [
+  "Ущільнені манжети на шиї, зап'ястях і чоботах та газонепроникні блискавки: костюм стає паронепроникним, як захисний костюм рівня A. Тримає й радіоактивний пил.",
+  "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Faraday_name": [
+  "Сітка Фарадея",
+  "Faraday mesh"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Faraday_description": [
+  "Струмопровідний костюм, що веде струм повз тіло: у таких монтери торкаються проводів під 765 кВ. Рятує в «Електрі».",
+  "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+ ],
+ "sid_upgrades_MRG_Pz_protectionThermal_protectionChemica_Left_3_1_name": [
+  "Вогне-хімічна оболонка",
+  "Fire + Chem"
+ ],
+ "sid_upgrades_MRG_Pz_protectionThermal_protectionChemica_Left_3_1_description": [
+  "Військова композитна оболонка проти вогню і хімії.",
+  "Military fire-and-chemical composite outer shell."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Rebreather_name": [
+  "Ребризер",
+  "Rebreather"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Rebreather_description": [
+  "Замкнений дихальний апарат: жодного зовнішнього повітря. Вдихнутий радіоактивний пил — головна радіаційна загроза в зоні, тож це дає більше за будь-який свинець.",
+  "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+ ],
+ "sid_upgrades_MRG_Pz_protectionChemical_protectionElectrical_Left_3_2_name": [
+  "Струмопровідна хімзахисна оболонка",
+  "Electro + Chem"
+ ],
+ "sid_upgrades_MRG_Pz_protectionChemical_protectionElectrical_Left_3_2_description": [
+  "Композитний хімзахисний шар зі струмопровідною основою.",
+  "Conductive chemical-barrier composite."
+ ],
+ "sid_upgrades_MRG_Pz_EXOregenerationStamina_Right_1_1_name": [
+  "Енергоблок",
+  "Power cell"
+ ],
+ "sid_upgrades_MRG_Pz_EXOregenerationStamina_Right_1_1_description": [
+  "Більший акумулятор і налаштований контролер сервоприводів: приводи беруть на себе більше зусиль і більше вантажу.",
+  "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+ ],
+ "sid_upgrades_MRG_Pz_protectionRadiation_Left_1_2_name": [
+  "Радіаційний щит I",
+  "Rad shield I"
+ ],
+ "sid_upgrades_MRG_Pz_protectionRadiation_Left_1_2_description": [
+  "Свинцево-полімерний щит над тазом і тулубом, що береже кістковий мозок. Носимий свинець слабко тримає жорстке гамма, тож приріст помірний.",
+  "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+ ],
+ "sid_upgrades_MRG_Pz_Backpack_Right_2_1_name": [
+  "Вантажна рама",
+  "Back frame"
+ ],
+ "sid_upgrades_MRG_Pz_Backpack_Right_2_1_description": [
+  "Несуча рама на спинних приводах: костюм передає вагу рюкзака на землю через власні ноги.",
+  "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+ ],
+ "sid_upgrades_MRG_Pz_AddRunEffect_Right_3_1_name": [
+  "Спринтовий режим",
+  "Sprint drive"
+ ],
+ "sid_upgrades_MRG_Pz_AddRunEffect_Right_3_1_description": [
+  "Режим підвищеної потужності енергоблока: у костюмі можна бігти.",
+  "High-output mode of the power cell: allows sprinting in the suit."
+ ],
+ "sid_upgrades_MRG_Pz_protectionRadiation_Left_2_2_name": [
+  "Радіаційний щит II",
+  "Rad shield II"
+ ],
+ "sid_upgrades_MRG_Pz_protectionRadiation_Left_2_2_description": [
+  "Щит розширено на стегна і плечі. Невеликий приріст за таку вагу — як і в реальності.",
+  "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+ ],
+ "sid_upgrades_MRG_Pz_EXOMaxDurability_Left_2_2_name": [
+  "Титановий скелет",
+  "Ti skeleton"
+ ],
+ "sid_upgrades_MRG_Pz_EXOMaxDurability_Left_2_2_description": [
+  "Титановий хребет і шарніри: міцніший каркас дає приводам працювати з більшим навантаженням.",
+  "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HeavyDrives_name": [
+  "Потужні приводи",
+  "Heavy drives"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HeavyDrives_description": [
+  "Високомоментні приводи стегон і колін. Справжні силові екзоскелети (Sarcos Guardian XO) несуть близько 90 кг вантажу.",
+  "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+ ],
+ "sid_upgrades_MRG_Pz_PSY_Left_3_2_name": [
+  "Псі-демпфер",
+  "Psy damper"
+ ],
+ "sid_upgrades_MRG_Pz_PSY_Left_3_2_description": [
+  "Гасник псі-поля в комірному блоці (технологія Зони, реальних аналогів немає).",
+  "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HipPack_name": [
+  "Поясний енергоблок",
+  "Hip power pack"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HipPack_description": [
+  "Другий акумулятор на поясі живить приводи ніг.",
+  "Second battery on the belt feeding the leg actuators."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Hemostatic_name": [
+  "Гемостатична підкладка",
+  "Hemostatic liner"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_Hemostatic_description": [
+  "Внутрішній шар із каоліновим гемостатиком (типу QuikClot) під плитами: кровотеча зупиняється швидше.",
+  "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HipActuators_name": [
+  "Стегнові приводи",
+  "Hip actuators"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_HipActuators_description": [
+  "Силові стегнові шарніри знімають вагу поясного спорядження з носія.",
+  "Powered hip joints that take the belt load off the wearer."
+ ],
+ "sid_upgrades_MRG_Pz_MRG_AutoInjector_name": [
+  "Автоін'єктор",
+  "Auto-injector"
+ ],
+ "sid_upgrades_MRG_Pz_MRG_AutoInjector_description": [
+  "Армійський автоін'єктор зі знеболювальним і коагулянтом, який костюм вводить сам, коли фіксує поранення: повільне відновлення здоров'я.",
+  "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+ ]
+}

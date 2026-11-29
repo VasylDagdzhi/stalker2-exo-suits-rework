@@ -65,6 +65,28 @@ P_PANZER = 'GameData/UpgradePrototypes/zzzz_MRG_PanzerExo.cfg'
 P_EFF = 'GameData/EffectPrototypes/zzzz_MRG_Effects.cfg'
 P_TECH = 'GameData/NPCPrototypes/zzzz_MRG_Technicians.cfg'
 P_BELT = 'GameData/UpgradePrototypes/zzzz_MRG_BeltCost.cfg'
+P_MAX = 'GameData/ObjEffectMaxParamsPrototypes/zzzz_MRG_MaxParams.cfg'
+P_CLASS = 'GameData/ItemPrototypes/ArmorPrototypes/zzzz_MRG_ArmorClasses.cfg'
+P_CLASS_DLX = 'DLCGameData/Deluxe/ItemPrototypes/ArmorPrototypes/zzzz_MRG_ArmorClasses.cfg'
+P_NAM = 'Mods/ZK_NewArmorMod/Content/GameLite/ModGameData/NewArmorMod/ItemPrototypes/ArmorPrototypes/NAM.cfg'
+HERE = os.path.dirname(os.path.abspath(__file__))
+PZ = 'Exoskeleton_Dolg_Armor'
+KEYS_OUT = {}                     # text keys generated here (written to exo_generated_keys.json for add_keys_exo.py)
+# weight-limit caps (ObjEffectMaxParams): vanilla +140 max weight / +90 no-penalty weight -> user wants past 140 kg
+CARRY_CAPS = {'PenaltyLessWeight': (1, 250), 'AdditionalInventoryWeight': (9, 250)}
+# artifact slots by suit class (user, 2026-11-29): (slots, radiation-protected); light suits keep vanilla
+CLASS_BASIC = ['Battle_Dolg_Armor', 'Battle_Spark_Armor', 'Battle_Svoboda_Armor', 'Default_Military_Armor', 'Battle_Dolg_End_Armor']
+CLASS_SEALED = ['SEVA_Neutral_Armor', 'SEVA_Dolg_Armor', 'SEVA_Spark_Armor', 'SEVA_Svoboda_Armor', 'SciSEVA_Scientific_Armor',
+                'Anomaly_Scientific_Armor', 'Anomaly_Scientific_Armor_PSY_preinstalled']
+CLASS_SEALED_DLX = ['SEVA_Monolith_Armor']
+CLASS_SEALED_NAM = ['Battle_Neutral_Armor', 'Battle_Proto_Armor']
+CLASS_HEAVY = ['Heavy_Dolg_Armor', 'HeavyBattle_Spark_Armor', 'Heavy_Mercenaries_Armor', 'Heavy_Svoboda_Armor', 'Battle_Varta_Armor',
+               'Heavy2_Military_Armor', 'Battle_Monolith_Armor', 'HeavyAnomaly_Monolith_Armor', 'HeavyAnomaly_Scientific_Armor',
+               'HeavyAnomaly_Spark_Armor']
+CLASS_HEAVY_DLX = ['HeavyAnomaly_SIRCA_Armor']
+SLOT_CLASS = {**{s: (3, False) for s in CLASS_BASIC}, **{s: (3, True) for s in CLASS_SEALED + CLASS_SEALED_DLX + CLASS_SEALED_NAM},
+              **{s: (4, True) for s in CLASS_HEAVY + CLASS_HEAVY_DLX}}
+SLOT_BLOCK = [f'ArtifactSlotBlockEffect3_Slot{i}' for i in range(1, 6)]
 P_NEW_UPG = 'GameData/UpgradePrototypes/zzzz_MRG_ExoRework.cfg'
 P_NEW_EFF = 'GameData/EffectPrototypes/zzzz_MRG_ExoEffects.cfg'
 
@@ -379,6 +401,8 @@ REPORT = []
 for s in STD + BATTLE + HEAVY:
     g = GROUP[s]
     info, new = plan_suit(s, LISTS[s], g)
+    if s == PZ:
+        new = {}                                                 # the Panzer gets its own v2 tree below
     pre = s + '_'
     for u, effs in new.items():
         if u == OLD_SERVO.get(s):
@@ -415,10 +439,15 @@ def lines_block(l):
     return '   ConnectionLines : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = EConnectionLineState::{x}\n' for i, x in enumerate(l)) + '   struct.end\n'
 
 
+exec(open(os.path.join(HERE, 'build_panzer.py'), encoding='utf-8').read())      # Panzer v2 tree + texts (fills BP/UPG/LISTS)
 for sid, v in ROW_MOVES.items():
+    if sid.startswith(PZ + '_'):
+        continue                                                 # Panzer layout comes from its v2 tree
     n = len(upg(sid).get('RequiredUpgradePrototypeSIDs', []))
     BP[sid].append(f'   VerticalPosition = EUpgradeVerticalPosition::{v}\n' + lines_block([lines_for(v)] * n if n else ['None']))
 for sid, l in LINE_FIX.items():
+    if sid.startswith(PZ + '_'):
+        continue
     BP[sid].append(lines_block(l))
 # user: the Faust psy quest upgrade stays visible on every suit; it still needs its quest flash drive to be installed
 BP['FaustPsyResist_Quest_1_1'].append('   HiddenWihoutItem = false\n')
@@ -470,8 +499,8 @@ def item_eff_list(s):
         base = ['Exoskeleton_Neutral_WeightEffect', 'ArmorConditionalEffect', 'GameplayGasImmune']
     else:
         base = lst(vrec(IB, s), 'EffectPrototypeSIDs')
-    out = [e for e in base if not e.endswith('WeightEffect')]
-    return [f'MRG_ExoCarry_{GROUP[s]}'] + out
+    out = [e for e in base if not e.endswith('WeightEffect') and e not in SLOT_BLOCK]
+    return [f'MRG_ExoCarry_{GROUP[s]}'] + out + SLOT_BLOCK              # exo class: 5 radiation-protected slots built in
 
 
 def patch_item(t, s, extra_list=None):
@@ -497,6 +526,8 @@ for s in STD + BATTLE + HEAVY:
         suit_txt = suit_txt.replace(m.group(0), set_list(m.group(0), 'UpgradePrototypeSIDs', with_new(LISTS[s], NEW_SIDS[s]))
                                     .replace('   UpgradePrototypeSIDs : struct.begin\n', '   UpgradePrototypeSIDs : struct.begin {bskipref}\n'))
 ult_txt = patch_item(ult_txt, ULT, ult_list)
+ult_txt = ult_txt.replace('   Weight = 55.0\n', '   Weight = 55.0\n   ArtifactSlots = 5\n', 1)
+exec(open(os.path.join(HERE, 'build_classes.py'), encoding='utf-8').read())    # artifact-slot classes, weight caps, Panzer marker
 
 # ------------------------------------------------------------------ technicians
 TL = json.load(open(TECHS, encoding='utf-8'))
@@ -529,8 +560,15 @@ EFF += list(WEFF.values())
 wr(P_NEW_EFF, ''.join(EFF))
 wr(P_NEW_UPG, ''.join(UPG))
 for rel, t in ((P_SUIT, suit_txt), (P_ARMOR, armor_txt), (P_ULT, ult_txt), (P_SHARED, shared_txt), (P_PANZER, panzer_txt),
-               (P_EFF, eff_txt), (P_TECH, tech_txt), (P_BELT, belt_txt)):
+               (P_EFF, eff_txt), (P_TECH, tech_txt), (P_BELT, belt_txt), (P_MAX, max_txt), (P_CLASS, ''.join(class_txt)),
+               (P_CLASS_DLX, ''.join(class_dlx))):
     wr(rel, t)
+# the NAM copy lives outside GameLite (Stalker2/Mods/...): written next to the output tree, pack_exo.ps1 copies it
+_p = os.path.join(DST, '..', 'out_mods', *P_NAM.split('/')[1:])
+os.makedirs(os.path.dirname(_p), exist_ok=True)
+open(_p, 'w', encoding='utf-8', newline='').write(nam_txt.replace('\n', CRLF))
+json.dump(KEYS_OUT, open(os.path.join(HERE, 'exo_generated_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(CLASS_REPORT, open(os.path.join(HERE, 'class_report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exo_report.txt'), 'w', encoding='utf-8').write(
     '\n'.join(REPORT) + '\n\nTECH ' + json.dumps(TECH_REPORT) + '\n\nULT ' + json.dumps(cmap, indent=0))
 print('nodes changed', len(REPORT), 'ult clones', len(cmap), 'techs', TECH_REPORT)

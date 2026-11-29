@@ -1,0 +1,192 @@
+<title>Panzer Exo Rework</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Oswald:wght@500&display=swap">
+<style>
+/* Layout: a field technician's sheet - one narrow reading column, schemas in monospace panels that scroll sideways on their own */
+:root {
+  --bg: #eceee8; --panel: #f7f8f4; --fg: #1d221d; --muted: #5d665c; --line: #c9cec3;
+  --accent: #9a5b00; --new: #23784a; --moved: #1d5aa6; --clash: #b0261d; --ext: #6b4fa0;
+  --f-display: 'Oswald', 'Arial Narrow', sans-serif; --f-body: 'IBM Plex Sans', system-ui, sans-serif; --f-mono: 'IBM Plex Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111511; --panel: #181e18; --fg: #dbe2d8; --muted: #93a090; --line: #2e372e;
+  --accent: #e3a33a; --new: #66c58c; --moved: #7cadf2; --clash: #f2776d; --ext: #b9a0ec; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111511; --panel: #181e18; --fg: #dbe2d8; --muted: #93a090; --line: #2e372e;
+  --accent: #e3a33a; --new: #66c58c; --moved: #7cadf2; --clash: #f2776d; --ext: #b9a0ec; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--f-display); font-weight: 500; letter-spacing: .02em; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.1rem; text-transform: uppercase; }
+h2 { font-size: 1.45rem; text-transform: uppercase; }
+h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 18px 0 6px; }
+p { max-width: 68ch; margin: 0; }
+.muted, .code { color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .82em; }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 0; font-size: .85rem; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav a { color: var(--accent); text-decoration: none; } nav a:hover, nav a:focus-visible { text-decoration: underline; }
+.intro { display: grid; gap: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; font-family: var(--f-mono); }
+.pw, .tw { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+pre.schema { margin: 0; padding: 14px 16px; font: 12.5px/1.35 var(--f-mono); }
+.sec { color: var(--accent); font-weight: 600; }
+.lab { color: var(--muted); }
+.wire { color: var(--muted); }
+.note { color: var(--muted); font-style: italic; }
+.new { color: var(--new); font-weight: 600; } .moved { color: var(--moved); font-weight: 600; }
+.clash { color: var(--clash); font-weight: 600; } .ext { color: var(--ext); }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; font-size: .84rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+td.slot, .slot { font-family: var(--f-mono); font-size: .8rem; white-space: nowrap; color: var(--muted); }
+.was { font-size: .75rem; color: var(--moved); }
+.sid { color: var(--muted); }
+td.num { text-align: right; font-family: var(--f-mono); }
+.grp { font-family: var(--f-mono); color: var(--accent); }
+tr.warn td { color: var(--clash); }
+tr.removed td { text-decoration: line-through; color: var(--muted); }
+tr.ghost td { color: var(--muted); font-style: italic; }
+[class^="pill-"] { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.pill-new { color: var(--new); } .pill-moved { color: var(--moved); } .pill-removed { color: var(--clash); text-decoration: none; }
+.cov-full { color: var(--new); font-weight: 600; } .cov-part { color: var(--accent); } .cov-none { color: var(--muted); }
+.suit { display: grid; gap: 6px; padding-top: 10px; border-top: 2px solid var(--fg); }
+ul.chg { margin: 4px 0 0; padding-left: 20px; max-width: 80ch; }
+.decide ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<main>
+<header class="intro">
+<h1>Panzer exo rework</h1>
+<p>The new upgrade tree for the Duty Panzer exoskeleton (<code>Exoskeleton_Dolg_Armor</code>), built as a sealed heavy assault suit. Installed on 29 November 2026 (not yet tested in game); prices are temporarily 150 coupons for testing. Each column has three tiers (left to right) and three rows. Arrows show what an upgrade needs first.</p>
+<div class="legend"><span class="new">[★ new]</span><span class="moved">[★ moved]</span><span class="ext">[from another mod or quest]</span><span>⚑ needs a Panzer flash drive or quest item</span></div>
+</header>
+<section class="decide">
+<h2>The upgrade spots</h2>
+<p>The suit screen has five upgrade columns, each tied to a marker on the suit picture. Two of the markers sit on top of each other, which is why you see four spots:</p>
+<div class="tw"><table><thead><tr><th>Column</th><th>Marker position (vanilla)</th><th>Where it points</th><th>Proposed role</th></tr></thead><tbody>
+<tr><td>Barrel</td><td class="slot">48.6, −80.2</td><td>upper chest</td><td>Chest plates: ballistic protection and the carrier</td></tr>
+<tr class="warn"><td>Handguard</td><td class="slot">53.0, −75.2</td><td>upper chest, 6 units from Barrel: the two overlap</td><td>Outer shell (NBC): fire, chemical, electrical. Marker moved to the shoulder so it gets its own spot (exact numbers tuned from a screenshot).</td></tr>
+<tr><td>Body</td><td class="slot">−0.8, 56.2</td><td>belly</td><td>Power and frame: power cell, sprint, back frame, radiation shield, psy damper</td></tr>
+<tr><td>PistolGrip</td><td class="slot">72.7, 172.7</td><td>hip / belt</td><td>Belt and life support: hip power pack, hip actuators, hemostatic liner, auto-injector. Free now that the exo has its 5 radiation-protected artifact slots built in.</td></tr>
+<tr><td>Stock</td><td class="slot">−49.9, −234</td><td>head ("Modules")</td><td>Modules: Faust psy quest, belt slots, arm servos I–III, leg actuators I–III, unchanged</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Can upgrades really exclude each other?</h2>
+<p class="muted">Every either/or pair in the vanilla exo trees, checked against how real protective suits are built. Your doubt holds: none of them is a physical conflict. The real limits are mass and bulk, and the rework already charges every heavy material against the carry limits. So the proposed Panzer has <b>no either/or locks</b>: every upgrade can be installed together.</p>
+<div class="tw"><table><thead><tr><th>Upgrade A</th><th>Upgrade B</th><th>Suits</th><th>Real conflict?</th><th>Why</th></tr></thead><tbody><tr><td>Psy damper</td><td>Radiation lining</td><td class="num">7</td><td class=""><b>No</b></td><td>A psy damper is electronics in the collar/helmet; a radiation shield is a layer on the torso. Different parts, different places.</td></tr><tr><td>Capacity (back frame)</td><td>Ceramic plates</td><td class="num">6</td><td class=""><b>No</b></td><td>A load frame sits on the back, plates in the front carrier. The only real limit is total mass, which the carry penalty already covers.</td></tr><tr><td>Carbon housings</td><td>Titanium parts</td><td class="num">3</td><td class=""><b>No</b></td><td>Covers and frame are different components; real exos use both.</td></tr><tr><td>Electrical lining</td><td>Fire lining</td><td class="num">2</td><td class=""><b>No</b></td><td>Firefighter and electrician suits stack Nomex over a dielectric layer.</td></tr><tr><td>Electro + Chem</td><td>Fire + Chem</td><td class="num">3</td><td class="warn"><b>Partly</b></td><td>Both are full-suit composite layers; wearing two adds bulk at the joints. A real suit could carry both at a mobility cost, which the weight penalty models.</td></tr><tr><td>Chemical lining</td><td>Fire lining</td><td class="num">2</td><td class=""><b>No</b></td><td>CBRN suits combine a flame-resistant shell with a chemical barrier as standard.</td></tr><tr><td>Carbon housings</td><td>Steel plates</td><td class="num">1</td><td class=""><b>No</b></td><td>Unrelated parts.</td></tr><tr><td>Ceramic plates</td><td>Servo tuning</td><td class="num">1</td><td class=""><b>No</b></td><td>Unrelated parts.</td></tr><tr><td>Radiation lining</td><td>Titanium parts</td><td class="num">1</td><td class=""><b>No</b></td><td>Unrelated parts.</td></tr></tbody></table></div>
+</section>
+<section>
+<h2>Panzer tree (installed)</h2>
+<div class="pw"><pre class="schema"><span class="sec">BARREL column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Steel inserts      ]</span><span class="wire">─────►</span><span class="new">[Side plates       ★]</span><span class="wire">─────►</span><span class="node">[Ceramic face      ⚑]</span>
+
+<span class="lab">MID</span>
+
+<span class="lab">BOT</span>  <span class="new">[Aramid backer     ★]</span><span class="wire">─────►</span><span class="moved">[Titanium frame    ★]</span><span class="wire">─────►</span><span class="moved">[Carbon            ★]</span>
+
+<span class="sec">HANDGUARD column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Nomex layer        ]</span><span class="wire">─────►</span><span class="new">[Heat coating      ★]</span><span class="wire">─────►</span><span class="node">[Fire + Chem       ⚑]</span>
+
+<span class="lab">MID</span>  <span class="new">[Butyl membrane    ★]</span><span class="wire">─────►</span><span class="new">[Sealed joints     ★]</span><span class="wire">─────►</span><span class="new">[Rebreather       ★⚑]</span>
+
+<span class="lab">BOT</span>  <span class="node">[Dielectric liner   ]</span><span class="wire">─────►</span><span class="new">[Faraday mesh      ★]</span><span class="wire">─────►</span><span class="node">[Electro + Chem    ⚑]</span>
+
+<span class="sec">BODY column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Power cell         ]</span><span class="wire">──┬──►</span><span class="moved">[Back frame        ★]</span><span class="wire">─────►</span><span class="moved">[Ti skeleton      ★⚑]</span>
+                            <span class="wire">│</span>
+<span class="lab">MID</span>                         <span class="wire">└──►</span><span class="moved">[Sprint drive      ★]</span><span class="wire">─────►</span><span class="new">[Heavy drives      ★]</span>
+
+<span class="lab">BOT</span>  <span class="moved">[Rad shield I      ★]</span><span class="wire">─────►</span><span class="moved">[Rad shield II     ★]</span><span class="wire">─────►</span><span class="moved">[Psy damper       ★⚑]</span>
+
+<span class="sec">PISTOL GRIP column (containers)</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="new">[Hip power pack    ★]</span><span class="wire">─────►</span><span class="new">[Hip actuators     ★]</span>
+
+<span class="lab">MID</span>
+
+<span class="lab">BOT</span>  <span class="new">[Hemostatic liner  ★]</span><span class="wire">─────►</span><span class="new">[Auto-injector    ★⚑]</span>
+
+<span class="sec">STOCK column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="ext">[Faust psy (quest) ⚑]</span>      <span class="ext">[Belt slots I       ]</span><span class="wire">─────►</span><span class="ext">[Belt slots II      ]</span>
+
+<span class="lab">MID</span>  <span class="node">[Hand servos I      ]</span><span class="wire">─────►</span><span class="node">[Hand servos II     ]</span><span class="wire">─────►</span><span class="node">[Hand servos III    ]</span>
+
+<span class="lab">BOT</span>  <span class="node">[Leg actuators I    ]</span><span class="wire">─────►</span><span class="node">[Leg actuators II   ]</span><span class="wire">─────►</span><span class="node">[Leg actuators III  ]</span></pre></div>
+<details><summary>Panzer tree before this build</summary><div class="pw"><pre class="schema"><span class="sec">BARREL column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Steel plates +8kg  ]</span><span class="wire">──┬──►</span><span class="node">[Titanium -2kg      ]</span><span class="wire">─────►</span><span class="node">[Ceramic plates +4 ⚑]</span>
+                            <span class="wire">│</span>
+<span class="lab">MID</span>                         <span class="wire">│</span>
+                            <span class="wire">│</span>
+<span class="lab">BOT</span>                         <span class="wire">└──►</span><span class="node">[Carbon -3kg        ]</span>
+
+<span class="sec">HANDGUARD column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Fire +0.5kg        ]</span><span class="wire">──┬──►</span><span class="node">[Titanium -2kg      ]</span><span class="wire">──┬──►</span><span class="node">[Fire + Chem +1.5k ⚑]</span>
+                            <span class="wire">│</span>                          <span class="wire">│</span>
+<span class="lab">MID</span>                         <span class="wire">│</span>                          <span class="wire">│</span>
+                            <span class="wire">│</span>                          <span class="wire">│</span>
+<span class="lab">BOT</span>  <span class="node">[Electro +1kg       ]</span><span class="wire">──┘</span>                          <span class="wire">└──►</span><span class="node">[Electro + Chem +1 ⚑]</span>
+
+<span class="sec">BODY column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="clash">[Servo tuning / Rad ]</span><span class="wire">──┐</span>                          <span class="wire">┌──►</span><span class="node">[Exoskeleton_Dolg_Ar]</span>
+                            <span class="wire">│</span>                          <span class="wire">│</span>
+<span class="lab">MID</span>                         <span class="wire">└──►</span><span class="clash">[Capacity / Rad     ]</span><span class="wire">──┼──►</span><span class="node">[Psy               ⚑]</span>
+                                                       <span class="wire">│</span>
+<span class="lab">BOT</span>  <span class="ext">[Belt slots I       ]</span><span class="wire">─────►</span><span class="ext">[Belt slots II      ]</span>  <span class="wire">└──►</span><span class="node">[Hand servos        ]</span>
+
+<span class="sec">PISTOL GRIP column (containers)</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="node">[Rad container 1    ]</span><span class="wire">──┬──►</span><span class="node">[Rad container 3    ]</span><span class="wire">──┬──►</span><span class="node">[Rad container 4    ]</span>
+                            <span class="wire">│</span>                          <span class="wire">│</span>
+<span class="lab">MID</span>                         <span class="wire">│</span>                          <span class="wire">│</span>
+                            <span class="wire">│</span>                          <span class="wire">│</span>
+<span class="lab">BOT</span>  <span class="node">[Rad container 2    ]</span><span class="wire">──┘</span>                          <span class="wire">└──►</span><span class="node">[Rad container 5   ⚑]</span>
+
+<span class="sec">STOCK column</span>
+<span class="lab">     tier 1                     tier 2                     tier 3</span>
+<span class="lab">TOP</span>  <span class="ext">[Faust psy (quest) ⚑]</span>
+
+<span class="lab">MID</span>
+
+<span class="lab">BOT</span>  <span class="node">[Leg actuators I    ]</span><span class="wire">─────►</span><span class="node">[Leg actuators II   ]</span><span class="wire">─────►</span><span class="node">[Leg actuators III  ]</span></pre></div></details>
+</section>
+<section>
+<h2>Every proposed upgrade</h2>
+<p class="muted">Percentages scale the Panzer's own base value (that is how the game applies them). "Load" is taken off both carry limits (the game can only lower a suit's own weight); "suit" lowers the suit's weight. Prices follow the vanilla tiers (7,500 / 15,000 / 30,000 coupons). The four Panzer flash drives: 1 ceramic face, 2 the three shell composites, 3 titanium skeleton and psy damper, 4 auto-injector.</p>
+<div class="tw"><table class="nodes"><thead><tr><th>Column · slot</th><th>Upgrade</th><th>Gives</th><th>Weight</th><th>Needs first</th><th>What it is</th><th>Change</th></tr></thead><tbody><tr class=""><td class="slot">Chest plates<br>1 · top</td><td><b>Steel inserts</b><div class="sid"><code>EXOprotectionPhysical_Left_1_1</code></div></td><td>Strike+15%, Dur+20%</td><td class="num">+8 kg load</td><td>—</td><td>Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy.</td><td></td></tr><tr class="new"><td class="slot">Chest plates<br>1 · bottom</td><td><b>Aramid backer</b><div class="sid"><code>MRG_Aramid</code></div></td><td>Strike+5%, Fire+5%</td><td class="num">+1.5 kg load</td><td>—</td><td>Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Chest plates<br>2 · top</td><td><b>Side plates</b><div class="sid"><code>MRG_SidePlates</code></div></td><td>Strike+15%, Dur+10%</td><td class="num">+5 kg load</td><td>Steel inserts</td><td>Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too.</td><td><span class=pill-new>new</span></td></tr><tr class="moved"><td class="slot">Chest plates<br>2 · bottom<div class="was">was Barrel 2 · top (Titanium parts)</div></td><td><b>Titanium frame</b><div class="sid"><code>EXOMaxDurability_Left_2_1</code></div></td><td>Dur+20%</td><td class="num">-2 kg suit</td><td>Aramid backer</td><td>Titanium plate carrier and mounts instead of steel: stronger and lighter.</td><td><span class=pill-moved>moved</span></td></tr><tr class=""><td class="slot">Chest plates<br>3 · top</td><td><b>Ceramic face</b><div class="sid"><code>EXOprotectionPhysical_Left_3_1</code></div></td><td>Strike+45%, Dur+10%</td><td class="num">+4 kg load</td><td>Side plates ⚑ flash drive 1</td><td>Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate.</td><td></td></tr><tr class="moved"><td class="slot">Chest plates<br>3 · bottom<div class="was">was Barrel 2 · bottom (Carbon housings)</div></td><td><b>Carbon housings</b><div class="sid"><code>reductionWeight_Left_2_2</code></div></td><td>—</td><td class="num">-3 kg suit</td><td>Titanium frame</td><td>Carbon-fibre covers for actuators and frame. Pure weight saving.</td><td><span class=pill-moved>moved</span></td></tr><tr class=""><td class="slot">Outer shell (NBC)<br>1 · top</td><td><b>Nomex layer</b><div class="sid"><code>protectionThermal_Left_1_2</code></div></td><td>Fire+35%</td><td class="num">+0.5 kg load</td><td>—</td><td>Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire.</td><td></td></tr><tr class="new"><td class="slot">Outer shell (NBC)<br>1 · middle</td><td><b>Butyl membrane</b><div class="sid"><code>MRG_Membrane</code></div></td><td>Chem+40%</td><td class="num">+1 kg load</td><td>—</td><td>Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here.</td><td><span class=pill-new>new</span></td></tr><tr class=""><td class="slot">Outer shell (NBC)<br>1 · bottom</td><td><b>Dielectric liner</b><div class="sid"><code>protectionElectrical_Left_1_1</code></div></td><td>Electro+40%</td><td class="num">+1 kg load</td><td>—</td><td>Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV).</td><td></td></tr><tr class="new"><td class="slot">Outer shell (NBC)<br>2 · top</td><td><b>Heat coating</b><div class="sid"><code>MRG_HeatCoat</code></div></td><td>Fire+70%</td><td class="num">+0.5 kg load</td><td>Nomex layer</td><td>Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Outer shell (NBC)<br>2 · middle</td><td><b>Sealed joints</b><div class="sid"><code>MRG_Seals</code></div></td><td>Chem+50%, Rad+5%</td><td class="num">+0.5 kg load</td><td>Butyl membrane</td><td>Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Outer shell (NBC)<br>2 · bottom</td><td><b>Faraday mesh</b><div class="sid"><code>MRG_Faraday</code></div></td><td>Electro+80%</td><td class="num">+1 kg load</td><td>Dielectric liner</td><td>Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly.</td><td><span class=pill-new>new</span></td></tr><tr class=""><td class="slot">Outer shell (NBC)<br>3 · top</td><td><b>Fire + Chem</b><div class="sid"><code>protectionThermal_protectionChemica_Left_3_1</code></div></td><td>Fire+50%, Chem+10%</td><td class="num">+1.5 kg load</td><td>Heat coating ⚑ flash drive 2</td><td>Military fire-and-chemical composite outer shell.</td><td></td></tr><tr class="new"><td class="slot">Outer shell (NBC)<br>3 · middle</td><td><b>Rebreather</b><div class="sid"><code>MRG_Rebreather</code></div></td><td>Chem+40%, Rad+20%</td><td class="num">+2.5 kg load</td><td>Sealed joints ⚑ flash drive 2</td><td>Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer.</td><td><span class=pill-new>new</span></td></tr><tr class=""><td class="slot">Outer shell (NBC)<br>3 · bottom</td><td><b>Electro + Chem</b><div class="sid"><code>protectionChemical_protectionElectrical_Left_3_2</code></div></td><td>Electro+40%, Chem+10%</td><td class="num">+1.5 kg load</td><td>Faraday mesh ⚑ flash drive 2</td><td>Conductive chemical-barrier composite.</td><td></td></tr><tr class=""><td class="slot">Power and frame<br>1 · top</td><td><b>Power cell</b><div class="sid"><code>EXOregenerationStamina_Right_1_1</code></div></td><td>Stam+10%, Cap+10kg</td><td class="num">—</td><td>—</td><td>Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load.</td><td></td></tr><tr class="moved"><td class="slot">Power and frame<br>1 · bottom<div class="was">was Body 1 · top (Rad lining)</div></td><td><b>Rad shield I</b><div class="sid"><code>protectionRadiation_Left_1_2</code></div></td><td>Rad+10%</td><td class="num">+3 kg load</td><td>—</td><td>Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest.</td><td><span class=pill-moved>moved</span></td></tr><tr class="moved"><td class="slot">Power and frame<br>2 · top<div class="was">was Body 2 · middle (Capacity)</div></td><td><b>Back frame</b><div class="sid"><code>Backpack_Right_2_1</code></div></td><td>Cap+25kg</td><td class="num">—</td><td>Power cell</td><td>Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs.</td><td><span class=pill-moved>moved</span></td></tr><tr class="moved"><td class="slot">Power and frame<br>2 · middle<div class="was">was Body 3 · top (Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1)</div></td><td><b>Sprint drive</b><div class="sid"><code>AddRunEffect_Right_3_1</code></div></td><td>Sprint</td><td class="num">—</td><td>Power cell</td><td>High-output mode of the power cell: allows sprinting in the suit.</td><td><span class=pill-moved>moved</span></td></tr><tr class="moved"><td class="slot">Power and frame<br>2 · bottom<div class="was">was Body 2 · middle (Rad lining)</div></td><td><b>Rad shield II</b><div class="sid"><code>protectionRadiation_Left_2_2</code></div></td><td>Rad+5%</td><td class="num">+2 kg load</td><td>Rad shield I</td><td>Shield extended to thighs and upper arms. Small gain for the weight, as in reality.</td><td><span class=pill-moved>moved</span></td></tr><tr class="moved"><td class="slot">Power and frame<br>3 · top<div class="was">was Handguard 2 · top (Titanium parts)</div></td><td><b>Ti skeleton</b><div class="sid"><code>EXOMaxDurability_Left_2_2</code></div></td><td>Dur+20%, Cap+15kg</td><td class="num">-2 kg suit</td><td>Back frame ⚑ flash drive 3</td><td>Titanium spine and joints: a stronger frame lets the actuators run at higher load.</td><td><span class=pill-moved>moved</span></td></tr><tr class="new"><td class="slot">Power and frame<br>3 · middle</td><td><b>Heavy drives</b><div class="sid"><code>MRG_HeavyDrives</code></div></td><td>Cap+20kg</td><td class="num">—</td><td>Sprint drive</td><td>High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload.</td><td><span class=pill-new>new</span></td></tr><tr class="moved"><td class="slot">Power and frame<br>3 · bottom<div class="was">was Body 3 · middle (Psy)</div></td><td><b>Psy damper</b><div class="sid"><code>PSY_Left_3_2</code></div></td><td>Psy+75%</td><td class="num">—</td><td>Rad shield II ⚑ flash drive 3</td><td>Psi-field damper in the collar unit (Zone technology, no real equivalent).</td><td><span class=pill-moved>moved</span></td></tr><tr class="new"><td class="slot">Belt and life support<br>1 · top</td><td><b>Hip power pack</b><div class="sid"><code>MRG_HipPack</code></div></td><td>Cap+10kg</td><td class="num">—</td><td>—</td><td>Second battery on the belt feeding the leg actuators.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Belt and life support<br>1 · bottom</td><td><b>Hemostatic liner</b><div class="sid"><code>MRG_Hemostatic</code></div></td><td>Bleed-1</td><td class="num">—</td><td>—</td><td>Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Belt and life support<br>2 · top</td><td><b>Hip actuators</b><div class="sid"><code>MRG_HipActuators</code></div></td><td>Cap+10kg</td><td class="num">—</td><td>Hip power pack</td><td>Powered hip joints that take the belt load off the wearer.</td><td><span class=pill-new>new</span></td></tr><tr class="new"><td class="slot">Belt and life support<br>2 · bottom</td><td><b>Auto-injector</b><div class="sid"><code>MRG_AutoInjector</code></div></td><td>Health regen</td><td class="num">—</td><td>Hemostatic liner ⚑ flash drive 4</td><td>Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration.</td><td><span class=pill-new>new</span></td></tr></tbody></table></div>
+<p class="muted">Removed from the tree: Hand servos, Rad container, Rad container, Rad container, Rad container, Rad container. The five container upgrades go because the slots and their radiation protection are built into the suit. The modules column stays as it is.</p>
+</section>
+<section>
+<h2>What a fully upgraded Panzer gets</h2>
+<p class="muted">Everything can be installed together. Protection is shown on the game's own scale (strike capped at 10, radiation at 85, the rest at 90).</p>
+<div class="tw"><table><thead><tr><th>Protection</th><th>Base Panzer</th><th>Before, fully upgraded</th><th>Now, fully upgraded</th><th>Game cap</th></tr></thead><tbody><tr><td>Physical (strike)<div class="sid">rifles pierce at 1–3, Gauss 4; at 10 almost every round stops at the plate</div></td><td class="num">5.6</td><td class="num">7.3 <span class="sid">(+30%)</span></td><td class="num"><b>10.0</b> <span class="sid">(+80%)</span></td><td class="num">10</td></tr><tr><td>Thermal<div class="sid">fire anomalies, flamers</div></td><td class="num">32</td><td class="num">44 <span class="sid">(+35%)</span></td><td class="num"><b>84</b> <span class="sid">(+160%)</span></td><td class="num">90</td></tr><tr><td>Electrical<div class="sid">electro anomalies</div></td><td class="num">32</td><td class="num">44 <span class="sid">(+35%)</span></td><td class="num"><b>84</b> <span class="sid">(+160%)</span></td><td class="num">90</td></tr><tr><td>Chemical<div class="sid">acid anomalies, toxic gas</div></td><td class="num">36</td><td class="num">49 <span class="sid">(+35%)</span></td><td class="num"><b>90</b> <span class="sid">(+150%)</span></td><td class="num">90</td></tr><tr><td>Radiation<div class="sid">radiation fields, contaminated dust</div></td><td class="num">60</td><td class="num">78 <span class="sid">(+30%)</span></td><td class="num"><b>84</b> <span class="sid">(+40%)</span></td><td class="num">85</td></tr><tr><td>Psy (including the Faust quest upgrade)<div class="sid">psy fields, controllers</div></td><td class="num">20</td><td class="num">23 <span class="sid">(+15%)</span></td><td class="num"><b>36</b> <span class="sid">(+80%)</span></td><td class="num">90</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Other</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Durability</td><td class="num">+70%</td><td class="num"><b>+80%</b></td></tr><tr><td>Stamina regeneration</td><td class="num">+5%</td><td class="num"><b>+10%</b></td></tr><tr><td>Bleeding</td><td class="num">—</td><td class="num"><b>stops faster (hemostatic liner)</b></td></tr><tr><td>Health</td><td class="num">—</td><td class="num"><b>slow regeneration (auto-injector)</b></td></tr><tr><td>Movement speed (leg actuators)</td><td class="num">+18%</td><td class="num"><b>+18%</b></td></tr><tr><td>Arm servos: sway / recoil / spread</td><td class="num">−30% / −25% / −10%</td><td class="num"><b>−30% / −25% / −10%</b></td></tr><tr><td>Artifact slots</td><td class="num">3 built in + 5 container upgrades</td><td class="num"><b>5 built in, all radiation-protected</b></td></tr></tbody></table></div>
+<h3>Carrying, fully upgraded</h3>
+<div class="tw"><table><thead><tr><th></th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Carry bonus from the suit and its upgrades</td><td class="num">+53.5 kg</td><td class="num"><b>+116.5 kg</b></td></tr><tr><td>No-penalty weight</td><td class="num">103.5 kg <span class="sid">(game cap +90)</span></td><td class="num"><b>166.5 kg</b></td></tr><tr><td>Maximum weight</td><td class="num">133.5 kg <span class="sid">(game cap +140)</span></td><td class="num"><b>196.5 kg</b></td></tr><tr><td>Suit weight (counts against those)</td><td class="num">23 kg</td><td class="num"><b>23 kg</b></td></tr><tr><td>Free load before slowing down</td><td class="num">80.5 kg</td><td class="num"><b>143.5 kg</b></td></tr></tbody></table></div>
+<p class="muted">The 140 kg barrier is a hard game limit: the effect caps allow at most +140 kg on maximum weight and +90 kg on no-penalty weight, whatever the suit gives. The proposal raises both caps to +250 kg. That limit is global, so artifacts and backpacks can then also stack past it.</p>
+</section>
+<section class="decide">
+<h2>For your review</h2>
+<ol>
+<li><b>Carry past 140 kg:</b> the game's carry caps go up to +250 kg. Power cell, back frame, titanium skeleton, heavy drives and the two hip upgrades add +90 kg in total, so the fully upgraded Panzer carries more than today even after the plates and shell take their weight.</li>
+<li><b>Protection that matters:</b> each fully upgraded protection now lands near the game cap. The ceramic face takes strike to the cap of 10, where even AP rifle rounds stop at the plate. The heat coating, Faraday mesh and sealed joints get the biggest boosts, because their real counterparts are what keep people alive next to fire, high voltage and toxic gas. Radiation gains are deliberately modest for the lead layers and large for sealing and breathing, as in reality.</li>
+<li><b>No either/or locks</b> on the Panzer. Mass is the limit instead.</li>
+<li><b>Four columns rebuilt:</b> chest plates, outer shell, power and frame, and belt and life support. 12 upgrades are new; the vanilla ones keep their names and move to where they belong. The modules column stays.</li>
+<li><b>Artifact slots:</b> 5 built in, all radiation-protected (exo class). The container upgrades leave the tree.</li>
+<li><b>Handguard marker moved</b> to the shoulder so all five columns get their own spot.</li>
+<li><b>Saves:</b> vanilla upgrades keep their names, so ones already installed stay installed; they only move on the screen.</li>
+<li><b>Prices:</b> vanilla tier prices. Your earlier merged fix set every Panzer upgrade to 150 coupons; say if that should stay.</li>
+</ol>
+</section>
+</main>

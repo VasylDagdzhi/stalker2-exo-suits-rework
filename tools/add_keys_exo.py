@@ -2,13 +2,17 @@
 """add_keys.py <chunk_in> <chunk_out> : add new text keys (UA + EN for all other slots) to a LocalizationDatabase zen chunk.
 Keys come from MORE_KEYS below; existing keys are replaced (all languages) so text can be revised."""
 import os, sys, struct
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, r'C:\Users\LJner\AppData\Local\Temp\claude\0ed93ef8c287523a\fa87120c-a2d8-4f7a-8e6b-57cb895b406d\scratchpad\tools')
 sys.stdout.reconfigure(encoding='utf-8')
 from autodb import parse, UA
 
 MORE_KEYS = {}
 
 import json as _json
+_gen = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exo_generated_keys.json')
+if os.path.exists(_gen):
+    for _k, _v in _json.load(open(_gen, encoding='utf-8')).items():
+        MORE_KEYS[_k] = tuple(_v)
 for _k, _v in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exo_upgrade_keys.json'), encoding='utf-8')).items():
     MORE_KEYS[_k] = tuple(_v)
 

@@ -360,7 +360,7 @@ ul.chg {{ margin: 4px 0 0; padding-left: 20px; max-width: 80ch; }}
 <main>
 <header class="intro">
 <h1>Exo upgrade schema</h1>
-<p>The upgrade screens of all 10 player exoskeletons as built and installed on 29 November 2026 (exo rework v2), read from the game data plus every installed mod. Each column has three tiers (left to right) and three rows (top, middle, bottom). Arrows show what an upgrade needs first. Each suit also keeps its layout from before this pass, for comparison.</p>
+<p>The upgrade screens of all 10 player exoskeletons as built and installed on 29 November 2026 (exo rework v3: Panzer v2 tree, artifact slots built into the suits), read from the game data plus every installed mod. Each column has three tiers (left to right) and three rows (top, middle, bottom). Arrows show what an upgrade needs first. Each suit also keeps its layout from before this pass, for comparison.</p>
 <div class="legend"><span class="new">[★ new]</span><span class="moved">[★ moved]</span><span class="clash">[A / B] two nodes on one spot</span><span class="ext">[from another mod or quest]</span><span>×A = either/or pair A</span><span>⚑ needs a flash drive or quest item</span></div>
 </header>
 <nav aria-label="Suits">{nav}</nav>

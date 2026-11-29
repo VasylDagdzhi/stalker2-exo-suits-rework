@@ -8,7 +8,35 @@ It ships inside the author's merged compatibility patch `~mods\ZZZ-MergedFix`, w
 >
 > **Upgrade schema of all 10 exos:** [review page (artifact)](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U), private to the author's account. A copy is at [docs/exo_schema_review.html](docs/exo_schema_review.html). It shows ASCII layouts per suit (installed and before), every node with its slot, effects, requirements, exclusions and cost, the either/or table, the overlaps that were fixed, and technician coverage.
 
-## What it changes
+## v3 (2026-11-29): Panzer rework, artifact-slot classes, weight caps
+
+Installed, not yet tested in game. While testing, every exo upgrade temporarily costs 150 coupons and Gabela (Yaniv) stocks all exos.
+
+**Panzer (Duty exo) v2.** A new tree in four columns:
+- chest plates (steel → side plates → ceramic face; aramid → titanium frame → carbon housings);
+- outer shell / NBC (fire, chemical and electrical lines, ending in composites and a rebreather);
+- power and frame (power cell, back frame, sprint drive, titanium skeleton, heavy drives, radiation shields, psy damper);
+- belt and life support (hip power pack, hip actuators, hemostatic liner, auto-injector).
+
+The modules column (Faust, belt slots, arm servos, leg actuators) stays. There are no either/or locks. Every value is tied to a real material; see [docs/panzer_rework.html](docs/panzer_rework.html) and the [Panzer page](https://claude.ai/artifact/RpSyfNM6SqDAutrRuMpCw4). The Handguard marker moved off the Barrel marker; its exact position still needs a screenshot to tune.
+
+Fully upgraded, the Panzer reaches:
+- **Protection:** strike 10 (the cap), thermal 84, electrical 84, chemical 90 (the cap), radiation 84, psy 36.
+- **Carrying:** +116.5 kg carry bonus, 196.5 kg maximum weight, 166.5 kg no-penalty weight.
+
+**Artifact slots belong to the suit.** Slots are built in by class, and so is the radiation protection (the vanilla `ArtifactSlotBlockEffect3_SlotN` effects sit on the suit). The container upgrades left those suits' trees.
+
+| Class | Slots | Radiation-protected |
+|---|---|---|
+| Exoskeletons, including ПСЗ-21W «Штурм» | 5 | yes |
+| Heavy (ПСЗ-9, ПСЗ-12, ПСЗ-20W, Берил-5М, Циркон, Корунд, ССП-100) | 4 | yes |
+| Basic sealed (СЕВА family, ССП-99, New Armor Mod suits) | 3 | yes |
+| Basic military (ПСЗ-5, ПСЗ-7, Х7) | 3 | no |
+| Light suits and jackets | vanilla | vanilla |
+
+**Weight caps raised.** The game capped weight bonuses from all sources at +140 kg on maximum weight and +90 kg on no-penalty weight; that is where the 140 kg barrier came from. Both caps are now +250 kg (`ObjEffectMaxParams`).
+
+## What it changes (v1/v2)
 
 ### Suits
 
@@ -85,12 +113,15 @@ Details are in the guide.
 | [docs/TECHNICIANS.md](docs/TECHNICIANS.md) | How technicians decide what they can install: vanilla tiers, OXA's replaced lists, quest-added upgrades, how to append, the checklist for every new upgrade, and the "needs" semantics. |
 | [docs/exo_schema_review.html](docs/exo_schema_review.html) | Offline copy of the [review page](https://claude.ai/artifact/QQ8ujxh37j9wSfKdzgFD3U). |
 | `tools/schema.py`, `verify.py`, `coverage.py`, `gen_html.py`, `proposal.py` | Layout model of all 10 suits, overlap/link checks, technician coverage, the ASCII review page, and the v2 layout proposal. |
+| `tools/build_panzer.py`, `panzer_nodes.py`, `panzer_texts.py` | Panzer v2 tree: every node with column, tier, row, effects, weight, requirements, flash drive and the real-world reason (`panzer_nodes.py`); Ukrainian texts (`panzer_texts.py`); the build step that re-places vanilla nodes and creates new ones (`build_panzer.py`, run inside `build_exo.py`). |
+| `tools/build_classes.py` | Artifact-slot classes, built-in radiation protection, container removal, weight caps, Panzer marker. Needs the Deluxe DLC item data extracted next to it as `dlc102.bin` (`repak get pakchunk102-Windows.pak .../Deluxe/ItemPrototypes.cfg.bin`). |
+| `tools/panzer_page.py` | Draws the Panzer page. |
 | `tools/build_exo.py` | Generator. Reads the pristine MergedFix config files, writes the reworked ones. All values are constants at the top. |
 | `tools/add_keys_exo.py`, `tools/exo_upgrade_keys.json` | Adds the UA/EN texts of the new upgrade nodes to the text (LocalizationDatabase) chunk. |
 | `tools/pack_exo.ps1` | Copies the generated configs into the MergedFix staging folder, packs the P pak and the B text container, backs up and installs. The paths at the top point at the author's folders. |
 | `tools/cfgbin.py`, `locres.py`, `autodb.py` | Readers for vanilla `.cfg.bin` configs, `.locres` text and the LocalizationDatabase chunk. |
 | `tools/rec.py`, `dump2.py`, `tree.py`, `grid.py`, `modgrep.py`, `exestr.py` | Investigation helpers: print any record; exo weight/carry dump; upgrade trees with effect values; upgrade grid positions; grep mod configs; search the game binary for names. |
-| `generated/` | The generated config files exactly as packed into `zzzzzzzzzzzz_MergedFix_P.pak` (under `Stalker2/Content/GameLite`). |
+| `generated/` | The generated config files as packed into `zzzzzzzzzzzz_MergedFix_P.pak`: `GameLite/` (under `Stalker2/Content/GameLite`) and `Mods/` (the merged New Armor Mod copy, under `Stalker2/Mods`). |
 | `reference/` | Dumps used for the design: vanilla weights and carry, vanilla upgrade trees, weight thresholds, the upgrade grid before and after, the per-node effect changes. |
 
 The merged patch's other contents (OXA copies, trader stock, the other suits) are not in this repository; only the files this rework touches are.

@@ -16,11 +16,6 @@
    "Exoskeleton_Neutral_Armor_protectionRadiation_Left_2_2",
    "Exoskeleton_Neutral_Armor_PSY_Left_2_3",
    "Exoskeleton_Neutral_Armor_PSY_Left_3_1",
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_1",
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_2",
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_3",
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_4",
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_5",
    "Exoskeleton_Neutral_Armor_MRG_HandServos",
    "Exoskeleton_Neutral_Armor_MRG_Speed1",
    "Exoskeleton_Neutral_Armor_MRG_Speed2",
@@ -52,7 +47,7 @@
     "summary": [
      "Strike+15%",
      "Dur+20%",
-     "+8kg"
+     "Cap+-8kg"
     ],
     "label": "Steel plates"
    },
@@ -130,7 +125,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+4kg"
+     "Cap+-4kg"
     ],
     "label": "Ceramic plates"
    },
@@ -200,9 +195,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Neutral_Armor_protectionElectrical_Left_2_2": {
     "part": "Handguard",
@@ -224,9 +219,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Neutral_Armor_protectionChemical_protectionTherma_Left_3_1": {
     "part": "Handguard",
@@ -254,9 +249,9 @@
     "summary": [
      "Chem+15%",
      "Fire+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Chem + Fire"
+    "label": "Capacity"
    },
    "Exoskeleton_Neutral_Armor_EXOregenerationStamina_Right_1_1": {
     "part": "Body",
@@ -318,9 +313,9 @@
     ],
     "summary": [
      "Rad+10%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Neutral_Armor_protectionRadiation_Left_2_2": {
     "part": "Body",
@@ -344,9 +339,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Neutral_Armor_PSY_Left_2_3": {
     "part": "Body",
@@ -397,116 +392,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Neutral_Armor_MRG_RadContainer_1",
-     "Exoskeleton_Neutral_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Neutral_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "Exoskeleton_Neutral_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_Exoskeleton_Neutral_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "Exoskeleton_Neutral_Armor_MRG_HandServos": {
     "part": "Stock",
@@ -654,7 +539,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -727,11 +612,6 @@
    "Exoskeleton_Mercenaries_Armor_protectionRadiation_Left_1_2",
    "Exoskeleton_Mercenaries_Armor_protectionRadiation_Left_2_1",
    "Exoskeleton_Mercenaries_Armor_PSY_Left_2_2",
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_1",
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_2",
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_3",
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_4",
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_5",
    "Exoskeleton_Mercenaries_Armor_MRG_HandServos",
    "Exoskeleton_Mercenaries_Armor_MRG_Speed1",
    "Exoskeleton_Mercenaries_Armor_MRG_Speed2",
@@ -813,7 +693,7 @@
     "summary": [
      "Strike+10%",
      "Dur+20%",
-     "+8kg"
+     "Cap+-8kg"
     ],
     "label": "Steel plates"
    },
@@ -843,7 +723,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+4kg"
+     "Cap+-4kg"
     ],
     "label": "Ceramic plates"
    },
@@ -891,9 +771,9 @@
     ],
     "summary": [
      "Chem+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_protectionElectrical_Left_2_1": {
     "part": "Handguard",
@@ -917,9 +797,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_protectionThermal_Left_2_2": {
     "part": "Handguard",
@@ -943,9 +823,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "part": "Handguard",
@@ -973,9 +853,9 @@
     "summary": [
      "Fire+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
@@ -1003,9 +883,9 @@
     "summary": [
      "Chem+20%",
      "Electro+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Chem + Electro"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_AddRunEffect_Right_1_1": {
     "part": "Body",
@@ -1047,9 +927,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_protectionRadiation_Left_2_1": {
     "part": "Body",
@@ -1073,9 +953,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Mercenaries_Armor_PSY_Left_2_2": {
     "part": "Body",
@@ -1102,116 +982,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "30000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "30000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_1",
-     "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "30000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "30000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_Exoskeleton_Mercenaries_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "Exoskeleton_Mercenaries_Armor_MRG_HandServos": {
     "part": "Stock",
@@ -1359,7 +1129,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -1435,11 +1205,6 @@
    "Exoskeleton_Svoboda_Armor_PSY_Left_3_2",
    "Exoskeleton_Svoboda_Armor_protectionRadiation_Left_3_1",
    "Exoskeleton_Svoboda_Armor_protectionThermal_Left_1_2",
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_1",
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_2",
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_3",
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_4",
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_5",
    "Exoskeleton_Svoboda_Armor_MRG_HandServos",
    "Exoskeleton_Svoboda_Armor_MRG_Speed1",
    "Exoskeleton_Svoboda_Armor_MRG_Speed2",
@@ -1471,7 +1236,7 @@
     "summary": [
      "Strike+10%",
      "Dur+20%",
-     "+8kg"
+     "Cap+-8kg"
     ],
     "label": "Steel plates"
    },
@@ -1551,7 +1316,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+4kg"
+     "Cap+-4kg"
     ],
     "label": "Ceramic plates"
    },
@@ -1599,9 +1364,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_protectionChemical_Left_2_1": {
     "part": "Handguard",
@@ -1625,9 +1390,9 @@
     ],
     "summary": [
      "Chem+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "part": "Handguard",
@@ -1653,9 +1418,9 @@
     "summary": [
      "Fire+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
@@ -1681,9 +1446,9 @@
     "summary": [
      "Electro+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_EXOregenerationStamina_Right_1_1": {
     "part": "Body",
@@ -1745,9 +1510,9 @@
     ],
     "summary": [
      "Rad+5%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_protectionRadiation_Left_2_2": {
     "part": "Body",
@@ -1771,9 +1536,9 @@
     ],
     "summary": [
      "Rad+5%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_PSY_Left_2_3": {
     "part": "Body",
@@ -1849,9 +1614,9 @@
     ],
     "summary": [
      "Rad+5%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_protectionThermal_Left_1_2": {
     "part": "Handguard",
@@ -1871,119 +1636,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Svoboda_Armor_MRG_RadContainer_1",
-     "Exoskeleton_Svoboda_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Svoboda_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "Exoskeleton_Svoboda_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_Exoskeleton_Svoboda_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
+    "label": "Capacity"
    },
    "Exoskeleton_Svoboda_Armor_MRG_HandServos": {
     "part": "Stock",
@@ -2131,7 +1786,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -2206,11 +1861,6 @@
    "Exoskeleton_Monolith_Armor_protectionRadiation_Left_2_1",
    "Exoskeleton_Monolith_Armor_PSY_Left_2_2",
    "Exoskeleton_Monolith_Armor_PSY_Left_3_1",
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_1",
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_2",
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_3",
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_4",
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_5",
    "Exoskeleton_Monolith_Armor_MRG_HandServos",
    "Exoskeleton_Monolith_Armor_MRG_Speed1",
    "Exoskeleton_Monolith_Armor_MRG_Speed2",
@@ -2266,7 +1916,7 @@
     "summary": [
      "Strike+10%",
      "Dur+20%",
-     "+8kg"
+     "Cap+-8kg"
     ],
     "label": "Steel plates"
    },
@@ -2316,7 +1966,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+4kg"
+     "Cap+-4kg"
     ],
     "label": "Ceramic plates"
    },
@@ -2362,9 +2012,9 @@
     ],
     "summary": [
      "Chem+20%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_protectionThermal_Left_2_1": {
     "part": "Handguard",
@@ -2386,9 +2036,9 @@
     ],
     "summary": [
      "Fire+20%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_protectionElectrical_Left_2_2": {
     "part": "Handguard",
@@ -2410,9 +2060,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "part": "Handguard",
@@ -2438,9 +2088,9 @@
     "summary": [
      "Fire+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
@@ -2466,9 +2116,9 @@
     "summary": [
      "Electro+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_carryingCapacity_Right_1_1": {
     "part": "Body",
@@ -2530,9 +2180,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_protectionRadiation_Left_2_1": {
     "part": "Body",
@@ -2554,9 +2204,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Monolith_Armor_PSY_Left_2_2": {
     "part": "Body",
@@ -2603,114 +2253,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Monolith_Armor_MRG_RadContainer_1",
-     "Exoskeleton_Monolith_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Monolith_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "Exoskeleton_Monolith_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "Exoskeleton_Monolith_Armor_MRG_HandServos": {
     "part": "Stock",
@@ -2858,7 +2400,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -2932,11 +2474,6 @@
    "BattleExoskeleton_Varta_Armor_EXOMaxDurability_Left_2_2",
    "BattleExoskeleton_Varta_Armor_protectionRadiation_Right_1_1",
    "BattleExoskeleton_Varta_Armor_protectionRadiation_Right_2_1",
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_1",
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_2",
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_3",
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_4",
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_5",
    "BattleExoskeleton_Varta_Armor_MRG_Speed1",
    "BattleExoskeleton_Varta_Armor_MRG_Speed2",
    "BattleExoskeleton_Varta_Armor_MRG_Speed3",
@@ -2990,7 +2527,7 @@
     "summary": [
      "Strike+10%",
      "Dur+20%",
-     "+10kg"
+     "Cap+-10kg"
     ],
     "label": "Steel plates"
    },
@@ -3044,7 +2581,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+5kg"
+     "Cap+-5kg"
     ],
     "label": "Ceramic plates"
    },
@@ -3092,9 +2629,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_protectionChemical_Left_2_1": {
     "part": "Handguard",
@@ -3118,9 +2655,9 @@
     ],
     "summary": [
      "Chem+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_protectionThermal_Left_2_2": {
     "part": "Handguard",
@@ -3144,9 +2681,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_protectionThermal_Left_3_2": {
     "part": "Handguard",
@@ -3168,9 +2705,9 @@
     ],
     "summary": [
      "Fire+20%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_protectionChemical_protectionElectrical_Left_3_1": {
     "part": "Handguard",
@@ -3194,9 +2731,9 @@
     "summary": [
      "Electro+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_AddRunEffect_Left_1_1": {
     "part": "Body",
@@ -3282,9 +2819,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_protectionRadiation_Right_2_1": {
     "part": "Body",
@@ -3306,119 +2843,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "BattleExoskeleton_Varta_Armor_MRG_RadContainer_1",
-     "BattleExoskeleton_Varta_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "BattleExoskeleton_Varta_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "BattleExoskeleton_Varta_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_BattleExoskeleton_Varta_Armor_Upgrade_3"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
+    "label": "Capacity"
    },
    "BattleExoskeleton_Varta_Armor_MRG_Speed1": {
     "part": "Stock",
@@ -3566,7 +2993,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -3639,11 +3066,6 @@
    "HeavyExoskeleton_Svoboda_Armor_PSY_Left_3_1",
    "HeavyExoskeleton_Svoboda_Armor_protectionRadiation_Left_3_2",
    "HeavyExoskeleton_Svoboda_Armor_protectionRadiation_Left_2_1",
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_1",
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_2",
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_3",
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_4",
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_5",
    "HeavyExoskeleton_Svoboda_Armor_MRG_Sprint",
    "HeavyExoskeleton_Svoboda_Armor_MRG_HandServos",
    "HeavyExoskeleton_Svoboda_Armor_MRG_Speed2",
@@ -3675,7 +3097,7 @@
     "summary": [
      "Strike+15%",
      "Dur+20%",
-     "+10kg"
+     "Cap+-10kg"
     ],
     "label": "Steel plates"
    },
@@ -3727,7 +3149,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+5kg"
+     "Cap+-5kg"
     ],
     "label": "Ceramic plates"
    },
@@ -3777,9 +3199,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_protectionThermal_Left_1_2": {
     "part": "Handguard",
@@ -3801,9 +3223,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_protectionThermal_protectionChemica_Left_2_1": {
     "part": "Handguard",
@@ -3829,9 +3251,9 @@
     "summary": [
      "Fire+20%",
      "Chem+15%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_protectionChemical_protectionElectrical_Left_3_1": {
     "part": "Handguard",
@@ -3857,9 +3279,9 @@
     "summary": [
      "Electro+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_EXOregenerationStamina_Right_1_1": {
     "part": "Body",
@@ -3977,9 +3399,9 @@
     ],
     "summary": [
      "Rad+5%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_protectionRadiation_Left_2_1": {
     "part": "Body",
@@ -4003,119 +3425,9 @@
     ],
     "summary": [
      "Rad+5%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_1",
-     "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_HeavyExoskeleton_Svoboda_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "30000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Svoboda_Armor_MRG_Sprint": {
     "part": "Stock",
@@ -4265,7 +3577,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -4338,11 +3650,6 @@
    "HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1",
    "HeavyExoskeleton_Dolg_Armor_protectionRadiation_Left_2_2",
    "HeavyExoskeleton_Dolg_Armor_PSY_Left_3_2",
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_1",
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_2",
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_3",
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_4",
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_5",
    "HeavyExoskeleton_Dolg_Armor_MRG_Sprint",
    "HeavyExoskeleton_Dolg_Armor_MRG_HandServos",
    "HeavyExoskeleton_Dolg_Armor_MRG_Speed2",
@@ -4374,7 +3681,7 @@
     "summary": [
      "Strike+20%",
      "Dur+20%",
-     "+10kg"
+     "Cap+-10kg"
     ],
     "label": "Steel plates"
    },
@@ -4470,9 +3777,9 @@
     ],
     "summary": [
      "Chem+20%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2": {
     "part": "Handguard",
@@ -4494,9 +3801,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_protectionElectrical_Left_2_1": {
     "part": "Handguard",
@@ -4520,9 +3827,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "part": "Handguard",
@@ -4548,9 +3855,9 @@
     "summary": [
      "Fire+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
@@ -4576,9 +3883,9 @@
     "summary": [
      "Electro+20%",
      "Chem+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_EXOregenerationStamina_Left_1_1": {
     "part": "Body",
@@ -4618,9 +3925,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1": {
     "part": "Body",
@@ -4670,9 +3977,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Dolg_Armor_PSY_Left_3_2": {
     "part": "Body",
@@ -4699,116 +4006,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_1",
-     "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_HeavyExoskeleton_Dolg_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "HeavyExoskeleton_Dolg_Armor_MRG_Sprint": {
     "part": "Stock",
@@ -4958,7 +4155,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -5033,11 +4230,6 @@
    "HeavyExoskeleton_Monolith_Armor_protectionRadiation_Left_2_1",
    "HeavyExoskeleton_Monolith_Armor_PSY_Left_2_2",
    "HeavyExoskeleton_Monolith_Armor_PSY_Left_3_1",
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_1",
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_2",
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_3",
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_4",
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_5",
    "HeavyExoskeleton_Monolith_Armor_MRG_Speed1",
    "HeavyExoskeleton_Monolith_Armor_MRG_Speed2",
    "HeavyExoskeleton_Monolith_Armor_MRG_Speed3",
@@ -5091,7 +4283,7 @@
     "summary": [
      "Strike+10%",
      "Dur+20%",
-     "+10kg"
+     "Cap+-10kg"
     ],
     "label": "Steel plates"
    },
@@ -5139,7 +4331,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+5kg"
+     "Cap+-5kg"
     ],
     "label": "Ceramic plates"
    },
@@ -5183,9 +4375,9 @@
     ],
     "summary": [
      "Chem+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Chem lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_protectionThermal_Left_2_1": {
     "part": "Handguard",
@@ -5207,9 +4399,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_protectionElectrical_Left_2_2": {
     "part": "Handguard",
@@ -5231,9 +4423,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_protectionChemical_protectionTherma_Left_3_1": {
     "part": "Handguard",
@@ -5257,9 +4449,9 @@
     "summary": [
      "Chem+20%",
      "Fire+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Chem + Fire"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
@@ -5283,9 +4475,9 @@
     "summary": [
      "Chem+20%",
      "Electro+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Chem + Electro"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_EXOMaxDurability_Right_1_1": {
     "part": "Body",
@@ -5327,9 +4519,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_AddRunEffect_Right_2_1": {
     "part": "Body",
@@ -5373,9 +4565,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Monolith_Armor_PSY_Left_2_2": {
     "part": "Body",
@@ -5422,114 +4614,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_1",
-     "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "HeavyExoskeleton_Monolith_Armor_MRG_Speed1": {
     "part": "Stock",
@@ -5677,7 +4761,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -5737,25 +4821,32 @@
  "Exoskeleton_Dolg_Armor": {
   "list": [
    "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_1_1",
+   "Exoskeleton_Dolg_Armor_MRG_Aramid",
+   "Exoskeleton_Dolg_Armor_MRG_SidePlates",
    "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1",
-   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2",
    "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_3_1",
-   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1",
+   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2",
    "Exoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
-   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2",
+   "Exoskeleton_Dolg_Armor_MRG_Membrane",
+   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1",
+   "Exoskeleton_Dolg_Armor_MRG_HeatCoat",
+   "Exoskeleton_Dolg_Armor_MRG_Seals",
+   "Exoskeleton_Dolg_Armor_MRG_Faraday",
    "Exoskeleton_Dolg_Armor_protectionThermal_protectionChemica_Left_3_1",
+   "Exoskeleton_Dolg_Armor_MRG_Rebreather",
    "Exoskeleton_Dolg_Armor_protectionChemical_protectionElectrical_Left_3_2",
    "Exoskeleton_Dolg_Armor_EXOregenerationStamina_Right_1_1",
    "Exoskeleton_Dolg_Armor_protectionRadiation_Left_1_2",
    "Exoskeleton_Dolg_Armor_Backpack_Right_2_1",
-   "Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2",
-   "Exoskeleton_Dolg_Armor_PSY_Left_3_2",
    "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1",
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_1",
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_2",
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_3",
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_4",
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_5",
+   "Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2",
+   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2",
+   "Exoskeleton_Dolg_Armor_MRG_HeavyDrives",
+   "Exoskeleton_Dolg_Armor_PSY_Left_3_2",
+   "Exoskeleton_Dolg_Armor_MRG_HipPack",
+   "Exoskeleton_Dolg_Armor_MRG_Hemostatic",
+   "Exoskeleton_Dolg_Armor_MRG_HipActuators",
+   "Exoskeleton_Dolg_Armor_MRG_AutoInjector",
    "Exoskeleton_Dolg_Armor_MRG_Speed1",
    "Exoskeleton_Dolg_Armor_MRG_Speed2",
    "Exoskeleton_Dolg_Armor_MRG_Speed3",
@@ -5777,96 +4868,22 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionPhysical",
-     "MRG_ExoDur20",
+     "MRG_P_Strike15",
+     "MRG_P_Dur20",
      "MRG_ExoW_p8"
     ],
     "summary": [
-     "Strike+10%",
+     "Strike+15%",
      "Dur+20%",
-     "+8kg"
+     "Cap+-8kg"
     ],
     "label": "Steel plates"
    },
-   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1": {
+   "Exoskeleton_Dolg_Armor_MRG_Aramid": {
     "part": "Barrel",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_1_1"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "150",
-    "hidden": false,
-    "effects": [
-     "Exoskeleton_Dolg_Armor_wearing1",
-     "MRG_ExoW_m2"
-    ],
-    "summary": [
-     "Dur+20%",
-     "-2kg"
-    ],
-    "label": "Titanium parts"
-   },
-   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2": {
-    "part": "Barrel",
-    "h": 1,
-    "v": "Down",
-    "req": [
-     "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_1_1"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Top"
-    ],
-    "cost": "150",
-    "hidden": false,
-    "effects": [
-     "MRG_ExoW_m3"
-    ],
-    "summary": [
-     "-3kg"
-    ],
-    "label": "Carbon housings"
-   },
-   "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_3_1": {
-    "part": "Barrel",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_Exoskeleton_Dolg_Armor_Upgrade_1"
-    ],
-    "lines": [
-     "Down"
-    ],
-    "cost": "150",
-    "hidden": false,
-    "effects": [
-     "MRG_ExoStrike20",
-     "MRG_ExoDur10",
-     "MRG_ExoW_p4"
-    ],
-    "summary": [
-     "Strike+20%",
-     "Dur+10%",
-     "+4kg"
-    ],
-    "label": "Ceramic plates"
-   },
-   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1": {
-    "part": "Handguard",
     "h": 0,
     "v": "Down",
     "req": [],
@@ -5875,17 +4892,119 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionElectrical",
-     "MRG_ExoW_p1"
+     "MRG_P_Strike5",
+     "MRG_P_Fire5",
+     "MRG_ExoW_p1_5"
     ],
     "summary": [
-     "Electro+15%",
-     "+1kg"
+     "Strike+5%",
+     "Fire+5%",
+     "Cap+-1.5kg"
     ],
-    "label": "Electro lining"
+    "label": "Steel plates"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_SidePlates": {
+    "part": "Barrel",
+    "h": 1,
+    "v": "Top",
+    "req": [
+     "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_1_1"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Down"
+    ],
+    "cost": "15000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Strike15",
+     "MRG_P_Dur10",
+     "MRG_ExoW_p5"
+    ],
+    "summary": [
+     "Strike+15%",
+     "Dur+10%",
+     "Cap+-5kg"
+    ],
+    "label": "Steel plates"
+   },
+   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1": {
+    "part": "Barrel",
+    "h": 1,
+    "v": "Down",
+    "req": [
+     "Exoskeleton_Dolg_Armor_MRG_Aramid"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Top"
+    ],
+    "cost": "15000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Dur20",
+     "MRG_ExoW_m2"
+    ],
+    "summary": [
+     "Dur+20%",
+     "-2kg"
+    ],
+    "label": "Titanium parts"
+   },
+   "Exoskeleton_Dolg_Armor_EXOprotectionPhysical_Left_3_1": {
+    "part": "Barrel",
+    "h": 2,
+    "v": "Top",
+    "req": [
+     "Exoskeleton_Dolg_Armor_MRG_SidePlates"
+    ],
+    "block": [],
+    "items": [
+     "Blueprint_Exoskeleton_Dolg_Armor_Upgrade_1"
+    ],
+    "lines": [
+     "Down"
+    ],
+    "cost": "30000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Strike45",
+     "MRG_P_Dur10",
+     "MRG_ExoW_p4"
+    ],
+    "summary": [
+     "Strike+45%",
+     "Dur+10%",
+     "Cap+-4kg"
+    ],
+    "label": "Steel plates"
+   },
+   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2": {
+    "part": "Barrel",
+    "h": 2,
+    "v": "Down",
+    "req": [
+     "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Top"
+    ],
+    "cost": "30000",
+    "hidden": false,
+    "effects": [
+     "MRG_ExoW_m3"
+    ],
+    "summary": [
+     "-3kg"
+    ],
+    "label": "Carbon housings"
    },
    "Exoskeleton_Dolg_Armor_protectionThermal_Left_1_2": {
     "part": "Handguard",
@@ -5897,50 +5016,142 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionThermal",
+     "MRG_P_Fire35",
      "MRG_ExoW_p0_5"
     ],
     "summary": [
-     "Fire+15%",
-     "+0.5kg"
+     "Fire+35%",
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
-   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2": {
+   "Exoskeleton_Dolg_Armor_MRG_Membrane": {
+    "part": "Handguard",
+    "h": 0,
+    "v": "None",
+    "req": [],
+    "block": [],
+    "items": [],
+    "lines": [
+     "None"
+    ],
+    "cost": "7500",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Chem40",
+     "MRG_ExoW_p1"
+    ],
+    "summary": [
+     "Chem+40%",
+     "Cap+-1kg"
+    ],
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1": {
+    "part": "Handguard",
+    "h": 0,
+    "v": "Down",
+    "req": [],
+    "block": [],
+    "items": [],
+    "lines": [
+     "None"
+    ],
+    "cost": "7500",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Electro40",
+     "MRG_ExoW_p1"
+    ],
+    "summary": [
+     "Electro+40%",
+     "Cap+-1kg"
+    ],
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_HeatCoat": {
     "part": "Handguard",
     "h": 1,
     "v": "Top",
     "req": [
-     "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1",
      "Exoskeleton_Dolg_Armor_protectionThermal_Left_1_2"
     ],
     "block": [],
     "items": [],
     "lines": [
-     "Down",
-     "Top"
+     "Down"
     ],
-    "cost": "150",
+    "cost": "15000",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_wearing4",
-     "MRG_ExoW_m2"
+     "MRG_P_Fire70",
+     "MRG_ExoW_p0_5"
     ],
     "summary": [
-     "Dur+20%",
-     "-2kg"
+     "Fire+70%",
+     "Cap+-0.5kg"
     ],
-    "label": "Titanium parts"
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Seals": {
+    "part": "Handguard",
+    "h": 1,
+    "v": "None",
+    "req": [
+     "Exoskeleton_Dolg_Armor_MRG_Membrane"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Middle"
+    ],
+    "cost": "15000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Chem50",
+     "MRG_P_Rad5",
+     "MRG_ExoW_p0_5"
+    ],
+    "summary": [
+     "Chem+50%",
+     "Rad+5%",
+     "Cap+-0.5kg"
+    ],
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Faraday": {
+    "part": "Handguard",
+    "h": 1,
+    "v": "Down",
+    "req": [
+     "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Top"
+    ],
+    "cost": "15000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Electro80",
+     "MRG_ExoW_p1"
+    ],
+    "summary": [
+     "Electro+80%",
+     "Cap+-1kg"
+    ],
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "part": "Handguard",
     "h": 2,
     "v": "Top",
     "req": [
-     "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2"
+     "Exoskeleton_Dolg_Armor_MRG_HeatCoat"
     ],
     "block": [],
     "items": [
@@ -5949,26 +5160,54 @@
     "lines": [
      "Down"
     ],
-    "cost": "150",
+    "cost": "30000",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionThermal1",
-     "Exoskeleton_Dolg_Armor_protectionChemical1",
+     "MRG_P_Fire50",
+     "MRG_P_Chem10",
      "MRG_ExoW_p1_5"
     ],
     "summary": [
-     "Fire+20%",
-     "Chem+20%",
-     "+1.5kg"
+     "Fire+50%",
+     "Chem+10%",
+     "Cap+-1.5kg"
     ],
-    "label": "Fire + Chem"
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Rebreather": {
+    "part": "Handguard",
+    "h": 2,
+    "v": "None",
+    "req": [
+     "Exoskeleton_Dolg_Armor_MRG_Seals"
+    ],
+    "block": [],
+    "items": [
+     "Blueprint_Exoskeleton_Dolg_Armor_Upgrade_2"
+    ],
+    "lines": [
+     "Middle"
+    ],
+    "cost": "30000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Chem40",
+     "MRG_P_Rad20",
+     "MRG_ExoW_p2_5"
+    ],
+    "summary": [
+     "Chem+40%",
+     "Rad+20%",
+     "Cap+-2.5kg"
+    ],
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "part": "Handguard",
     "h": 2,
     "v": "Down",
     "req": [
-     "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2"
+     "Exoskeleton_Dolg_Armor_MRG_Faraday"
     ],
     "block": [],
     "items": [
@@ -5977,19 +5216,19 @@
     "lines": [
      "Top"
     ],
-    "cost": "150",
+    "cost": "30000",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionElectrical1",
-     "Exoskeleton_Dolg_Armor_protectionChemical",
+     "MRG_P_Electro40",
+     "MRG_P_Chem10",
      "MRG_ExoW_p1_5"
     ],
     "summary": [
-     "Electro+20%",
-     "Chem+15%",
-     "+1.5kg"
+     "Electro+40%",
+     "Chem+10%",
+     "Cap+-1.5kg"
     ],
-    "label": "Electro + Chem"
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_EXOregenerationStamina_Right_1_1": {
     "part": "Body",
@@ -6001,15 +5240,17 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_regenerationStamina"
+     "MRG_P_Stam10",
+     "MRG_ExoCap10"
     ],
     "summary": [
-     "Stam+5%"
+     "Stam+10%",
+     "Cap+10kg"
     ],
-    "label": "Servo tuning"
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_protectionRadiation_Left_1_2": {
     "part": "Body",
@@ -6021,19 +5262,41 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionRadiation",
+     "MRG_P_Rad10",
      "MRG_ExoW_p3"
     ],
     "summary": [
-     "Rad+15%",
-     "+3kg"
+     "Rad+10%",
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_Backpack_Right_2_1": {
+    "part": "Body",
+    "h": 1,
+    "v": "Top",
+    "req": [
+     "Exoskeleton_Dolg_Armor_EXOregenerationStamina_Right_1_1"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Down"
+    ],
+    "cost": "15000",
+    "hidden": false,
+    "effects": [
+     "MRG_ExoCap25"
+    ],
+    "summary": [
+     "Cap+25kg"
+    ],
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1": {
     "part": "Body",
     "h": 1,
     "v": "None",
@@ -6045,15 +5308,15 @@
     "lines": [
      "Middle"
     ],
-    "cost": "150",
+    "cost": "15000",
     "hidden": false,
     "effects": [
-     "MRG_ExoCapacity15"
+     "AddSprintEffect"
     ],
     "summary": [
-     "Cap+15kg"
+     "Sprint"
     ],
-    "label": "Capacity"
+    "label": "Sprint"
    },
    "Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2": {
     "part": "Body",
@@ -6067,22 +5330,72 @@
     "lines": [
      "Top"
     ],
-    "cost": "150",
+    "cost": "15000",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_protectionRadiation1",
+     "MRG_P_Rad5",
      "MRG_ExoW_p2"
     ],
     "summary": [
-     "Rad+15%",
-     "+2kg"
+     "Rad+5%",
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2": {
+    "part": "Body",
+    "h": 2,
+    "v": "Top",
+    "req": [
+     "Exoskeleton_Dolg_Armor_Backpack_Right_2_1"
+    ],
+    "block": [],
+    "items": [
+     "Blueprint_Exoskeleton_Dolg_Armor_Upgrade_3"
+    ],
+    "lines": [
+     "Down"
+    ],
+    "cost": "30000",
+    "hidden": false,
+    "effects": [
+     "MRG_P_Dur20",
+     "MRG_ExoCap15",
+     "MRG_ExoW_m2"
+    ],
+    "summary": [
+     "Dur+20%",
+     "Cap+15kg",
+     "-2kg"
+    ],
+    "label": "Capacity"
+   },
+   "Exoskeleton_Dolg_Armor_MRG_HeavyDrives": {
+    "part": "Body",
+    "h": 2,
+    "v": "None",
+    "req": [
+     "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1"
+    ],
+    "block": [],
+    "items": [],
+    "lines": [
+     "Middle"
+    ],
+    "cost": "30000",
+    "hidden": false,
+    "effects": [
+     "MRG_ExoCap20"
+    ],
+    "summary": [
+     "Cap+20kg"
+    ],
+    "label": "Capacity"
    },
    "Exoskeleton_Dolg_Armor_PSY_Left_3_2": {
     "part": "Body",
     "h": 2,
-    "v": "None",
+    "v": "Down",
     "req": [
      "Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2"
     ],
@@ -6091,37 +5404,19 @@
      "Blueprint_Exoskeleton_Dolg_Armor_Upgrade_3"
     ],
     "lines": [
-     "Middle"
+     "Top"
     ],
-    "cost": "150",
+    "cost": "30000",
     "hidden": false,
     "effects": [
-     "Exoskeleton_Dolg_Armor_ProtectionPSY"
+     "MRG_P_Psy75"
     ],
     "summary": [
-     "Psy+10%"
+     "Psy+75%"
     ],
     "label": "Psy"
    },
-   "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1": {
-    "part": "Body",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Dolg_Armor_Backpack_Right_2_1"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "150",
-    "hidden": false,
-    "effects": [],
-    "summary": [],
-    "label": "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1"
-   },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_1": {
+   "Exoskeleton_Dolg_Armor_MRG_HipPack": {
     "part": "PistolGrip",
     "h": 0,
     "v": "Top",
@@ -6131,17 +5426,17 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
+     "MRG_ExoCap10"
     ],
     "summary": [
-     "Container"
+     "Cap+10kg"
     ],
-    "label": "Rad container"
+    "label": "Capacity"
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_2": {
+   "Exoskeleton_Dolg_Armor_MRG_Hemostatic": {
     "part": "PistolGrip",
     "h": 0,
     "v": "Down",
@@ -6151,68 +5446,44 @@
     "lines": [
      "None"
     ],
-    "cost": "150",
+    "cost": "7500",
     "hidden": false,
     "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
+     "MRG_ExoBleed1"
     ],
     "summary": [
-     "Container"
+     "DegenBleeding"
     ],
-    "label": "Rad container"
+    "label": "Exoskeleton_Dolg_Armor_MRG_Hemostatic"
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_3": {
+   "Exoskeleton_Dolg_Armor_MRG_HipActuators": {
     "part": "PistolGrip",
     "h": 1,
     "v": "Top",
     "req": [
-     "Exoskeleton_Dolg_Armor_MRG_RadContainer_1",
-     "Exoskeleton_Dolg_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Top"
-    ],
-    "cost": "150",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "Exoskeleton_Dolg_Armor_MRG_RadContainer_3"
+     "Exoskeleton_Dolg_Armor_MRG_HipPack"
     ],
     "block": [],
     "items": [],
     "lines": [
      "Down"
     ],
-    "cost": "150",
+    "cost": "15000",
     "hidden": false,
     "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
+     "MRG_ExoCap10"
     ],
     "summary": [
-     "Container"
+     "Cap+10kg"
     ],
-    "label": "Rad container"
+    "label": "Capacity"
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_5": {
+   "Exoskeleton_Dolg_Armor_MRG_AutoInjector": {
     "part": "PistolGrip",
-    "h": 2,
+    "h": 1,
     "v": "Down",
     "req": [
-     "Exoskeleton_Dolg_Armor_MRG_RadContainer_3"
+     "Exoskeleton_Dolg_Armor_MRG_Hemostatic"
     ],
     "block": [],
     "items": [
@@ -6221,15 +5492,15 @@
     "lines": [
      "Top"
     ],
-    "cost": "150",
+    "cost": "15000",
     "hidden": false,
     "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
+     "MRG_ExoRegenHP"
     ],
     "summary": [
-     "Container"
+     "RegenHealth"
     ],
-    "label": "Rad container"
+    "label": "Exoskeleton_Dolg_Armor_MRG_AutoInjector"
    },
    "Exoskeleton_Dolg_Armor_MRG_Speed1": {
     "part": "Stock",
@@ -6377,7 +5648,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",
@@ -6451,11 +5722,6 @@
    "HeavyExoskeleton_Varta_Armor_protectionRadiation_Left_2_2",
    "HeavyExoskeleton_Varta_Armor_PSY_Left_2_3",
    "HeavyExoskeleton_Varta_Armor_PSY_Left_3_1",
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_1",
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_2",
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3",
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_4",
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_5",
    "HeavyExoskeleton_Varta_Armor_MRG_HandServos",
    "HeavyExoskeleton_Varta_Armor_MRG_Speed1",
    "HeavyExoskeleton_Varta_Armor_MRG_Speed2",
@@ -6487,7 +5753,7 @@
     "summary": [
      "Strike+15%",
      "Dur+20%",
-     "+10kg"
+     "Cap+-10kg"
     ],
     "label": "Steel plates"
    },
@@ -6565,7 +5831,7 @@
     "summary": [
      "Strike+20%",
      "Dur+10%",
-     "+5kg"
+     "Cap+-5kg"
     ],
     "label": "Ceramic plates"
    },
@@ -6635,9 +5901,9 @@
     ],
     "summary": [
      "Fire+15%",
-     "+0.5kg"
+     "Cap+-0.5kg"
     ],
-    "label": "Fire lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Varta_Armor_protectionElectrical_Left_2_2": {
     "part": "Handguard",
@@ -6659,9 +5925,9 @@
     ],
     "summary": [
      "Electro+15%",
-     "+1kg"
+     "Cap+-1kg"
     ],
-    "label": "Electro lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Varta_Armor_protectionChemical_protectionTherma_Left_3_1": {
     "part": "Handguard",
@@ -6687,9 +5953,9 @@
     "summary": [
      "Chem+15%",
      "Fire+20%",
-     "+1.5kg"
+     "Cap+-1.5kg"
     ],
-    "label": "Chem + Fire"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Varta_Armor_EXOregenerationStamina_Right_1_1": {
     "part": "Body",
@@ -6751,9 +6017,9 @@
     ],
     "summary": [
      "Rad+10%",
-     "+3kg"
+     "Cap+-3kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Varta_Armor_protectionRadiation_Left_2_2": {
     "part": "Body",
@@ -6777,9 +6043,9 @@
     ],
     "summary": [
      "Rad+15%",
-     "+2kg"
+     "Cap+-2kg"
     ],
-    "label": "Rad lining"
+    "label": "Capacity"
    },
    "HeavyExoskeleton_Varta_Armor_PSY_Left_2_3": {
     "part": "Body",
@@ -6830,116 +6096,6 @@
      "Psy+10%"
     ],
     "label": "Psy"
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_1": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Top",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot1"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_2": {
-    "part": "PistolGrip",
-    "h": 0,
-    "v": "Down",
-    "req": [],
-    "block": [],
-    "items": [],
-    "lines": [
-     "None"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot2"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3": {
-    "part": "PistolGrip",
-    "h": 1,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_1",
-     "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_2"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down",
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot3"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_4": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Top",
-    "req": [
-     "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [],
-    "lines": [
-     "Down"
-    ],
-    "cost": "7500",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot4"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_5": {
-    "part": "PistolGrip",
-    "h": 2,
-    "v": "Down",
-    "req": [
-     "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3"
-    ],
-    "block": [],
-    "items": [
-     "Blueprint_Exoskeleton_Neutral_Armor_Upgrade_4"
-    ],
-    "lines": [
-     "Top"
-    ],
-    "cost": "15000",
-    "hidden": false,
-    "effects": [
-     "ArtifactSlotBlockEffect3_Slot5"
-    ],
-    "summary": [
-     "Container"
-    ],
-    "label": "Rad container"
    },
    "HeavyExoskeleton_Varta_Armor_MRG_HandServos": {
     "part": "Stock",
@@ -7087,7 +6243,7 @@
      "None"
     ],
     "cost": "100",
-    "hidden": true,
+    "hidden": false,
     "effects": [
      "FaustPsyResist",
      "Supressor_protectionPsiPerc",

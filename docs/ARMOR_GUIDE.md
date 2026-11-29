@@ -342,3 +342,38 @@ Edit the `MRG_Servo*` values and the `MRG_Panzer_HandServos` children in `build_
 | Node never appears | `VerticalPosition` value misspelled (vanilla Heavy Duty fire lining had `top`), or the list entry has no record (vanilla "ghost" entries) | Write the enum exactly (`Top` / `None` / `Down`); drop ghost entries from the suit list. |
 | Buying A doesn't lock B, but buying B locks A | One-way block (vanilla Heavy Freedom radiation III / psy III) | Give both nodes the other in `BlockingUpgradePrototypeSIDs`. |
 | Node on screen but no technician offers it | SID missing from every technician's `Upgrades` | See [TECHNICIANS.md](TECHNICIANS.md); run `tools/coverage.py`. |
+
+## 12. Scales, caps and slots (found during v3)
+
+### Effect caps
+`ObjEffectMaxParamsPrototypes` / `DefaultEffectMaxParamsSID` caps the **sum** of each effect type from all sources:
+
+| Effect | Vanilla cap | After the rework |
+|---|---|---|
+| Strike protection | 4.5 | 10 (merged fix) |
+| Burn, Shock, Chemical, PSY protection | 90 | 90 |
+| Radiation protection | 85 | 85 |
+| `AdditionalInventoryWeight` (max weight) | +140 | +250 |
+| `PenaltyLessWeight` (no-penalty weight) | +90 | +250 |
+| `RegenStamina` | 30 | 30 |
+| `DegenBleeding` | 5 | 5 |
+
+The "140 kg barrier" players hit is this cap. Bigger suit or upgrade bonuses can't pass it without raising the cap.
+
+### How upgrade percentages apply
+A `ValueMin = 15.0%` protection upgrade scales the **suit's own base value**: +15% thermal on a 32.5 base is about +5. It must be relative: +15 points of strike would exceed the cap of 10 on its own. To make an upgrade matter, size it against the base, e.g. a Panzer heat coating at +70%.
+
+### Strike against enemy weapons
+NPC weapons pierce at 1–3 (PKP and M701 sniper: 3, Gauss: 4); AP ammo adds to that. A suit's strike value of 10 (the cap) stops almost everything at the plate. The Panzer base is 5.6 (4.0 × 1.4 from the merged fix).
+
+### Artifact slots on the suit
+- `ArtifactSlots` (on the item) sets the count, up to 5.
+- `ArtifactSlotBlockEffect3_Slot1..5` blocks artifact radiation (`ArtifactAddRadiation1..4`) for one slot. Vanilla only puts it on container upgrades, but it is an ordinary permanent effect, so the rework puts it in the suit's `EffectPrototypeSIDs`. *Unverified in game.*
+- Removing container upgrades from a suit means owning its full `UpgradePrototypeSIDs` list. Every owned list must carry `AB_Slots1/2`, and `tools/strip_belt.py` must be rerun (34 suits are owned now).
+
+### New Armor Mod suits
+They refkey the Еколог (`Anomaly_Scientific_Armor`) and override a few list positions. To own such a list, resolve it (inherited list plus index overrides) and write it out in full, which `build_classes.py` does.
+
+### Bleeding and health effects
+- Bleeding: `DegenBleeding`, artifact values 0.5–4; tooltip `general_protectionBleed`.
+- Health regeneration: `RegenHealth`. The Heart of Chornobyl artifact gives 10; the auto-injector uses 1.

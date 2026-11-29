@@ -1,28 +1,28 @@
 {
  "techs": {
-  "serzant_hmaruk_0": 1437,
-  "nikolaic": 453,
-  "serzdot_eremeev_0": 0,
+  "serz_ivaj_0": 1449,
+  "multik_0": 1449,
+  "PowerPlug_Pripyat": 1480,
   "nikolaicM": 453,
-  "Linza": 1437,
-  "laborant_aupova": 0,
-  "serz_ivaj_0": 1437,
-  "Hors": 1437,
-  "supack_technician_banzaj_0": 207,
-  "multik_0": 1437,
-  "nikolaj": 1437,
-  "garpia_0": 1468,
-  "LinzaM": 294,
+  "medlak_0": 1449,
+  "semenyc_0": 1467,
+  "garpia_0": 1480,
+  "Stepsel": 1467,
+  "Surup": 1467,
+  "nikolaj": 1449,
+  "kovyraska_0": 1449,
   "SerzEremeev": 599,
-  "supack_technician_banzaj_fourth_0": 1436,
-  "Konder": 1437,
-  "medlak_0": 1437,
-  "Stepsel": 1455,
-  "PowerPlug_Pripyat": 1468,
-  "Surup": 1455,
-  "serzant_ivajlov_0": 1437,
-  "semenyc_0": 1455,
-  "kovyraska_0": 1437
+  "supack_technician_banzaj_fourth_0": 1448,
+  "Linza": 1449,
+  "laborant_aupova": 0,
+  "serzant_hmaruk_0": 1449,
+  "LinzaM": 294,
+  "Konder": 1449,
+  "serzdot_eremeev_0": 0,
+  "supack_technician_banzaj_0": 219,
+  "Hors": 1449,
+  "nikolaic": 453,
+  "serzant_ivajlov_0": 1449
  },
  "nodes": {
   "Exoskeleton_Neutral_Armor": {
@@ -338,126 +338,6 @@
      "serz_ivaj_0",
      "serzant_hmaruk_0",
      "serzant_ivajlov_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Neutral_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
      "supack_technician_banzaj_fourth_0"
     ]
    },
@@ -976,126 +856,6 @@
      "serz_ivaj_0",
      "serzant_hmaruk_0",
      "serzant_ivajlov_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Mercenaries_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
      "supack_technician_banzaj_fourth_0"
     ]
    },
@@ -1680,126 +1440,6 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Svoboda_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
    "Exoskeleton_Svoboda_Armor_MRG_HandServos": {
     "unreachable": [],
     "techs": [
@@ -2360,126 +2000,6 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Monolith_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
    "Exoskeleton_Monolith_Armor_MRG_HandServos": {
     "unreachable": [],
     "techs": [
@@ -3019,126 +2539,6 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "BattleExoskeleton_Varta_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
    "BattleExoskeleton_Varta_Armor_MRG_Speed1": {
     "unreachable": [],
     "techs": [
@@ -3492,12 +2892,12 @@
    "HeavyExoskeleton_Svoboda_Armor_protectionThermal_protectionChemica_Left_2_1": {
     "unreachable": [
      [
-      "HeavyExoskeleton_Svoboda_Armor_protectionThermal_Left_1_2",
-      "HeavyExoskeleton_Svoboda_Armor_protectionElectrical_Left_1_1"
-     ],
-     [
       "HeavyExoskeleton_Svoboda_Armor_protectionElectrical_Left_1_1",
       "HeavyExoskeleton_Svoboda_Armor_protectionThermal_Left_1_2"
+     ],
+     [
+      "HeavyExoskeleton_Svoboda_Armor_protectionThermal_Left_1_2",
+      "HeavyExoskeleton_Svoboda_Armor_protectionElectrical_Left_1_1"
      ]
     ],
     "techs": [
@@ -3672,126 +3072,6 @@
      "serz_ivaj_0",
      "serzant_hmaruk_0",
      "serzant_ivajlov_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Svoboda_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
      "supack_technician_banzaj_fourth_0"
     ]
    },
@@ -4148,12 +3428,12 @@
    "HeavyExoskeleton_Dolg_Armor_protectionElectrical_Left_2_1": {
     "unreachable": [
      [
-      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
-      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
-     ],
-     [
       "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1",
       "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2"
+     ],
+     [
+      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
+      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
      ]
     ],
     "techs": [
@@ -4178,12 +3458,12 @@
    "HeavyExoskeleton_Dolg_Armor_protectionThermal_protectionChemica_Left_3_1": {
     "unreachable": [
      [
-      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
-      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
-     ],
-     [
       "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1",
       "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2"
+     ],
+     [
+      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
+      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
      ]
     ],
     "techs": [
@@ -4208,12 +3488,12 @@
    "HeavyExoskeleton_Dolg_Armor_protectionChemical_protectionElectrical_Left_3_2": {
     "unreachable": [
      [
-      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
-      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
-     ],
-     [
       "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1",
       "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2"
+     ],
+     [
+      "HeavyExoskeleton_Dolg_Armor_protectionThermal_Left_1_2",
+      "HeavyExoskeleton_Dolg_Armor_protectionChemical_Left_1_1"
      ]
     ],
     "techs": [
@@ -4322,12 +3602,12 @@
    "HeavyExoskeleton_Dolg_Armor_PSY_Left_3_2": {
     "unreachable": [
      [
-      "HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1",
-      "HeavyExoskeleton_Dolg_Armor_protectionRadiation_Left_2_2"
-     ],
-     [
       "HeavyExoskeleton_Dolg_Armor_protectionRadiation_Left_2_2",
       "HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1"
+     ],
+     [
+      "HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1",
+      "HeavyExoskeleton_Dolg_Armor_protectionRadiation_Left_2_2"
      ]
     ],
     "techs": [
@@ -4346,126 +3626,6 @@
      "serz_ivaj_0",
      "serzant_hmaruk_0",
      "serzant_ivajlov_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Dolg_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
      "supack_technician_banzaj_fourth_0"
     ]
    },
@@ -5029,126 +4189,6 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Monolith_Armor_MRG_RadContainer_5": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
    "HeavyExoskeleton_Monolith_Armor_MRG_Speed1": {
     "unreachable": [],
     "techs": [
@@ -5395,7 +4435,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1": {
+   "Exoskeleton_Dolg_Armor_MRG_Aramid": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5417,7 +4457,29 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2": {
+   "Exoskeleton_Dolg_Armor_MRG_SidePlates": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5461,7 +4523,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1": {
+   "Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5505,7 +4567,95 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2": {
+   "Exoskeleton_Dolg_Armor_MRG_Membrane": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_protectionElectrical_Left_1_1": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_MRG_HeatCoat": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Seals": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Faraday": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5528,6 +4678,28 @@
     ]
    },
    "Exoskeleton_Dolg_Armor_protectionThermal_protectionChemica_Left_3_1": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_MRG_Rebreather": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5637,7 +4809,73 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
+   "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
    "Exoskeleton_Dolg_Armor_protectionRadiation_Left_2_2": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2": {
+    "unreachable": [],
+    "techs": [
+     "Hors",
+     "Konder",
+     "Linza",
+     "PowerPlug_Pripyat",
+     "Stepsel",
+     "Surup",
+     "garpia_0",
+     "kovyraska_0",
+     "medlak_0",
+     "multik_0",
+     "nikolaj",
+     "semenyc_0",
+     "serz_ivaj_0",
+     "serzant_hmaruk_0",
+     "serzant_ivajlov_0",
+     "supack_technician_banzaj_0",
+     "supack_technician_banzaj_fourth_0"
+    ]
+   },
+   "Exoskeleton_Dolg_Armor_MRG_HeavyDrives": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5681,7 +4919,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_AddRunEffect_Right_3_1": {
+   "Exoskeleton_Dolg_Armor_MRG_HipPack": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5703,7 +4941,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_1": {
+   "Exoskeleton_Dolg_Armor_MRG_Hemostatic": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5725,7 +4963,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_2": {
+   "Exoskeleton_Dolg_Armor_MRG_HipActuators": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -5747,51 +4985,7 @@
      "supack_technician_banzaj_fourth_0"
     ]
    },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "PowerPlug_Pripyat",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "PowerPlug_Pripyat",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "Exoskeleton_Dolg_Armor_MRG_RadContainer_5": {
+   "Exoskeleton_Dolg_Armor_MRG_AutoInjector": {
     "unreachable": [],
     "techs": [
      "Hors",
@@ -6362,126 +5556,6 @@
     ]
    },
    "HeavyExoskeleton_Varta_Armor_PSY_Left_3_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_1": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_2": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_4": {
-    "unreachable": [],
-    "techs": [
-     "Hors",
-     "Konder",
-     "Linza",
-     "LinzaM",
-     "PowerPlug_Pripyat",
-     "SerzEremeev",
-     "Stepsel",
-     "Surup",
-     "garpia_0",
-     "kovyraska_0",
-     "medlak_0",
-     "multik_0",
-     "nikolaj",
-     "semenyc_0",
-     "serz_ivaj_0",
-     "serzant_hmaruk_0",
-     "serzant_ivajlov_0",
-     "supack_technician_banzaj_0",
-     "supack_technician_banzaj_fourth_0"
-    ]
-   },
-   "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_5": {
     "unreachable": [],
     "techs": [
      "Hors",
