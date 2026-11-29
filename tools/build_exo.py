@@ -407,6 +407,8 @@ for sid, v in ROW_MOVES.items():
     BP[sid].append(f'   VerticalPosition = EUpgradeVerticalPosition::{v}\n' + lines_block([lines_for(v)] * n if n else ['None']))
 for sid, l in LINE_FIX.items():
     BP[sid].append(lines_block(l))
+# user: the Faust psy quest upgrade stays visible on every suit; it still needs its quest flash drive to be installed
+BP['FaustPsyResist_Quest_1_1'].append('   HiddenWihoutItem = false\n')
 for sid, l in BLOCK_FIX.items():
     BP[sid].append('   BlockingUpgradePrototypeSIDs : struct.begin {bskipref}\n' + ''.join(f'      [{i}] = {x}\n' for i, x in enumerate(l)) + '   struct.end\n')
 UPG.insert(1, '// vanilla exo nodes: material-based effects (weight in kg), plus layout fixes from the schema review (overlaps\n'
