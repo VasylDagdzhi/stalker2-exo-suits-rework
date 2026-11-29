@@ -5,14 +5,11 @@ import json, html, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, 'exo_plan.json'), encoding='utf-8'))
 E = html.escape
-SUIT_KG = {'std': 30, 'battle': 65, 'heavy': 55}
-CARRY = {'std': 60, 'battle': 105, 'heavy': 125}
 CAP = {'Strike': 10, 'Fire': 90, 'Electro': 90, 'Chem': 90, 'Rad': 85, 'Psy': 90}
 NAMES = {'Strike': 'Physical', 'Fire': 'Thermal', 'Electro': 'Electrical', 'Chem': 'Chemical', 'Rad': 'Radiation', 'Psy': 'Psy'}
 COLS = [('Barrel', 'Chest plates'), ('Handguard', 'Outer shell / NBC'), ('Body', 'Power and frame'), ('PistolGrip', 'Belt and life support')]
 ROWN = {'Top': 'top', 'None': 'middle', 'Down': 'bottom'}
-SPRINT_IN_STOCK = ('HeavyExoskeleton_Svoboda_Armor', 'HeavyExoskeleton_Dolg_Armor')
-CLASS_TXT = {'std': 'Standard', 'battle': 'Battle', 'heavy': 'Heavy'}
+CLASS_TXT = {'std': 'Standard · 2nd generation', 'battle': "Battle · Loners' exo, upgraded", 'heavy': 'Heavy · 1st generation', 'gen3': 'Prototype · 3rd generation'}
 
 
 def fmt(k, v):
@@ -37,10 +34,8 @@ def suit_section(sid, p):
     for part, title in COLS:
         cells = []
         for r in [r for r in rows if r['part'] == part]:
-            skip = sid in SPRINT_IN_STOCK and r['role'] == 'AddRunEffect_Right_3_1'
+            skip = r['skip']
             needs = list(r['needs'])
-            if sid in SPRINT_IN_STOCK and r['role'] == 'MRG_HeavyDrives':
-                needs = ['EXOregenerationStamina_Right_1_1']
             needs_lab = ', '.join(next(x['label'] for x in rows if x['role'] == n) for n in needs) or '—'
             bp = r['blueprint']
             bp_note = ''
@@ -51,7 +46,7 @@ def suit_section(sid, p):
             elif r['fd_panzer'] and not r['vanilla']:
                 bp_note = '<span class="chip open">no blueprint</span>'
             src = (f'<span class="chip van">vanilla</span><code>{E(r["vanilla"])}</code>' if r['vanilla']
-                   else '<span class="chip new">new</span>')
+                   else '<span class="chip uniq">unique to this suit</span>' if r['unique'] else '<span class="chip new">new</span>')
             gives = ', '.join(g for g in r['gives']) or '—'
             kg = r['kg']
             if not skip:
@@ -59,7 +54,7 @@ def suit_section(sid, p):
             kgs = (f'+{kg:g}' if kg > 0 else f'{kg:g}') + ' kg' if kg else '—'
             if skip:
                 cells.append(f'<tr class="skip"><td>{r["tier"]} · {ROWN[r["row"]]}</td><td><b>{E(r["label"])}</b></td>'
-                             f'<td colspan="4">Left out: this suit already gets sprint from its first leg-actuator upgrade in the modules column.</td></tr>')
+                             f'<td colspan="4">Left out: {E(skip)}.</td></tr>')
                 continue
             was = f'<div class="was">vanilla: {E(", ".join(r["vanilla_was"] or []))}</div>' if r['vanilla'] else ''
             cells.append(f'<tr><td class="pos">{r["tier"]} · {ROWN[r["row"]]}</td><td><b>{E(r["label"])}</b><div class="src">{src}</div>{was}</td>'
@@ -68,10 +63,11 @@ def suit_section(sid, p):
     tot_rows = ''.join(
         f'<tr><td>{NAMES[k]}</td><td class="num">{fmt(k, p["base"][k])}</td><td class="num"><b>{fmt(k, p["totals"][k])}</b></td>'
         f'<td class="num muted">{CAP[k]}</td></tr>' for k in ('Strike', 'Fire', 'Electro', 'Chem', 'Rad', 'Psy'))
-    cap_up = carry_kg([r for r in rows if not (sid in SPRINT_IN_STOCK and r['role'] == 'AddRunEffect_Right_3_1')])
-    max_w = 80 + min(250, CARRY[cls] + cap_up)
+    cap_up = carry_kg([r for r in rows if not r['skip']])
+    max_w = 80 + min(250, p['carry'] + cap_up)
     dropped = ''.join(f'<li><code>{E(k)}</code> <span class="muted">({E(", ".join(s or []))})</span></li>' for k, s in p['dropped'])
     reused = sum(1 for r in rows if r['vanilla'])
+    newbase = (f'<p class="note"><b>New base protection</b> (physical {fmt("Strike", p["base"]["Strike"])}, fire {fmt("Fire", p["base"]["Fire"])}, electric {fmt("Electro", p["base"]["Electro"])}, chemical {fmt("Chem", p["base"]["Chem"])}, radiation {fmt("Rad", p["base"]["Rad"])}, psy {fmt("Psy", p["base"]["Psy"])}); {E(p["new_base"])}.</p>' if p['new_base'] else '')
     return f'''
 <section class="suit" id="{sid}">
   <div class="suit-head">
@@ -80,10 +76,11 @@ def suit_section(sid, p):
     <code class="sid">{sid}</code>
   </div>
   <div class="facts">
-    <div><span class="k">Suit weight</span><span class="v">{SUIT_KG[cls]} kg → {SUIT_KG[cls] + up_kg:g} kg fully upgraded</span></div>
-    <div><span class="k">Maximum carry</span><span class="v">{80 + CARRY[cls]} kg → {max_w} kg fully upgraded</span></div>
-    <div><span class="k">Reused vanilla upgrades</span><span class="v">{reused} of the 27 upgrades</span></div>
+    <div><span class="k">Suit weight</span><span class="v">{p['suit_kg']} kg → {p['suit_kg'] + up_kg:g} kg fully upgraded</span></div>
+    <div><span class="k">Maximum carry</span><span class="v">{80 + p['carry']} kg → {max_w} kg fully upgraded</span></div>
+    <div><span class="k">Reused vanilla upgrades</span><span class="v">{reused} of the {len(rows)} upgrades</span></div>
   </div>
+  {newbase}
   <div class="grid2">
     <div class="tw"><table class="tree"><thead><tr><th>Tier · row</th><th>Upgrade</th><th>Gives</th><th>Weight</th><th>Needs</th><th>Blueprint</th></tr></thead>
       <tbody>{"".join(body)}</tbody></table></div>
@@ -154,9 +151,10 @@ tr.skip td { color: var(--muted); font-style: italic; }
 .chip { display: inline-block; font-family: var(--f-mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .05em;
   padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; }
 .chip.van { color: var(--van); } .chip.new { color: var(--new); } .chip.bp { color: var(--bp); } .chip.open { color: var(--open); }
-.chip.cls { color: var(--accent); }
+.chip.cls { color: var(--accent); } .chip.uniq { color: var(--accent); }
+.note { font-size: .88rem; border-left: 3px solid var(--accent); padding-left: 10px; max-width: 90ch; }
 .drop { margin: 0; padding-left: 18px; font-size: .84rem; display: grid; gap: 2px; }
-.decide { background: var(--panel); border: 1px solid var(--open); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; }
+.decide { background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; }
 .decide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 </style>'''
 
@@ -168,26 +166,27 @@ def main():
 <main>
   <header class="intro">
     <span class="eyebrow">Exoskeleton rework · review before build</span>
-    <h1>The other nine exoskeletons, rebuilt like the Panzer</h1>
+    <h1>All ten exoskeletons, rebuilt like the Panzer</h1>
     <p>Each suit gets the Panzer's four columns: chest plates, outer shell and NBC, power and frame, belt and life support. The modules column stays as it is. Nothing is installed until you approve this.</p>
   </header>
   <div class="rules">
     <div class="rule"><span class="eyebrow">Protection</span><h3>Same material, same protection</h3>
-      <p class="muted">A layer adds the same amount on every suit as on the Panzer. The game only accepts a percentage of the suit's own base, so each suit gets its own percentages. Suits that start higher need less to reach the cap.</p></div>
-    <div class="rule"><span class="eyebrow">Classes</span><h3>Heavy layers are thicker</h3>
-      <p class="muted">On the Varta battle exo and the heavy exos every layer protects 25% more and weighs more (the heavy material table). Standard exos: Loners, Mercenary, Freedom, Monolith.</p></div>
+      <p class="muted">A layer adds the same amount on every suit as on the Panzer. The game only accepts a percentage of the suit's own base, so each suit gets its own percentages. The base decides where a suit ends: a better suit underneath stays better.</p></div>
+    <div class="rule"><span class="eyebrow">Generations</span><h3>Old heavy, modern standard, one prototype</h3>
+      <p class="muted">Heavy exos are first-generation frames on Bulat-class suits: weaker protection, heavier plates, but crude strong servos (+125 kg). Panzer, Freedom, Monolith and Mercenary are second generation. «Штурм» is the third-generation prototype.</p></div>
+    <div class="rule"><span class="eyebrow">Psy</span><h3>Three psy tiers on every exo</h3>
+      <p class="muted">Psy screen I, Psy screen II and the psy damper (+10, +15, +20 psy) in the middle row of the belt and life-support column. Vanilla psy upgrades fill tiers II and III.</p></div>
     <div class="rule"><span class="eyebrow">Saves</span><h3>Vanilla upgrades reused by role</h3>
-      <p class="muted">Each vanilla upgrade fills the role that matches what it is, so installed upgrades stay. Its blueprint requirement can't be removed by a patch, so it keeps it. Vanilla nodes with no matching role leave the tree.</p></div>
-    <div class="rule"><span class="eyebrow">Carry</span><h3>+90 kg from upgrades</h3>
-      <p class="muted">Power cell, back frame, titanium skeleton, heavy drives and the two hip upgrades, as on the Panzer. Suit weight grows with the plates and layers you install (real suit weight, green line).</p></div>
+      <p class="muted">Each vanilla upgrade fills the role that matches what it is, so installed upgrades stay. A vanilla blueprint requirement can't be removed by a patch, so it stays for now. Flash drives get replaced by documents and schematics in a later iteration.</p></div>
   </div>
   <div class="decide">
-    <span class="eyebrow">Decide before I build</span>
+    <span class="eyebrow">Decided</span>
     <ol>
-      <li><b>Heavy layers +25%.</b> Keep it, or give every class the same layer values?</li>
-      <li><b>Psy I nodes</b> (Loners, Freedom, Monolith, Heavy Freedom, Heavy Monolith, «Штурм») leave the tree because the Panzer design has only the tier-3 psy damper. Keep them as an extra tier-2 psy layer instead?</li>
-      <li><b>Vanilla blueprints on early upgrades</b>: the Mercenary needs a blueprint for its sprint drive and back frame, and the Freedom, Varta, Heavy Freedom and Heavy Duty for their back frame. Accept, or move those vanilla upgrades to tier-3 roles where a blueprint makes sense?</li>
-      <li><b>Loners' exoskeleton</b> tops out at physical 9.0 (its base strike is the lowest). Fine as the cheapest exo, or push it to the cap of 10?</li>
+      <li>Heavy exos: no protection bonus; they keep their big carry and heavier plates.</li>
+      <li>Loners' exo keeps its lower bullet protection (physical 9.0 fully upgraded).</li>
+      <li>Varta battle exo: new base just above the Loners' exo, ends below Panzer and Monolith.</li>
+      <li>«Штурм» ПСЗ-21W: third-generation base, every cap, 40 kg, +125 kg carry, sprint built in, two unique modules, no blueprints.</li>
+      <li>Three psy tiers on every exo, the Panzer included.</li>
     </ol>
   </div>
   <nav class="toc" aria-label="Suits">{toc}</nav>
