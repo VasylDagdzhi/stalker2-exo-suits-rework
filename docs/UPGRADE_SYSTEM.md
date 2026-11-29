@@ -70,7 +70,10 @@ Display fields:
 - `ShowUpgradeEffect` / `ShowUpgradeEffectValue` = show the line / show its number.
 
 Tooltip lesson (GAME 2026-11-29): list the real effects in the upgrade (e.g. `_Max` visible + `_Comfort` with empty
-label) instead of a `Composite`, or the line is grey and has no unit.
+label) instead of a `Composite`, or the line is grey and has no unit. An effect whose `LocalizationSID` is `Empty`
+(vanilla `PenaltyLessWeight`) prints the raw key `sid_effects__name` when listed in an upgrade: give it
+`ShowUpgradeEffect = false` and `ShowUpgradeEffectValue = false` (GAME 2026-11-29). The `AdditionalInventoryWeight`
+line shows as green "Збільшення максимальної ваги 10" (GAME 2026-11-29).
 
 ## 5. Caps (`ObjEffectMaxParams`)
 
@@ -96,6 +99,10 @@ label) instead of a `Composite`, or the line is grey and has no unit.
 - **OPEN (2026-11-29):** Harpia shows `TechnicianCantUpgradeItem` on Panzer nodes that are in all three of her lists (vanilla, OXA, ours), e.g. Steel inserts and the power cell. Cause unknown.
 
 ## 7. Patch rules (config loading)
+
+- **One file per upgrade record** (user rule, 2026-11-29): every Panzer upgrade record now lives in
+  `zzzz_MRG_ExoRework.cfg`; the merged fix's old `zzzz_MRG_PanzerExo.cfg` (which loaded after it and patched the same
+  nodes) is gone. Only the temporary `zzzz_MRG_ExoTestCost.cfg` (BaseCost 150 only) still overlaps.
 
 | Rule | Status |
 |---|---|

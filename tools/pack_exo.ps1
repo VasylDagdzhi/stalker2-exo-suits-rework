@@ -8,6 +8,8 @@ $bk  = 'C:\Users\LJner\Documents\STALKER2_ModBackups'
 $mods = 'C:\Program Files (x86)\Steam\steamapps\common\S.T.A.L.K.E.R. 2 Heart of Chornobyl\Stalker2\Content\Paks\~mods'
 if (Get-Process | Where-Object { $_.ProcessName -match 'Stalker2' }) { 'GAME OR EDITOR RUNNING'; exit 1 }
 Copy-Item "$sp\exo\out\*" "$bk\_mfp\Stalker2\Content\GameLite\" -Recurse -Force
+# old merged-fix Panzer file: its records now live in zzzz_MRG_ExoRework.cfg (2026-11-29)
+Remove-Item "$bk\_mfp\Stalker2\Content\GameLite\GameData\UpgradePrototypes\zzzz_MRG_PanzerExo.cfg" -ErrorAction SilentlyContinue
 if (Test-Path "$sp\exo\out_mods") { Copy-Item "$sp\exo\out_mods\*" "$bk\_mfp\Stalker2\Mods\" -Recurse -Force }
 $mf = "$sp\exo\mergedfix"
 if (Test-Path $mf) { Remove-Item $mf -Recurse -Force -Confirm:$false }; New-Item -ItemType Directory -Force $mf | Out-Null

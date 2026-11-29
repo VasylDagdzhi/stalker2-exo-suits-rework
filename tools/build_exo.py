@@ -228,7 +228,8 @@ def simple(sid, ref, val, extra=''):
 
 def carry(sid, kg, comp_ref, max_ref, pen_ref, show):
     simple(sid + '_Max', max_ref, kg)
-    simple(sid + '_Comfort', pen_ref, kg)
+    # PenaltyLessWeight has no label of its own: listed in an upgrade it would print "sid_effects__name" (game 2026-11-29)
+    simple(sid + '_Comfort', pen_ref, kg, '   ShowUpgradeEffect = false\n   ShowUpgradeEffectValue = false\n')
     EFF.append(f'{sid} : struct.begin {{refurl=../EffectPrototypes.cfg;refkey={comp_ref}}}\n   SID = {sid}\n'
                f'   ValueMin = {show}\n   ValueMax = {show}\n'
                f'   ApplyExtraEffectPrototypeSIDs : struct.begin {{bskipref}}\n      [0] = {sid}_Max\n      [1] = {sid}_Comfort\n   struct.end\nstruct.end\n\n')
@@ -558,8 +559,20 @@ for t, have in eff_lists.items():
 # ------------------------------------------------------------------ write
 EFF += list(WEFF.values())
 wr(P_NEW_EFF, ''.join(EFF))
+# The merged fix's old Panzer file (zzzz_MRG_PanzerExo.cfg) loaded AFTER this mod and patched the same vanilla Panzer
+# nodes (user, 2026-11-29: "move them to this mod so they don't overlap"). Its vanilla-node patches are dropped (they
+# only held empty lists by now); its own definitions (old containers, sprint drive, old servo) move into this file.
+# pack_exo.ps1 deletes the old file from the staging tree.
+_pz_defs = [m.group(0) for m in re.finditer(r'^\w+ : struct\.begin \{refurl[^\n]*\n.*?^struct\.end\n', panzer_txt, re.M | re.S)]
+_pz_drop = [m.group(1) for m in re.finditer(r'^(\w+) : struct\.begin \{bpatch\}', panzer_txt, re.M)]
+for _s in _pz_drop:
+    _b = block(panzer_txt, _s).group(0)
+    _rest = re.sub(r'^   BlockingUpgradePrototypeSIDs : struct\.begin \{bskipref\}\n   struct\.end\n', '', _b, flags=re.M)
+    if _rest.count('\n') > 2:
+        raise SystemExit(f'old Panzer patch {_s} still sets fields: {_rest!r}')
+UPG.append('\n// Panzer records moved here from the merged fix\'s old zzzz_MRG_PanzerExo.cfg (definitions only)\n' + '\n'.join(_pz_defs))
 wr(P_NEW_UPG, ''.join(UPG))
-for rel, t in ((P_SUIT, suit_txt), (P_ARMOR, armor_txt), (P_ULT, ult_txt), (P_SHARED, shared_txt), (P_PANZER, panzer_txt),
+for rel, t in ((P_SUIT, suit_txt), (P_ARMOR, armor_txt), (P_ULT, ult_txt), (P_SHARED, shared_txt),
                (P_EFF, eff_txt), (P_TECH, tech_txt), (P_BELT, belt_txt), (P_MAX, max_txt), (P_CLASS, ''.join(class_txt)),
                (P_CLASS_DLX, ''.join(class_dlx))):
     wr(rel, t)
