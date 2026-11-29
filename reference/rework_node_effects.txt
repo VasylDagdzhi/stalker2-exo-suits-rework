@@ -1,0 +1,144 @@
+Exoskeleton_Neutral_Armor          EXOprotectionPhysical_Left_1_1                       Exoskeleton_Neutral_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p8
+Exoskeleton_Neutral_Armor          EXOMaxDurability_Left_2_1                            Exoskeleton_Neutral_Armor_wearing4, MRG_ExoW_m2
+Exoskeleton_Neutral_Armor          reductionWeight_Left_2_2                             MRG_ExoW_m3
+Exoskeleton_Neutral_Armor          EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p4
+Exoskeleton_Neutral_Armor          carryingCapacity_Left_3_2                            MRG_ExoCapacity15
+Exoskeleton_Neutral_Armor          EXOMaxDurability_Left_1_1                            Exoskeleton_Neutral_Armor_wearing3, MRG_ExoW_m2
+Exoskeleton_Neutral_Armor          protectionThermal_Left_2_1                           Exoskeleton_Neutral_Armor_protectionThermal, MRG_ExoW_p0_5
+Exoskeleton_Neutral_Armor          protectionElectrical_Left_2_2                        Exoskeleton_Neutral_Armor_protectionElectrical, MRG_ExoW_p1
+Exoskeleton_Neutral_Armor          protectionChemical_protectionTherma_Left_3_1         Exoskeleton_Neutral_Armor_protectionChemical1, Exoskeleton_Neutral_Armor_protectionThermal1, MRG_ExoW_p1_5
+Exoskeleton_Neutral_Armor          EXOregenerationStamina_Right_1_1                     Exoskeleton_Neutral_Armor_regenerationStamina
+Exoskeleton_Neutral_Armor          protectionRadiation_Left_1_2                         Exoskeleton_Neutral_Armor_protectionRadiation, MRG_ExoW_p3
+Exoskeleton_Neutral_Armor          protectionRadiation_Left_2_2                         Exoskeleton_Neutral_Armor_protectionRadiation2, MRG_ExoW_p2
+Exoskeleton_Mercenaries_Armor      EXOMaxDurability_Left_1_1                            Exoskeleton_Mercenaries_Armor_wearing3, MRG_ExoW_m2
+Exoskeleton_Mercenaries_Armor      reductionWeight_Left_2_2                             MRG_ExoW_m3
+Exoskeleton_Mercenaries_Armor      EXOprotectionPhysical_Left_2_1                       Exoskeleton_Mercenaries_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p8
+Exoskeleton_Mercenaries_Armor      EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p4
+Exoskeleton_Mercenaries_Armor      carryingCapacity_Left_3_2                            MRG_ExoCapacity15
+Exoskeleton_Mercenaries_Armor      protectionChemical_Left_1_1                          Exoskeleton_Mercenaries_Armor_protectionChemical, MRG_ExoW_p1
+Exoskeleton_Mercenaries_Armor      protectionElectrical_Left_2_1                        Exoskeleton_Mercenaries_Armor_protectionElectrical, MRG_ExoW_p1
+Exoskeleton_Mercenaries_Armor      protectionThermal_Left_2_2                           Exoskeleton_Mercenaries_Armor_protectionThermal, MRG_ExoW_p0_5
+Exoskeleton_Mercenaries_Armor      protectionThermal_protectionChemica_Left_3_1         Exoskeleton_Mercenaries_Armor_protectionThermal1, Exoskeleton_Mercenaries_Armor_protectionChemical1, MRG_ExoW_p1_5
+Exoskeleton_Mercenaries_Armor      protectionChemical_protectionElectrical_Left_3_2     Exoskeleton_Mercenaries_Armor_protectionChemical2, Exoskeleton_Mercenaries_Armor_protectionElectrical1, MRG_ExoW_p1_5
+Exoskeleton_Mercenaries_Armor      protectionRadiation_Left_1_2                         Exoskeleton_Mercenaries_Armor_protectionRadiation, MRG_ExoW_p3
+Exoskeleton_Mercenaries_Armor      protectionRadiation_Left_2_1                         Exoskeleton_Mercenaries_Armor_protectionRadiation1, MRG_ExoW_p2
+Exoskeleton_Svoboda_Armor          EXOprotectionPhysical_Left_1_1                       Exoskeleton_Svoboda_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p8
+Exoskeleton_Svoboda_Armor          EXOMaxDurability_Left_2_1                            Exoskeleton_Svoboda_Armor_wearing3, MRG_ExoW_m2
+Exoskeleton_Svoboda_Armor          reductionWeight_Left_2_2                             MRG_ExoW_m3
+Exoskeleton_Svoboda_Armor          EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p4
+Exoskeleton_Svoboda_Armor          Backpack_Left_3_2                                    MRG_ExoCapacity15
+Exoskeleton_Svoboda_Armor          protectionElectrical_Left_1_1                        Exoskeleton_Svoboda_Armor_protectionElectrical, MRG_ExoW_p1
+Exoskeleton_Svoboda_Armor          protectionChemical_Left_2_1                          Exoskeleton_Svoboda_Armor_protectionChemical, MRG_ExoW_p1
+Exoskeleton_Svoboda_Armor          protectionThermal_protectionChemica_Left_3_1         Exoskeleton_Svoboda_Armor_protectionThermal1, Exoskeleton_Svoboda_Armor_protectionChemical1, MRG_ExoW_p1_5
+Exoskeleton_Svoboda_Armor          protectionChemical_protectionElectrical_Left_3_2     Exoskeleton_Svoboda_Armor_protectionElectrical1, Exoskeleton_Svoboda_Armor_protectionChemical2, MRG_ExoW_p1_5
+Exoskeleton_Svoboda_Armor          EXOregenerationStamina_Right_1_1                     Exoskeleton_Svoboda_Armor_regenerationStamina
+Exoskeleton_Svoboda_Armor          protectionRadiation_Left_1_2                         Exoskeleton_Svoboda_Armor_protectionRadiation, MRG_ExoW_p3
+Exoskeleton_Svoboda_Armor          protectionRadiation_Left_2_2                         Exoskeleton_Svoboda_Armor_protectionRadiation1, MRG_ExoW_p2
+Exoskeleton_Svoboda_Armor          protectionRadiation_Left_3_1                         Exoskeleton_Svoboda_Armor_protectionRadiation2, MRG_ExoW_p2
+Exoskeleton_Svoboda_Armor          protectionThermal_Left_1_2                           Exoskeleton_Svoboda_Armor_protectionThermal, MRG_ExoW_p0_5
+Exoskeleton_Monolith_Armor         EXOMaxDurability_Left_1_1                            Exoskeleton_Monolith_Armor_wearing, MRG_ExoW_m2
+Exoskeleton_Monolith_Armor         EXOprotectionPhysical_Left_2_1                       Exoskeleton_Monolith_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p8
+Exoskeleton_Monolith_Armor         reductionWeight_Left_2_2                             MRG_ExoW_m3
+Exoskeleton_Monolith_Armor         EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p4
+Exoskeleton_Monolith_Armor         EXOregenerationStamina_Left_3_2                      Exoskeleton_Monolith_Armor_regenerationStamina
+Exoskeleton_Monolith_Armor         protectionChemical_Left_1_1                          Exoskeleton_Monolith_Armor_protectionChemical1, MRG_ExoW_p1
+Exoskeleton_Monolith_Armor         protectionThermal_Left_2_1                           Exoskeleton_Monolith_Armor_protectionThermal1, MRG_ExoW_p0_5
+Exoskeleton_Monolith_Armor         protectionElectrical_Left_2_2                        Exoskeleton_Monolith_Armor_protectionElectrical, MRG_ExoW_p1
+Exoskeleton_Monolith_Armor         protectionThermal_protectionChemica_Left_3_1         Exoskeleton_Monolith_Armor_protectionThermal1, Exoskeleton_Monolith_Armor_protectionChemical1, MRG_ExoW_p1_5
+Exoskeleton_Monolith_Armor         protectionChemical_protectionElectrical_Left_3_2     Exoskeleton_Monolith_Armor_protectionElectrical1, Exoskeleton_Monolith_Armor_protectionChemical2, MRG_ExoW_p1_5
+Exoskeleton_Monolith_Armor         carryingCapacity_Right_1_1                           MRG_ExoCapacity15
+Exoskeleton_Monolith_Armor         protectionRadiation_Left_1_2                         Exoskeleton_Monolith_Armor_protectionRadiation, MRG_ExoW_p3
+Exoskeleton_Monolith_Armor         protectionRadiation_Left_2_1                         Exoskeleton_Monolith_Armor_protectionRadiation, MRG_ExoW_p2
+Exoskeleton_Dolg_Armor             EXOprotectionPhysical_Left_1_1                       Exoskeleton_Dolg_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p8
+Exoskeleton_Dolg_Armor             EXOMaxDurability_Left_2_1                            Exoskeleton_Dolg_Armor_wearing1, MRG_ExoW_m2
+Exoskeleton_Dolg_Armor             reductionWeight_Left_2_2                             MRG_ExoW_m3
+Exoskeleton_Dolg_Armor             EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p4
+Exoskeleton_Dolg_Armor             protectionElectrical_Left_1_1                        Exoskeleton_Dolg_Armor_protectionElectrical, MRG_ExoW_p1
+Exoskeleton_Dolg_Armor             protectionThermal_Left_1_2                           Exoskeleton_Dolg_Armor_protectionThermal, MRG_ExoW_p0_5
+Exoskeleton_Dolg_Armor             EXOMaxDurability_Left_2_2                            Exoskeleton_Dolg_Armor_wearing4, MRG_ExoW_m2
+Exoskeleton_Dolg_Armor             protectionThermal_protectionChemica_Left_3_1         Exoskeleton_Dolg_Armor_protectionThermal1, Exoskeleton_Dolg_Armor_protectionChemical1, MRG_ExoW_p1_5
+Exoskeleton_Dolg_Armor             protectionChemical_protectionElectrical_Left_3_2     Exoskeleton_Dolg_Armor_protectionElectrical1, Exoskeleton_Dolg_Armor_protectionChemical, MRG_ExoW_p1_5
+Exoskeleton_Dolg_Armor             EXOregenerationStamina_Right_1_1                     Exoskeleton_Dolg_Armor_regenerationStamina
+Exoskeleton_Dolg_Armor             protectionRadiation_Left_1_2                         Exoskeleton_Dolg_Armor_protectionRadiation, MRG_ExoW_p3
+Exoskeleton_Dolg_Armor             Backpack_Right_2_1                                   MRG_ExoCapacity15
+Exoskeleton_Dolg_Armor             protectionRadiation_Left_2_2                         Exoskeleton_Dolg_Armor_protectionRadiation1, MRG_ExoW_p2
+BattleExoskeleton_Varta_Armor      reductionWeight_Left_1_1                             MRG_ExoW_m4
+BattleExoskeleton_Varta_Armor      EXOprotectionPhysical_Left_2_2                       BattleExoskeleton_Varta_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p10
+BattleExoskeleton_Varta_Armor      EXOMaxDurability_Left_2_1                            BattleExoskeleton_Varta_Armor_wearing3, MRG_ExoW_m3
+BattleExoskeleton_Varta_Armor      EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p5
+BattleExoskeleton_Varta_Armor      carryingCapacity_Left_3_2                            MRG_ExoCapacity15
+BattleExoskeleton_Varta_Armor      protectionElectrical_Left_1_1                        BattleExoskeleton_Varta_Armor_protectionElectrical, MRG_ExoW_p1
+BattleExoskeleton_Varta_Armor      protectionChemical_Left_2_1                          BattleExoskeleton_Varta_Armor_protectionChemical, MRG_ExoW_p1
+BattleExoskeleton_Varta_Armor      protectionThermal_Left_2_2                           BattleExoskeleton_Varta_Armor_protectionThermal, MRG_ExoW_p0_5
+BattleExoskeleton_Varta_Armor      protectionThermal_Left_3_2                           BattleExoskeleton_Varta_Armor_protectionThermal2, MRG_ExoW_p0_5
+BattleExoskeleton_Varta_Armor      protectionChemical_protectionElectrical_Left_3_1     BattleExoskeleton_Varta_Armor_protectionElectrical1, BattleExoskeleton_Varta_Armor_protectionChemical1, MRG_ExoW_p1_5
+BattleExoskeleton_Varta_Armor      EXOregenerationStamina_Left_2_1                      BattleExoskeleton_Varta_Armor_regenerationStamina
+BattleExoskeleton_Varta_Armor      EXOMaxDurability_Left_2_2                            BattleExoskeleton_Varta_Armor_wearing4, MRG_ExoW_m3
+BattleExoskeleton_Varta_Armor      accuracy_Left_3_1                                    MRG_Panzer_HandServos
+BattleExoskeleton_Varta_Armor      protectionRadiation_Right_1_1                        BattleExoskeleton_Varta_Armor_protectionRadiation, MRG_ExoW_p3
+BattleExoskeleton_Varta_Armor      protectionRadiation_Right_2_1                        BattleExoskeleton_Varta_Armor_protectionRadiation2, MRG_ExoW_p2
+HeavyExoskeleton_Svoboda_Armor     EXOprotectionPhysical_Left_1_1                       HeavyExoskeleton_Svoboda_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p10
+HeavyExoskeleton_Svoboda_Armor     reductionWeight_Left_2_1                             MRG_ExoW_m4
+HeavyExoskeleton_Svoboda_Armor     EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p5
+HeavyExoskeleton_Svoboda_Armor     carryingCapacity_Left_3_2                            MRG_ExoCapacity15
+HeavyExoskeleton_Svoboda_Armor     protectionElectrical_Left_1_1                        HeavyExoskeleton_Svoboda_Armor_protectionElectrical, MRG_ExoW_p1
+HeavyExoskeleton_Svoboda_Armor     protectionThermal_Left_1_2                           HeavyExoskeleton_Svoboda_Armor_protectionThermal, MRG_ExoW_p0_5
+HeavyExoskeleton_Svoboda_Armor     protectionThermal_protectionChemica_Left_2_1         Exoskeleton_Svoboda_Armor_protectionThermal1, Exoskeleton_Svoboda_Armor_protectionChemical, MRG_ExoW_p1_5
+HeavyExoskeleton_Svoboda_Armor     protectionChemical_protectionElectrical_Left_3_1     HeavyExoskeleton_Svoboda_Armor_protectionElectrical1, HeavyExoskeleton_Svoboda_Armor_protectionChemical1, MRG_ExoW_p1_5
+HeavyExoskeleton_Svoboda_Armor     EXOregenerationStamina_Right_1_1                     HeavyExoskeleton_Svoboda_Armor_regenerationStamina
+HeavyExoskeleton_Svoboda_Armor     EXOMaxDurability_Left_1_2                            HeavyExoskeleton_Svoboda_Armor_wearing3, MRG_ExoW_m3
+HeavyExoskeleton_Svoboda_Armor     protectionRadiation_Left_3_2                         HeavyExoskeleton_Svoboda_Armor_protectionRadiation2, MRG_ExoW_p2
+HeavyExoskeleton_Svoboda_Armor     protectionRadiation_Left_2_1                         HeavyExoskeleton_Svoboda_Armor_protectionRadiation1, MRG_ExoW_p3
+HeavyExoskeleton_Dolg_Armor        EXOprotectionPhysical_Left_1_1                       HeavyExoskeleton_Dolg_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p10
+HeavyExoskeleton_Dolg_Armor        reductionWeight_Left_2_1                             MRG_ExoW_m4
+HeavyExoskeleton_Dolg_Armor        EXOMaxDurability_Left_3_1                            HeavyExoskeleton_Dolg_Armor_wearing, MRG_ExoW_m3
+HeavyExoskeleton_Dolg_Armor        Backpack_Left_3_2                                    MRG_ExoCapacity15
+HeavyExoskeleton_Dolg_Armor        protectionChemical_Left_1_1                          HeavyExoskeleton_Dolg_Armor_protectionChemical1, MRG_ExoW_p1
+HeavyExoskeleton_Dolg_Armor        protectionThermal_Left_1_2                           HeavyExoskeleton_Dolg_Armor_protectionThermal, MRG_ExoW_p0_5
+HeavyExoskeleton_Dolg_Armor        protectionElectrical_Left_2_1                        HeavyExoskeleton_Dolg_Armor_protectionElectrical, MRG_ExoW_p1
+HeavyExoskeleton_Dolg_Armor        protectionThermal_protectionChemica_Left_3_1         HeavyExoskeleton_Dolg_Armor_protectionThermal2, HeavyExoskeleton_Dolg_Armor_protectionChemical1, MRG_ExoW_p1_5
+HeavyExoskeleton_Dolg_Armor        protectionChemical_protectionElectrical_Left_3_2     HeavyExoskeleton_Dolg_Armor_protectionElectrical1, HeavyExoskeleton_Dolg_Armor_protectionChemical2, MRG_ExoW_p1_5
+HeavyExoskeleton_Dolg_Armor        EXOregenerationStamina_Left_1_1                      HeavyExoskeleton_Dolg_Armor_regenerationStamina
+HeavyExoskeleton_Dolg_Armor        protectionRadiation_Left_1_2                         HeavyExoskeleton_Dolg_Armor_protectionRadiation, MRG_ExoW_p3
+HeavyExoskeleton_Dolg_Armor        EXOMaxDurability_Left_2_1                            HeavyExoskeleton_Dolg_Armor_wearing2, MRG_ExoW_m3
+HeavyExoskeleton_Dolg_Armor        protectionRadiation_Left_2_2                         HeavyExoskeleton_Dolg_Armor_protectionRadiation1, MRG_ExoW_p2
+HeavyExoskeleton_Monolith_Armor    pockets_Left_1_1                                     MRG_ExoCapacity15
+HeavyExoskeleton_Monolith_Armor    EXOprotectionPhysical_Left_2_1                       HeavyExoskeleton_Monolith_Armor_protectionPhysical, MRG_ExoDur20, MRG_ExoW_p10
+HeavyExoskeleton_Monolith_Armor    reductionWeight_Left_2_2                             MRG_ExoW_m4
+HeavyExoskeleton_Monolith_Armor    EXOprotectionPhysical_Left_3_1                       MRG_ExoStrike20, MRG_ExoDur10, MRG_ExoW_p5
+HeavyExoskeleton_Monolith_Armor    EXOregenerationStamina_Left_3_2                      HeavyExoskeleton_Monolith_Armor_regenerationStamina
+HeavyExoskeleton_Monolith_Armor    protectionChemical_Left_1_1                          HeavyExoskeleton_Monolith_Armor_protectionChemical, MRG_ExoW_p1
+HeavyExoskeleton_Monolith_Armor    protectionThermal_Left_2_1                           HeavyExoskeleton_Monolith_Armor_protectionThermal, MRG_ExoW_p0_5
+HeavyExoskeleton_Monolith_Armor    protectionElectrical_Left_2_2                        HeavyExoskeleton_Monolith_Armor_protectionElectrical, MRG_ExoW_p1
+HeavyExoskeleton_Monolith_Armor    protectionChemical_protectionTherma_Left_3_1         HeavyExoskeleton_Monolith_Armor_protectionChemical1, HeavyExoskeleton_Monolith_Armor_protectionThermal1, MRG_ExoW_p1_5
+HeavyExoskeleton_Monolith_Armor    protectionChemical_protectionElectrical_Left_3_2     HeavyExoskeleton_Monolith_Armor_protectionChemical2, HeavyExoskeleton_Monolith_Armor_protectionElectrical1, MRG_ExoW_p1_5
+HeavyExoskeleton_Monolith_Armor    EXOMaxDurability_Right_1_1                           HeavyExoskeleton_Monolith_Armor_wearing3, MRG_ExoW_m3
+HeavyExoskeleton_Monolith_Armor    protectionRadiation_Left_1_2                         HeavyExoskeleton_Monolith_Armor_protectionRadiation1, MRG_ExoW_p3
+HeavyExoskeleton_Monolith_Armor    accuracy_Right_3_1                                   MRG_Panzer_HandServos
+HeavyExoskeleton_Monolith_Armor    protectionRadiation_Left_2_1                         HeavyExoskeleton_Monolith_Armor_protectionRadiation2, MRG_ExoW_p2
+
+TECH {"Hors": 49, "Linza": 49, "garpia_0": 49, "SerzEremeev": 46, "medlak_0": 49, "LinzaM": 46, "multik_0": 49, "supack_technician_banzaj_fourth_0": 49, "Konder": 49, "nikolaj": 49, "serz_ivaj_0": 49, "semenyc_0": 49, "serzant_ivajlov_0": 49, "serzant_hmaruk_0": 49, "Surup": 49, "PowerPlug_Pripyat": 49, "kovyraska_0": 49, "supack_technician_banzaj_0": 49, "Stepsel": 49}
+
+ULT {
+"Exoskeleton_Neutral_Armor_EXOprotectionPhysical_Left_1_1": "HeavyExoskeleton_Varta_Armor_EXOprotectionPhysical_Left_1_1",
+"Exoskeleton_Neutral_Armor_EXOMaxDurability_Left_2_1": "HeavyExoskeleton_Varta_Armor_EXOMaxDurability_Left_2_1",
+"Exoskeleton_Neutral_Armor_reductionWeight_Left_2_2": "HeavyExoskeleton_Varta_Armor_reductionWeight_Left_2_2",
+"Exoskeleton_Neutral_Armor_EXOprotectionPhysical_Left_3_1": "HeavyExoskeleton_Varta_Armor_EXOprotectionPhysical_Left_3_1",
+"Exoskeleton_Neutral_Armor_carryingCapacity_Left_3_2": "HeavyExoskeleton_Varta_Armor_carryingCapacity_Left_3_2",
+"Exoskeleton_Neutral_Armor_EXOMaxDurability_Left_1_1": "HeavyExoskeleton_Varta_Armor_EXOMaxDurability_Left_1_1",
+"Exoskeleton_Neutral_Armor_protectionThermal_Left_2_1": "HeavyExoskeleton_Varta_Armor_protectionThermal_Left_2_1",
+"Exoskeleton_Neutral_Armor_protectionElectrical_Left_2_2": "HeavyExoskeleton_Varta_Armor_protectionElectrical_Left_2_2",
+"Exoskeleton_Neutral_Armor_protectionChemical_protectionTherma_Left_3_1": "HeavyExoskeleton_Varta_Armor_protectionChemical_protectionTherma_Left_3_1",
+"Exoskeleton_Neutral_Armor_EXOregenerationStamina_Right_1_1": "HeavyExoskeleton_Varta_Armor_EXOregenerationStamina_Right_1_1",
+"Exoskeleton_Neutral_Armor_AddRunEffect_Right_2_1": "HeavyExoskeleton_Varta_Armor_AddRunEffect_Right_2_1",
+"Exoskeleton_Neutral_Armor_protectionRadiation_Left_1_2": "HeavyExoskeleton_Varta_Armor_protectionRadiation_Left_1_2",
+"Exoskeleton_Neutral_Armor_protectionRadiation_Left_2_2": "HeavyExoskeleton_Varta_Armor_protectionRadiation_Left_2_2",
+"Exoskeleton_Neutral_Armor_PSY_Left_2_3": "HeavyExoskeleton_Varta_Armor_PSY_Left_2_3",
+"Exoskeleton_Neutral_Armor_PSY_Left_3_1": "HeavyExoskeleton_Varta_Armor_PSY_Left_3_1",
+"Exoskeleton_Neutral_Armor_MRG_RadContainer_1": "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_1",
+"Exoskeleton_Neutral_Armor_MRG_RadContainer_2": "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_2",
+"Exoskeleton_Neutral_Armor_MRG_RadContainer_3": "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_3",
+"Exoskeleton_Neutral_Armor_MRG_RadContainer_4": "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_4",
+"Exoskeleton_Neutral_Armor_MRG_RadContainer_5": "HeavyExoskeleton_Varta_Armor_MRG_RadContainer_5",
+"Exoskeleton_Neutral_Armor_MRG_HandServos": "HeavyExoskeleton_Varta_Armor_MRG_HandServos"
+}

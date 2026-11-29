@@ -1,0 +1,37 @@
+DefaultWeightParams : struct.begin {[0]}   (fl=1 x=2)
+   SID = DefaultWeightParams
+   MaxInventoryMass = 80
+   InventoryPenaltyLessWeight = 49.99
+   WeightEffectParams : struct.begin   (fl=0 x=0)
+      [0] : struct.begin   (fl=0 x=0)
+         Threshold = 80.f
+         EffectPrototypeSIDs : struct.begin   (fl=0 x=0)
+            [0] = OverweightStaminaPointsRegen
+            [1] = OverweightBlockJoggingActionTypeEffect
+            [2] = OverweightMovementVelocityChange_3
+         struct.end
+      struct.end
+      [1] : struct.begin   (fl=0 x=0)
+         Threshold = 70.f
+         EffectPrototypeSIDs : struct.begin   (fl=0 x=0)
+            [0] = OverweightMovementVelocityChange_3
+            [1] = OverweightStaminaPointsRegen70kg
+            [2] = OverweightBlockJoggingActionTypeEffect
+         struct.end
+      struct.end
+      [2] : struct.begin   (fl=0 x=0)
+         Threshold = 60.f
+         EffectPrototypeSIDs : struct.begin   (fl=0 x=0)
+            [0] = OverweightMovementVelocityChange_2
+            [1] = OverweightStaminaPointsRegen60kg
+         struct.end
+      struct.end
+      [3] : struct.begin   (fl=0 x=0)
+         Threshold = 50.f
+         EffectPrototypeSIDs : struct.begin   (fl=0 x=0)
+            [0] = OverweightMovementVelocityChange_1
+            [1] = OverweightStaminaPointsRegen50kg
+         struct.end
+      struct.end
+   struct.end
+struct.end

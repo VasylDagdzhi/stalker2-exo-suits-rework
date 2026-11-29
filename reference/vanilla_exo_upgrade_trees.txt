@@ -1,0 +1,196 @@
+===== Exoskeleton_Neutral_Armor 15.0 speed 0.0 dur 845.0
+             0T   7500  EXOprotectionPhysical_Left_1_1                          ProtectionStrike 15.0%; MaxDurability 15.0%
+             1T  15000  EXOMaxDurability_Left_2_1                               ArmorItemWeight -1; MaxDurability 20.0%  [blocks 1]
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1  [blocks 1]
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 15.0%  [blocks 1]
+             2D  30000  carryingCapacity_Left_3_2                               AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%  [blocks 1]
+             0T   7500  EXOMaxDurability_Left_1_1                               ArmorItemWeight -1; MaxDurability 20.0%
+             1T  15000  protectionThermal_Left_2_1                              ProtectionBurn 15.0%
+             1D  15000  protectionElectrical_Left_2_2                           ProtectionShock 15.0%
+             2T  30000  protectionChemical_protectionTherma_Left_3_1            ProtectionChemical 15.0%; ProtectionBurn 20.0%  [blocks 1]
+   ('Exoskeleton_Neutral_Armor_protectionChemical_protectionTherma_Left_3_2', '?')
+             0T   7500  EXOregenerationStamina_Right_1_1                        ArmorItemWeight -1; RegenStamina 5.0%
+             1N  15000  AddRunEffect_Right_2_1                                  FlagEffect 0.f
+             0D   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 10.0%
+             1T  15000  protectionRadiation_Left_2_2                            ProtectionRadiation 15.0%  [blocks 1]
+             1D  15000  PSY_Left_2_3                                            ProtectionPSY 5.0%  [blocks 1]
+             2T  30000  PSY_Left_3_1                                            ProtectionPSY 10.0%
+             0N   7500  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             1T  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             1D  15000  container_Left_2_2                                      ArtifactSlots 1
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             2D  30000  rad_container_Left_3_2                                  ArtifactSlotBlock 0.f
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== Exoskeleton_Mercenaries_Armor 10.5 speed 0.0 dur 845.0
+             0T   7500  EXOMaxDurability_Left_1_1                               ArmorItemWeight -1; MaxDurability 25.0%
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1  [blocks 1]
+             1T  15000  EXOprotectionPhysical_Left_2_1                          ProtectionStrike 10.0%; MaxDurability 25.0%  [blocks 1]
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 25.0%  [blocks 1]
+             2D  30000  carryingCapacity_Left_3_2                               AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%  [blocks 1]
+             0T   7500  protectionChemical_Left_1_1                             ProtectionChemical 15.0%
+             1D  15000  protectionElectrical_Left_2_1                           ProtectionShock 15.0%  [blocks 1]
+             1T  15000  protectionThermal_Left_2_2                              ProtectionBurn 15.0%  [blocks 1]
+             2T  30000  protectionThermal_protectionChemica_Left_3_1            ProtectionBurn 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             2D  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionChemical 20.0%; ProtectionShock 20.0%  [blocks 1]
+             0T   7500  AddRunEffect_Right_1_1                                  FlagEffect 0.f
+             0T   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 15.0%
+             1T  15000  protectionRadiation_Left_2_1                            ProtectionRadiation 15.0%  [blocks 1]
+             1D  15000  PSY_Left_2_2                                            ProtectionPSY 10.0%  [blocks 1]
+             1T  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             1D  15000  rad_container_Left_2_2                                  ArtifactSlots 1
+             2D  30000  rad_container_Left_3_2                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             0T  15000  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== Exoskeleton_Svoboda_Armor 10.5 speed 0.0 dur 845.0
+             0T   7500  EXOprotectionPhysical_Left_1_1                          ProtectionStrike 10.0%; MaxDurability 15.0%
+             1T  15000  EXOMaxDurability_Left_2_1                               ArmorItemWeight -1; MaxDurability 20.0%  [blocks 1]
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1  [blocks 1]
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 20.0%  [blocks 1]
+             2D  30000  Backpack_Left_3_2                                       AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%; ArmorItemWeight -1  [blocks 1]
+             0D   7500  protectionElectrical_Left_1_1                           ProtectionShock 15.0%
+             1T  15000  protectionChemical_Left_2_1                             ProtectionChemical 15.0%
+             2T  30000  protectionThermal_protectionChemica_Left_3_1            ProtectionBurn 20.0%; ProtectionChemical 20.0%
+             2D  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionShock 20.0%; ProtectionChemical 20.0%
+             0T   7500  EXOregenerationStamina_Right_1_1                        ArmorItemWeight -1; RegenStamina 5.0%
+             1N  15000  AddRunEffect_Right_2_1                                  FlagEffect 0.f
+             0N   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 5.0%
+             1T  15000  protectionRadiation_Left_2_2                            ProtectionRadiation 5.0%  [blocks 1]
+             1D  15000  PSY_Left_2_3                                            ProtectionPSY 10.0%  [blocks 1]
+             2D  30000  PSY_Left_3_2                                            ProtectionPSY 10.0%  [blocks 1]
+             2T  30000  protectionRadiation_Left_3_1                            ProtectionRadiation 5.0%  [blocks 1]
+             0T   7500  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             1T  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             1D  15000  rad_container_Left_2_2                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             0T   7500  protectionThermal_Left_1_2                              ProtectionBurn 15.0%
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== Exoskeleton_Monolith_Armor 10.5 speed 0.0 dur 845.0
+             0T   7500  EXOMaxDurability_Left_1_1                               ArmorItemWeight -1; MaxDurability 15.0%
+             1T  15000  EXOprotectionPhysical_Left_2_1                          ProtectionStrike 10.0%; MaxDurability 20.0%
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 20.0%  [blocks 1]
+             2D  30000  EXOregenerationStamina_Left_3_2                         ArmorItemWeight -1; RegenStamina 5.0%  [blocks 1]
+             0T   7500  protectionChemical_Left_1_1                             ProtectionChemical 20.0%
+             1T  15000  protectionThermal_Left_2_1                              ProtectionBurn 20.0%
+             1D  15000  protectionElectrical_Left_2_2                           ProtectionShock 15.0%
+             2T  30000  protectionThermal_protectionChemica_Left_3_1            ProtectionBurn 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             2D  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionShock 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             0T   7500  carryingCapacity_Right_1_1                              AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%
+             1N  15000  AddRunEffect_Right_2_1                                  FlagEffect 0.f
+             0T   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 15.0%
+             1T  15000  protectionRadiation_Left_2_1                            ProtectionRadiation 15.0%
+             1D  15000  PSY_Left_2_2                                            ProtectionPSY 10.0%
+             2T  30000  PSY_Left_3_1                                            ProtectionPSY 10.0%
+             0T   7500  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             1N  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             2D  30000  rad_container_Left_3_2                                  ArtifactSlotBlock 0.f
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== Exoskeleton_Dolg_Armor 10.5 speed 0.0 dur 845.0
+             0T   7500  EXOprotectionPhysical_Left_1_1                          ProtectionStrike 10.0%; MaxDurability 15.0%
+             1T  15000  EXOMaxDurability_Left_2_1                               ArmorItemWeight -1; MaxDurability 20.0%
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 20.0%
+             0D   7500  protectionElectrical_Left_1_1                           ProtectionShock 15.0%
+             0T   7500  protectionThermal_Left_1_2                              ProtectionBurn 15.0%
+             1T  15000  EXOMaxDurability_Left_2_2                               ArmorItemWeight -1; MaxDurability 20.0%
+             2T  30000  protectionThermal_protectionChemica_Left_3_1            ProtectionBurn 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             2D  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionShock 20.0%; ProtectionChemical 15.0%  [blocks 1]
+             0T   7500  EXOregenerationStamina_Right_1_1                        ArmorItemWeight -1; RegenStamina 5.0%
+             0T   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 15.0%
+             1N  15000  Backpack_Right_2_1                                      AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%; ArmorItemWeight -1
+             1N  15000  protectionRadiation_Left_2_2                            ProtectionRadiation 15.0%
+             2N  30000  PSY_Left_3_2                                            ProtectionPSY 10.0%
+             0T   7500  container_Left_1_1                                      ArtifactSlots 1
+             1T  15000  container_Left_2_1                                      ArtifactSlots 1
+             1D  15000  rad_container_Left_2_2                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== BattleExoskeleton_Varta_Armor 10.5 speed 0.0 dur 1170.0
+             0T   7500  reductionWeight_Left_1_1                                ArmorItemWeight -1
+             1D  15000  EXOprotectionPhysical_Left_2_2                          ProtectionStrike 10.0%; MaxDurability 15.0%
+             1T  15000  EXOMaxDurability_Left_2_1                               ArmorItemWeight -1; MaxDurability 15.0%
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 15.0%  [blocks 1]
+             2D  30000  carryingCapacity_Left_3_2                               AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%  [blocks 1]
+             0D   7500  protectionElectrical_Left_1_1                           ProtectionShock 15.0%
+             1D  15000  protectionChemical_Left_2_1                             ProtectionChemical 15.0%  [blocks 1]
+             1T  15000  protectionThermal_Left_2_2                              ProtectionBurn 15.0%  [blocks 1]
+             2T  30000  protectionThermal_Left_3_2                              ProtectionBurn 20.0%
+             2D  30000  protectionChemical_protectionElectrical_Left_3_1        ProtectionShock 20.0%; ProtectionChemical 20.0%
+             0T   7500  AddRunEffect_Left_1_1                                   FlagEffect 0.f
+             1T  15000  EXOregenerationStamina_Left_2_1                         ArmorItemWeight -1; RegenStamina 5.0%
+             1D  15000  EXOMaxDurability_Left_2_2                               ArmorItemWeight -1; MaxDurability 15.0%
+             2T  30000  accuracy_Left_3_1                                       IdleSwayXModifier -20%; IdleSwayYModifier -20%; Dispersion -15%
+             0T   7500  protectionRadiation_Right_1_1                           ProtectionRadiation 15.0%
+             1N  15000  protectionRadiation_Right_2_1                           ProtectionRadiation 15.0%
+             0D  15000  rad_container_Left_1_2                                  ArtifactSlotBlock 0.f
+             0T  15000  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             1D  30000  rad_container_Left_2_2                                  ArtifactSlotBlock 0.f
+             1T  30000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             2T  30000  container_Left_3_1                                      ArtifactSlots 1
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== HeavyExoskeleton_Svoboda_Armor 20.0 speed 0.0 dur 1170.0
+             0T   7500  EXOprotectionPhysical_Left_1_1                          ProtectionStrike 15.0%; MaxDurability 15.0%
+             1N  15000  reductionWeight_Left_2_1                                ArmorItemWeight -1
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 15.0%  [blocks 1]
+             2D  30000  carryingCapacity_Left_3_2                               AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%  [blocks 1]
+             0D   7500  protectionElectrical_Left_1_1                           ProtectionShock 15.0%  [blocks 1]
+             0T   7500  protectionThermal_Left_1_2                              ProtectionBurn 15.0%  [blocks 1]
+             1T  30000  protectionThermal_protectionChemica_Left_2_1            ProtectionBurn 20.0%; ProtectionChemical 15.0%
+             2N  30000  protectionChemical_protectionElectrical_Left_3_1        ProtectionShock 20.0%; ProtectionChemical 20.0%
+             0T   7500  EXOregenerationStamina_Right_1_1                        ArmorItemWeight -1; RegenStamina 5.0%
+             0T   7500  EXOMaxDurability_Left_1_2                               ArmorItemWeight -1; MaxDurability 15.0%
+             1D  15000  PSY_Left_2_2                                            ProtectionPSY 10.0%  [blocks 1]
+             2D  30000  PSY_Left_3_1                                            ProtectionPSY 10.0%
+             2T  30000  protectionRadiation_Left_3_2                            ProtectionRadiation 5.0%  [blocks 1]
+             0T   7500  container_Left_1_1                                      ArtifactSlots 1
+             1T  15000  container_Left_2_1                                      ArtifactSlots 1
+             1D  15000  rad_container_Left_2_2                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             1T  15000  protectionRadiation_Left_2_1                            ProtectionRadiation 5.0%  [blocks 1]
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== HeavyExoskeleton_Monolith_Armor 20.0 speed 0.0 dur 1170.0
+             0D   7500  pockets_Left_1_1                                        AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%
+             1T   7500  EXOprotectionPhysical_Left_2_1                          ProtectionStrike 10.0%; MaxDurability 15.0%
+             1D  15000  reductionWeight_Left_2_2                                ArmorItemWeight -1
+             2T  30000  EXOprotectionPhysical_Left_3_1                          ProtectionStrike 15.0%; MaxDurability 20.0%
+             2D   7500  EXOregenerationStamina_Left_3_2                         ArmorItemWeight -1; RegenStamina 5.0%
+             0T   7500  protectionChemical_Left_1_1                             ProtectionChemical 15.0%
+             1T  15000  protectionThermal_Left_2_1                              ProtectionBurn 15.0%
+             1D  15000  protectionElectrical_Left_2_2                           ProtectionShock 15.0%
+             2T  30000  protectionChemical_protectionTherma_Left_3_1            ProtectionChemical 20.0%; ProtectionBurn 20.0%
+             2D  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionChemical 20.0%; ProtectionShock 20.0%
+             0T   7500  EXOMaxDurability_Right_1_1                              ArmorItemWeight -1; MaxDurability 20.0%
+             0D   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 15.0%
+             1N  15000  AddRunEffect_Right_2_1                                  FlagEffect 0.f
+             2N  30000  accuracy_Right_3_1                                      IdleSwayXModifier -15%; IdleSwayYModifier -15%; Dispersion -15%
+             1T   7500  protectionRadiation_Left_2_1                            ProtectionRadiation 15.0%
+             1D  15000  PSY_Left_2_2                                            ProtectionPSY 10.0%
+             2T  30000  PSY_Left_3_1                                            ProtectionPSY 10.0%
+             0T   7500  rad_container_Left_1_1                                  ArtifactSlotBlock 0.f
+             1N  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             2T  30000  rad_container_Left_3_1                                  ArtifactSlotBlock 0.f
+             2D  30000  rad_container_Left_3_2                                  ArtifactSlotBlock 0.f
+   ('HeavyExoskeleton_Monolith_Armor_protectionChemical_protectionTherma_Left_3_2', '?')
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0
+===== HeavyExoskeleton_Dolg_Armor 20.0 speed 0.0 dur 1170.0
+             0T   7500  EXOprotectionPhysical_Left_1_1                          ProtectionStrike 20.0%; MaxDurability 15.0%
+             1N  15000  reductionWeight_Left_2_1                                ArmorItemWeight -1
+             2T  30000  EXOMaxDurability_Left_3_1                               ArmorItemWeight -1; MaxDurability 15.0%
+             2D  30000  Backpack_Left_3_2                                       AdditionalInventoryWeight 10.0%; PenaltyLessWeight 10.0%; ArmorItemWeight -1
+             0D   7500  protectionChemical_Left_1_1                             ProtectionChemical 20.0%  [blocks 1]
+             0t   7500  protectionThermal_Left_1_2                              ProtectionBurn 15.0%  [blocks 1]
+             1T  15000  protectionElectrical_Left_2_1                           ProtectionShock 15.0%
+             2D  30000  protectionThermal_protectionChemica_Left_3_1            ProtectionBurn 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             2T  30000  protectionChemical_protectionElectrical_Left_3_2        ProtectionShock 20.0%; ProtectionChemical 20.0%  [blocks 1]
+             0T   7500  EXOregenerationStamina_Left_1_1                         ArmorItemWeight -1; RegenStamina 5.0%
+             0D   7500  protectionRadiation_Left_1_2                            ProtectionRadiation 15.0%
+             1T  15000  EXOMaxDurability_Left_2_1                               ArmorItemWeight -1; MaxDurability 15.0%  [blocks 1]
+             1D  15000  protectionRadiation_Left_2_2                            ProtectionRadiation 15.0%  [blocks 1]
+             2T  30000  PSY_Left_3_2                                            ProtectionPSY 10.0%
+             0T   7500  container_Left_1_1                                      ArtifactSlots 1
+             1D  15000  rad_container_Left_2_1                                  ArtifactSlotBlock 0.f
+             1T  15000  rad_container_Left_2_2                                  ArtifactSlotBlock 0.f
+             2T  30000  container_Left_3_1                                      ArtifactSlots 1
+             0T    100  FaustPsyResist_Quest_1_1                                FlagEffect 0.f; ProtectionPSY 5.0%; ProtectionPSY 5.0

@@ -1,0 +1,10 @@
+{
+ "sid_upgrades_MRG_ExoSpeed1_name": ["Сервоприводи ніг I", "Leg actuators I"],
+ "sid_upgrades_MRG_ExoSpeed1_description": ["Підсилювачі колінних і стегнових шарнірів беруть на себе частину кроку. Швидкість руху +5%.", "Boosters on the knee and hip joints take over part of every step. Movement speed +5%."],
+ "sid_upgrades_MRG_ExoSpeed2_name": ["Сервоприводи ніг II", "Leg actuators II"],
+ "sid_upgrades_MRG_ExoSpeed2_description": ["Потужніші приводи й нові редуктори в гомілках. Ще +5% швидкості руху, разом +10%.", "Stronger drives and new gearboxes in the shins. Another +5% movement speed, +10% in total."],
+ "sid_upgrades_MRG_ExoSpeed3_name": ["Сервоприводи ніг III", "Leg actuators III"],
+ "sid_upgrades_MRG_ExoSpeed3_description": ["Високомоментні приводи з керуванням за датчиками навантаження: костюм крокує разом із тілом. Ще +8% швидкості руху, разом +18%.", "High-torque drives controlled by load sensors: the suit steps together with the body. Another +8% movement speed, +18% in total."],
+ "sid_upgrades_MRG_ExoSprintSpeed1_name": ["Сервоприводи ніг I (спринт)", "Leg actuators I (sprint)"],
+ "sid_upgrades_MRG_ExoSprintSpeed1_description": ["Приводи ніг важкого екзоскелета дозволяють бігти на повну і додають 5% швидкості руху.", "Leg drives for the heavy exoskeleton allow full sprinting and add 5% movement speed."]
+}

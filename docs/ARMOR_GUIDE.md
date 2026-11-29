@@ -1,0 +1,325 @@
+# Armor capability guide (S.T.A.L.K.E.R. 2 configs)
+
+This guide covers how body armor, its effects and its upgrade trees work in the game data. It also covers how to change them safely through a later-loading config pak, and what the engine cannot do.
+
+Everything here was checked against the game's own configs (patch 1.x, `pakchunk0`, Ultimate DLC `pakchunk104`) and the game binary during the exo rework. Items marked *unverified* still need an in-game test.
+
+Contents:
+1. Where the data lives
+2. The armor record
+3. Effects: types, units, composites, text
+4. Weight and carrying
+5. Upgrade nodes and the upgrade grid
+6. Overriding records safely (bpatch, bskipref, refkey, load order)
+7. Technicians, texts, packing
+8. Engine limits (what configs cannot do)
+9. In-game test checklist
+10. Recipes
+11. Symptom → cause → fix
+
+---
+
+## 1. Where the data lives
+
+### Vanilla configs
+
+The configs are binary `.cfg.bin` files in `pakchunk0-Windows.pak` under `Stalker2/Content/GameLite/GameData/`.
+
+| File | Contents |
+|---|---|
+| `ItemPrototypes.cfg.bin` | armor items (records `TemplateArmor`, `Exoskeleton_*_Armor`, …) |
+| `EffectPrototypes.cfg.bin` | every effect |
+| `UpgradePrototypes.cfg.bin` | every upgrade node |
+| `ObjWeightParamsPrototypes.cfg.bin` | carry weight thresholds (`DefaultWeightParams`) |
+| `BoolProviderPrototypes.cfg.bin` / `FloatProviderPrototypes.cfg.bin` | conditions and value providers for effects |
+| `CoreVariables.cfg` (text) | global balance numbers (deflection, durability coefficient, …) |
+| `NPCPrototypes` | technicians and the upgrades they can install |
+
+DLC suits live in their own paks. For example, `HeavyExoskeleton_Varta_Armor` is in `pakchunk104` → `DLCGameData/Ultimate/ItemPrototypes.cfg.bin`. That record refkeys `Exoskeleton_Neutral_Armor` in the base game.
+
+**Reading them:** use `tools/rec.py <tools> <file.cfg.bin> <SID>...`, which prints the record as text.
+
+- `cfgbin.Bin(path).find_record(sid)` + `.entry()` dumps a record.
+- `.S` is the string table.
+- Enum values (e.g. every `EEffectType::*`) can be listed from the string table.
+
+### Mods
+
+Mod configs are text `.cfg` files inside `.pak` files.
+
+- `repak list` / `repak get` extract them. Pass **Windows** paths (`cygpath -w`) from Git Bash.
+- `tools/modgrep.py` greps the extracted tree.
+
+Before changing an armor, grep every installed mod for its SID to see who else patches it.
+
+During this rework, the only patches on exos were:
+- **OXA:** protection values.
+- **Triple Artifact Belt:** upgrade list (`AB_Slots1/2`).
+- **MergedFix:** strike ×1.4, artifact containers, sprint and servos.
+
+## 2. The armor record
+
+Fields of `TemplateArmor` (every armor inherits them) that matter for capabilities:
+
+| Field | Meaning |
+|---|---|
+| `Weight` | Item weight in kg. Counts in the inventory while worn (`IgnoreEquippedWeight = false`). |
+| `BaseDurability` | Durability points; exos 845, battle/heavy exos 1170. |
+| `Protection { Strike Radiation Burn Shock ChemicalBurn PSY Fall }` | Player protection. `ProtectionNPC` is the same block for NPCs wearing it. |
+| `EffectPrototypeSIDs` | Effects active while worn, e.g. the carry bonus composite, `ArmorConditionalEffect` (blocks sprint unless the suit has `AddSprintEffect`), `GameplayGasImmune`. |
+| `UpgradePrototypeSIDs` | Every upgrade node this suit can show. |
+| `ArtifactSlots` | Number of artifact slots. |
+| `IncreaseSpeedCoef` | 0 on every vanilla armor (unused lever, *unverified*). |
+| `bPreventFromLimping`, `bBlockHead`, `NoiseCoef`, `ArmorSoundType`, `StaggerEffectPrototypeSID` | Other per-suit switches. |
+| `SectionSettings` | Positions of the five upgrade sections on the upgrade screen picture. |
+
+Vanilla exo values (see `reference/vanilla_exo_weight_and_carry.txt`):
+
+| Suit | Weight (kg) | Built-in carry |
+|---|---|---|
+| Most exos | 10.5 | +8 to +22 |
+| Neutral exo and Ultimate Varta | 15 | +20 |
+| Heavy exos | 20 | +15 / +18 / none (the Heavy Duty exo) |
+
+## 3. Effects
+
+### Types
+
+`EEffectType` has about 160 values. The ones relevant to armor:
+
+| Area | Types |
+|---|---|
+| Protection | `ProtectionStrike`, `ProtectionBurn`, `ProtectionShock`, `ProtectionChemical`, `ProtectionRadiation`, `ProtectionPSY` |
+| Suit | `MaxDurability`, `ArmorItemWeight` (changes the suit's own weight), `ArtifactSlots`, `ArtifactSlotBlock` (radiation-protected container) |
+| Carrying | `AdditionalInventoryWeight` (raises max weight), `PenaltyLessWeight` (raises the no-penalty weight) |
+| Movement | `MovementSpeed` (the game's "Add Run" effect `MovementSpeedEffect` = 50%), `VelocityChange` (slows: bleeding, anomalies, barbed wire), `VelocityChangeNoCap` (overweight slowdowns) |
+| Stamina | `RegenStamina`, `MaxStamina`, `SPDrain` |
+| Weapon handling (worn suit applies them to all weapons) | `IdleSwayXModifier`, `IdleSwayYModifier`, `Dispersion`, `Recoil`, `AimingTime`, `AimingMovementSpeed`, `ReloadingTime` |
+| Logic | `Composite` (applies `ApplyExtraEffectPrototypeSIDs`), `Conditional` (`ConditionSID` → `TrueEffectSID` / `FalseEffectSID`), `FlagEffect` (e.g. `AddSprintEffect`) |
+
+### Values and units
+
+- `ValueMin` / `ValueMax` hold the value.
+- A trailing `%` marks a relative value: protection `15.0%`, durability `20.0%`, speed `5%`. Negative percentages are improvements for sway, spread and recoil (`IdleSwayXPos20Effect` = `-20%`, `RecoilPos20Effect` = `-20%`).
+- `ArmorItemWeight` is plain kg: vanilla `-1`.
+- Artifact carry bonuses are plain kg (`ArtifactAdditionalInventoryWeight1` = `3`), and so are the backpack mod's (`6`).
+- Vanilla exo carry bonuses are written as **`20.0%`**. This rework uses plain kg like the artifacts. *Unverified:* confirm with the inventory max-weight readout (section 9).
+
+Ready-made handling effects (reuse them, or refkey them and change the value):
+
+| Family | Existing values |
+|---|---|
+| `IdleSwayX/YPos*Effect` | 10, 15, 20 |
+| `DispersionPos*Effect` | 5, 10, 15, 20, 25, 30 |
+| `RecoilPos*Effect` | 5, 7, 10, 12, 15, 20 |
+| `MaxDispersionPos*Effect` | 10, 15, 20, 25, 30, 40, 50 |
+
+### Composites and tooltips
+
+- A `Composite`'s own `ValueMin` is only what the tooltip shows. The real work is done by its children. Vanilla "Accuracy +20%" was actually sway −15% and spread −15%.
+- Tooltip name key = `sid_effects_<LocalizationSID>_name`. `LocalizationSID = Empty` hides the line.
+
+Useful existing names:
+
+| LocalizationSID | Tooltip text |
+|---|---|
+| `armor_protectionPhysical` | Physical protection |
+| `armor_wearing` | Max durability |
+| `armor_reductionWeight` | Weight reduction |
+| `general_weight` | Weight (use it for weight *increases*, with `Positive = EBeneficial::Negative`) |
+| `increase_max_inventory_weight` | Maximum weight |
+| `Armor_carryingCapacity` | Carrying capacity increase |
+| `armor_accuracy` | Accuracy |
+| `armor_sprint` | Sprint |
+| `increase_movement_speed` | Speed increase (exists in UA and EN, unused by vanilla) |
+
+### Conditions
+
+`Conditional` effects take a `BoolProvider`. The available provider types are `And`, `Or`, `Not`, `Constant`, `FactionRelation`, `GlobalVar`, `ObjParam`, `PlayerRank`, `PlayerUnderRoof`, `TargetHasEffectBoolProvider`, `TargetInShelter`, `TargetRank`, `TargetRelation` and `TraderRegeneration*`.
+
+- `ObjParam` can only read `IsAimingOut`, `IsDetectorInHands`, `IsNightVisionEnabled` and `IsOffsetAimingEnabled`.
+- Float providers can only read `AimAlpha`, `OffsetAimAlpha` and `Wetness`, plus `PlayerVital` and `Weather`.
+
+**Nothing reads armor durability** (section 8).
+
+## 4. Weight and carrying
+
+`DefaultWeightParams` (`reference/vanilla_weight_thresholds.txt`):
+
+| Setting | Value |
+|---|---|
+| `MaxInventoryMass` | 80 |
+| `InventoryPenaltyLessWeight` | 49.99 |
+
+Penalty steps by carried weight:
+
+| From | Speed | Stamina regen | Jogging |
+|---|---|---|---|
+| 50 kg | −15% | −10% | — |
+| 60 kg | −30% | reduced | — |
+| 70 kg | −50% | reduced | blocked |
+| 80 kg | −50% | reduced | blocked |
+
+At "Overweight" (above the max), walking is blocked too.
+
+- Worn armor counts toward carried weight. A suit's real gain is its carry bonus minus its own weight.
+- **Realistic sizing used here:**
+  - Powered load carriers weigh about 24 kg before armor.
+  - Ceramic plates are about 2.5–3.5 kg each; steel plates are heavier.
+  - Lead linings are heavy.
+  - Real exos are rated for about 90 kg of payload.
+
+## 5. Upgrade nodes and the grid
+
+### Node fields
+
+| Field | Meaning |
+|---|---|
+| `Text` / `Hint` | Text keys (`sid_upgrades_<x>_name` / `_description`). |
+| `Image` / `Icon` | Pictures shown for the node. |
+| `BaseCost` | Price. Vanilla tiers are 7500 / 15000 / 30000. |
+| `IsModification` | Upgrade flag copied from vanilla nodes; servo and sprint nodes use `true`. |
+| `UpgradeTargetPart` | The column: `Barrel`, `Handguard`, `Body`, `PistolGrip`, `Stock`. |
+| `HorizontalPosition` | 0, 1 or 2 (tiers, left to right). |
+| `VerticalPosition` | `Top`, `Down` or `None` (middle). |
+| `EffectPrototypeSIDs` | What the node gives. |
+| `RequiredUpgradePrototypeSIDs` | The nodes it needs first. |
+| `BlockingUpgradePrototypeSIDs` | Nodes it locks out (either/or choices). |
+| `RequiredItemPrototypeSIDs` | Items it needs, e.g. the suit's flash drive `Blueprint_<suit>_Upgrade_N`. |
+| `ConnectionLines` | One `EConnectionLineState` per required node. |
+
+### Grid rules
+
+These rules come from the vanilla layouts (`reference/upgrade_grid_*.txt`):
+
+- A tier holds either `Top` + `Down` or a single `None`. Never all three.
+- Root nodes sit at H 0 with `ConnectionLines [None]`.
+- A node's line value follows its **own** row: `Top` node → `Down`, `Down` node → `Top`, `None` node → `Middle`. There is one entry per required node.
+- In vanilla, the `Stock` column only holds the Faust psy quest node at 0 `Top`. It is the free column for new lines.
+
+The rework's Stock column:
+
+| Position | Node |
+|---|---|
+| 0 Top | Faust |
+| 0 Down | speed I |
+| 1 Top | hand servos (requires speed I) |
+| 1 Down | speed II |
+| 2 Down | speed III |
+
+### Classifying nodes by effect
+
+Node names are not reliable. Some "durability" nodes also gave −1 kg; Backpack and pockets nodes are capacity nodes. Classify by effect types instead, as `plan_suit()` in `build_exo.py` does:
+
+| Effect types on the node | Treated as |
+|---|---|
+| `ProtectionStrike` | plate |
+| `AdditionalInventoryWeight` | capacity |
+| `MaxDurability` (no strike) | durability |
+| `RegenStamina` | stamina |
+| only `ArmorItemWeight` | weight reduction |
+| only linings | lining |
+
+Two vanilla gaps to know about:
+- Some nodes listed on suits have no record at all: `Exoskeleton_Neutral_Armor_protectionChemical_protectionTherma_Left_3_2` and `HeavyExoskeleton_Monolith_…_Left_3_2`. Skip them.
+- Several upgrades share effect records across suits. For example, Heavy Freedom uses `Exoskeleton_Svoboda_Armor_reductionWeight`. Never edit a shared vanilla effect: give the node its own effect.
+
+## 6. Overriding records safely
+
+- **Patch:** `<SID> : struct.begin {bpatch}` changes only the fields you write.
+- **Replace a whole list:** inside a bpatch, write `List : struct.begin {bskipref} [0] = … struct.end`. The list then has exactly your entries. This is used for suit `UpgradePrototypeSIDs`, item `EffectPrototypeSIDs` and node `EffectPrototypeSIDs`.
+- **New records:** `{refurl=../UpgradePrototypes.cfg;refkey=<vanilla SID>}`, `{refurl=../EffectPrototypes.cfg;refkey=…}`.
+
+**Pitfall:** inherited list entries survive an empty `{bskipref}` list in a refkey'd record. Build new upgrade nodes on a clean template with empty lists. This rework uses `Exoskeleton_Dolg_Armor_protectionRadiation_Left_1_2`, which has no requirements, items or blockers and a single effect.
+
+- **Load order:** config files are applied in name order, so `zzzz_MRG_*` wins over `zz_AB_*` and OXA.
+- Two different files may bpatch different fields of the same record; that works in game.
+- Two files that both **replace** the same list overwrite each other, and so do two files that append `[*]` to the same technician list. Keep one owner per list.
+- **Patch vs. new record:** a DLC suit is patched under its own DLC path, e.g. `DLCGameData/Ultimate/ItemPrototypes/ArmorPrototypes/…`. Upgrade and effect records it uses can live in base `GameData`.
+- **Saves:** items in a save may keep values from the build they were created with. Test with freshly generated suits.
+
+## 7. Technicians, texts, packing
+
+### Technicians
+
+- An upgrade only installs at a technician whose `Upgrades` list contains its SID.
+- OXA replaces the technician lists (1276 entries), so new SIDs are appended with `[*] : struct.begin UpgradePrototypeSID = … Enabled = true struct.end`.
+- Keep all of these appends in the single file `GameData/NPCPrototypes/zzzz_MRG_Technicians.cfg`.
+- Rule used: a technician gets a suit's new nodes if they already service any node of that suit. Banzai (`supack_technician_banzaj_0`) gets everything.
+
+### Texts
+
+- UA and EN go into the merged LocalizationDatabase chunk (`raw_bpr/chunks/b6e756fdecdd1e6000000001`) with `add_keys_exo.py`.
+- Then pack it as `zzzzzzzzzzzz_MergedFixB_P` with `retoc pack-raw`.
+- **Keep nothing else in `raw_bpr/chunks`.** A stray backup file there makes `pack-raw` fail ("expected 12 byte hex string") and leaves a 0-byte `.utoc` that would get installed.
+
+### Packing
+
+```powershell
+repak pack --version V11 --mount-point ../../../ <staging> zzzzzzzzzzzz_MergedFix_P.pak
+```
+
+The game must be closed. Vortex hardlinks `~mods`, so never edit installed mod files in place; copy new files over them.
+
+## 8. Engine limits (what configs cannot do)
+
+1. **Effects that depend on armor durability.** No `BoolProvider` / `FloatProvider` reads the worn suit's durability. The game binary has no durability-to-movement setting, only `ArmorDurabilityParamsCoef`, the HUD durability colours, `LowDurabilityThreshold` and the sell/disassembly limits. A slowdown by durability needs Blueprint logic that polls the suit and applies effects, like the backpack mod's world subsystem. That can't be authored headlessly, and the quest/GlobalVar approach failed earlier.
+2. **Per-protection-type durability decay.** Durability scales all protections together through one global `CoreVariables` value, `ArmorDurabilityParamsCoef = 0.7` (the helmet equivalent is `HelmetDurabilityParamsCoef = 0.7`). Its exact formula is *unverified*. You can make the loss stronger or weaker for every armor at once, not per type or per suit.
+3. **A fourth upgrade tier.** The grid has H 0–2 in five columns. Anything more needs fewer nodes elsewhere.
+4. **Upgrade names on existing vanilla nodes.** They use vanilla text keys shared by many suits. Renaming one renames it everywhere; use a new key instead.
+
+## 9. In-game test checklist
+
+1. **Carry units:** standard exo on, then off. The inventory max weight should read 140 with it on and 80 with it off. If it reads about 80.6, the game took the values as fractions; switch to the vanilla `NN.0%` style.
+2. **Suit weight:** the tooltip and inventory should show 30 / 65 / 55 kg. Use freshly generated suits (trader restock or a new spawn).
+3. **Upgrade screen:** the Stock column should show Faust, the speed line (0 Down → 1 Down → 2 Down) and the hand servos (1 Top). Check the Heavy Freedom/Duty layout: sprint at 0 Down.
+4. **Speed tiers:** time a fixed run with tier 0 and with tier III. If nothing changes, `MovementSpeed` is not the right type; try `VelocityChange` with the same percentages.
+5. **Weight effects:** installing a steel plate raises the suit weight by 8 or 10 kg, and carbon housings lower it.
+6. **Technicians:** a technician who serviced the suit before (e.g. Harpia, Shurup) should offer the new nodes. Check the Ultimate Heavy Varta tree.
+
+## 10. Recipes
+
+### Change suit weight or carry
+
+In `build_exo.py`, edit `SUIT_W` / `CARRY` (per group) or the `GROUP` mapping. Rerun the generator and the pack script.
+
+### Change a material's weight or effect
+
+Edit the `W_*` constants, `W_LINING`, or the branches in `plan_suit()`.
+
+For new effect values, add a `simple()` line refkeying a vanilla effect of the same type (e.g. `Exoskeleton_Neutral_Armor_wearing4` for durability).
+
+### Add a new upgrade line to every suit
+
+1. Pick free grid slots per suit (run `tools/grid.py`) and a `LAYOUT` type.
+2. Build the nodes with `node()`. It uses the clean template, sets lines from the row, and adds a cost per tier.
+3. Add the SIDs to `NEW_SIDS[suit]`. The suit lists and the technicians are then updated automatically.
+4. Add UA/EN text keys to `tools/exo_upgrade_keys.json` and run `add_keys_exo.py`.
+
+### Give another armor (non-exo) the same treatment
+
+Add it to a group in `build_exo.py`. If its list lives in another file, extend `LISTS`. Check that its first plate node is the right "steel" tier.
+
+### Give a DLC suit its own tree
+
+Clone the tree it borrows, as `cmap` does for the Ultimate Varta:
+- Remap requirements and blockers to the clones.
+- Keep the flash-drive items.
+- Write the full `UpgradePrototypeSIDs` list in the DLC path patch, including `FaustPsyResist_Quest_1_1` and `AB_Slots1/2` at the end.
+
+### Change hand-servo strength
+
+Edit the `MRG_Servo*` values and the `MRG_Panzer_HandServos` children in `build_exo.py`.
+
+## 11. Symptom → cause → fix
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| New upgrade node missing on the screen | SID not in the suit's `UpgradePrototypeSIDs` list, or two files replace the list | One file owns the list (`zzzz_MRG_SuitRework.cfg`, `zzzz_MRG_Armor.cfg` for the Panzer, the DLC path for Ultimate). |
+| "Cannot upgrade" at the technician | SID not in that technician's list | Append it in `zzzz_MRG_Technicians.cfg` (one file for all appends). |
+| New node needs old removed nodes | Inherited requirement lists from a refkey'd source | Build on the clean template. |
+| Belt or other mod's upgrade vanished from a suit | Our `{bskipref}` list replaced theirs | Include `AB_Slots1`, `AB_Slots2` (and any other mod's SIDs) at the end of our list. |
+| Texts show raw keys | Key not in the B container, or a 0-byte `.utoc` installed | Rerun `add_keys_exo.py` and pack with a clean `raw_bpr/chunks`, then check the `.utoc` size is greater than 0. |
+| Old suit keeps old weight | Value stored in the save item | Test with a newly generated suit. |
+| Carry bonus far too big or tiny | Unit mismatch (`%` vs plain kg) | See checklist item 1. |
+| Ultimate Heavy Varta changes when the Neutral exo is edited | It shares the Neutral nodes | Use its own cloned tree (this rework). |

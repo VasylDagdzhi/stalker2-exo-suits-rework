@@ -1,0 +1,75 @@
+===== BattleExoskeleton_Varta_Armor ['Weight = 10.5', 'Cost = 62500.0', 'IncreaseSpeedCoef = 0.0'] BattleExoskeleton_Varta_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Battle_Varta_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Battle_Varta_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 8.0% | ValueMax = 8.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Battle_Varta_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 8.0% | ValueMax = 8.0% | bIsPermanent = true | Duration = 0.f
+  UPG BattleExoskeleton_Varta_Armor_reductionWeight_Left_1_1 ::     BattleExoskeleton_Varta_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG BattleExoskeleton_Varta_Armor_EXOMaxDurability_Left_2_1 ::     BattleExoskeleton_Varta_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG BattleExoskeleton_Varta_Armor_carryingCapacity_Left_3_2 ::     BattleExoskeleton_Varta_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG BattleExoskeleton_Varta_Armor_EXOregenerationStamina_Left_2_1 ::     BattleExoskeleton_Varta_Armor_reductionWeight3 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG BattleExoskeleton_Varta_Armor_EXOMaxDurability_Left_2_2 ::     BattleExoskeleton_Varta_Armor_reductionWeight4 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== Exoskeleton_Dolg_Armor ['Weight = 10.5', 'Cost = 90000.0', 'IncreaseSpeedCoef = 0.0'] Exoskeleton_Dolg_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Dolg_Armor_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Dolg_Armor_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 10.0% | ValueMax = 10.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Dolg_Armor_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 10.0% | ValueMax = 10.0% | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1 ::     Exoskeleton_Dolg_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Dolg_Armor_reductionWeight_Left_2_2 ::     Exoskeleton_Dolg_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_2 ::     Exoskeleton_Dolg_Armor_reductionWeight3 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Dolg_Armor_EXOregenerationStamina_Right_1_1 ::     Exoskeleton_Dolg_Armor_reductionWeight4 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Dolg_Armor_Backpack_Right_2_1 ::     Exoskeleton_Dolg_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG Exoskeleton_Dolg_Armor_Backpack_Right_2_1 ::     Exoskeleton_Dolg_Armor_reductionWeight5 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== Exoskeleton_Mercenaries_Armor ['Weight = 10.5', 'Cost = 63000.0', 'IncreaseSpeedCoef = 0.0'] Exoskeleton_Mercenaries_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Mercenaries_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Mercenaries_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 10.0% | ValueMax = 10.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Mercenaries_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 10.0% | ValueMax = 10.0% | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Mercenaries_Armor_EXOMaxDurability_Left_1_1 ::     Exoskeleton_Mercenaries_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Mercenaries_Armor_reductionWeight_Left_2_2 ::     Exoskeleton_Mercenaries_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Mercenaries_Armor_carryingCapacity_Left_3_2 ::     Exoskeleton_Mercenaries_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+===== Exoskeleton_Monolith_Armor ['Weight = 10.5', 'Cost = 68000.0', 'IncreaseSpeedCoef = 0.0'] Exoskeleton_Monolith_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Armor_Monolith_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Armor_Monolith_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 22.0% | ValueMax = 22.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Armor_Monolith_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 22.0% | ValueMax = 22.0% | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Monolith_Armor_EXOMaxDurability_Left_1_1 ::     Exoskeleton_Monolith_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Monolith_Armor_reductionWeight_Left_2_2 ::     Exoskeleton_Monolith_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Monolith_Armor_EXOregenerationStamina_Left_3_2 ::     Exoskeleton_Monolith_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Monolith_Armor_carryingCapacity_Right_1_1 ::     Exoskeleton_Monolith_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+===== Exoskeleton_Neutral_Armor ['Weight = 15.0', 'Cost = 65500.0', 'IncreaseSpeedCoef = 0.0'] Exoskeleton_Neutral_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Neutral_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Neutral_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 20.0% | ValueMax = 20.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Neutral_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 20.0% | ValueMax = 20.0% | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Neutral_Armor_EXOMaxDurability_Left_2_1 ::     Exoskeleton_Neutral_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Neutral_Armor_reductionWeight_Left_2_2 ::     Exoskeleton_Neutral_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Neutral_Armor_carryingCapacity_Left_3_2 ::     Exoskeleton_Neutral_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG Exoskeleton_Neutral_Armor_EXOMaxDurability_Left_1_1 ::     Exoskeleton_Neutral_Armor_reductionWeight3 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Neutral_Armor_EXOregenerationStamina_Right_1_1 ::     Exoskeleton_Neutral_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== Exoskeleton_Svoboda_Armor ['Weight = 10.5', 'Cost = 95000.0', 'IncreaseSpeedCoef = 0.0'] Exoskeleton_Svoboda_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Svoboda_Armor_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Svoboda_Armor_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 22.0% | ValueMax = 22.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Svoboda_Armor_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 22.0% | ValueMax = 22.0% | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Svoboda_Armor_EXOMaxDurability_Left_2_1 ::     Exoskeleton_Svoboda_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Svoboda_Armor_reductionWeight_Left_2_2 ::     Exoskeleton_Svoboda_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Svoboda_Armor_Backpack_Left_3_2 ::     Exoskeleton_Svoboda_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG Exoskeleton_Svoboda_Armor_Backpack_Left_3_2 ::     Exoskeleton_Svoboda_Armor_reductionWeight3 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG Exoskeleton_Svoboda_Armor_EXOregenerationStamina_Right_1_1 ::     Exoskeleton_Svoboda_Armor_reductionWeight4 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== HeavyExoskeleton_Dolg_Armor ['Weight = 20.0', 'Cost = 63000.0', 'IncreaseSpeedCoef = 0.0'] HeavyExoskeleton_Dolg_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+  UPG HeavyExoskeleton_Dolg_Armor_reductionWeight_Left_2_1 ::     HeavyExoskeleton_Dolg_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_3_1 ::     HeavyExoskeleton_Dolg_Armor_reductionWeight1 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Dolg_Armor_Backpack_Left_3_2 ::     HeavyExoskeleton_Dolg_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG HeavyExoskeleton_Dolg_Armor_Backpack_Left_3_2 ::     HeavyExoskeleton_Dolg_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Dolg_Armor_EXOregenerationStamina_Left_1_1 ::     HeavyExoskeleton_Dolg_Armor_reductionWeight3 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Dolg_Armor_EXOMaxDurability_Left_2_1 ::     HeavyExoskeleton_Dolg_Armor_reductionWeight4 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== HeavyExoskeleton_Monolith_Armor ['Weight = 20.0', 'Cost = 69000.0', 'IncreaseSpeedCoef = 0.0'] HeavyExoskeleton_Monolith_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Heavy_Monolith_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Heavy_Monolith_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 18.0% | ValueMax = 18.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Heavy_Monolith_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 18.0% | ValueMax = 18.0% | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Monolith_Armor_pockets_Left_1_1 ::     HeavyExoskeleton_Monolith_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG HeavyExoskeleton_Monolith_Armor_reductionWeight_Left_2_2 ::     HeavyExoskeleton_Monolith_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Monolith_Armor_EXOregenerationStamina_Left_3_2 ::     HeavyExoskeleton_Monolith_Armor_reductionWeight1 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Monolith_Armor_EXOMaxDurability_Right_1_1 ::     HeavyExoskeleton_Monolith_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+===== HeavyExoskeleton_Svoboda_Armor ['Weight = 20.0', 'Cost = 68000.0', 'IncreaseSpeedCoef = 0.0'] HeavyExoskeleton_Svoboda_Armor : struct.begin {TemplateArmor}   (fl=1 x=307)
+ Exoskeleton_Svoboda_WeightEffect Type = EEffectType::Composite | Duration = 0.f | ValueMin = 0.f | ValueMax = 0.f | bIsPermanent = false
+     Exoskeleton_Svoboda_AdditionalInventoryWeightEffect Type = EEffectType::AdditionalInventoryWeight | ValueMin = 15.0% | ValueMax = 15.0% | bIsPermanent = true | Duration = 0.f
+     Exoskeleton_Svoboda_PenaltyLessWeightEffect Type = EEffectType::PenaltyLessWeight | ValueMin = 15.0% | ValueMax = 15.0% | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Svoboda_Armor_reductionWeight_Left_2_1 ::     Exoskeleton_Svoboda_Armor_reductionWeight Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Svoboda_Armor_carryingCapacity_Left_3_2 ::     HeavyExoskeleton_Svoboda_Armor_carryingCapacity Type = EEffectType::Composite | ValueMin = 10.0% | ValueMax = 10.0% | Duration = 0.f | bIsPermanent = false
+  UPG HeavyExoskeleton_Svoboda_Armor_EXOregenerationStamina_Right_1_1 ::     HeavyExoskeleton_Svoboda_Armor_reductionWeight1 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
+  UPG HeavyExoskeleton_Svoboda_Armor_EXOMaxDurability_Left_1_2 ::     HeavyExoskeleton_Svoboda_Armor_reductionWeight2 Type = EEffectType::ArmorItemWeight | ValueMin = -1 | ValueMax = -1 | bIsPermanent = true | Duration = 0.f
