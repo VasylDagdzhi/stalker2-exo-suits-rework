@@ -15,9 +15,7 @@ _PZ_DONE = set()
 PZ_NOBLOCK = f'{PZ}_MRG_RadContainer_5'     # defined, but no longer in the Panzer's list -> can never be installed
 # TEMPORARY (2026-11-29): clean re-test of whether ArmorItemWeight can ADD suit weight. One variant per tier-1 node; install
 # one, read the suit weight, undo (G). Aramid backer keeps the carry-limit penalty as the reference. Set WTEST = {} to end it.
-WTEST = {'EXOprotectionPhysical_Left_1_1': 'MRG_WTest_Plus8kg', 'protectionThermal_Left_1_2': 'MRG_WTest_Plus10pct'}
-simple('MRG_WTest_Plus8kg', 'Exoskeleton_Neutral_Armor_reductionWeight', '8', '   Positive = EBeneficial::Negative\n')
-simple('MRG_WTest_Plus10pct', 'Exoskeleton_Neutral_Armor_reductionWeight', '10.0%', '   Positive = EBeneficial::Negative\n')
+WTEST = {}   # test ended 2026-11-29: plain +8 added 8 kg to the suit (30 -> 38), so materials use plain kg
 
 
 def pz_set(rec, key, val):

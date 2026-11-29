@@ -394,3 +394,10 @@ re-used vanilla nodes are padded with `MRG_NoEffect` (hidden, value 0).
 
 **Open re-test (2026-11-29):** whether `ArmorItemWeight` can add weight. Temporary `WTEST` in `build_panzer.py`: Panzer
 Steel inserts = `+8` (plain), Nomex = `+10.0%`, Aramid = carry-limit penalty (reference).
+
+
+## Correction (2026-11-29): `ArmorItemWeight` is additive
+
+The earlier note that a positive `ArmorItemWeight` lowers the weight was a misreading of the engine's preview line
+(`-8.00кг` under the price, which shows every value as a reduction). In the item card the suit went 30 → 38 kg and
+the load +8 kg. Heavy materials are plain positive `ArmorItemWeight` again; the carry-limit penalty composite is gone.

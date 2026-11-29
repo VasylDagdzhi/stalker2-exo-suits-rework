@@ -54,7 +54,7 @@ Related: [ARMOR_GUIDE.md](ARMOR_GUIDE.md) (recipes, symptom table), [TECHNICIANS
 | `AdditionalInventoryWeight` | plain kg (`60`) | raises max carry. Panzer: base 80 + suit 60 = 140 | GAME (2026-11-29: 30 kg suit, 140 max, +60 bonus) |
 | `PenaltyLessWeight` | plain kg | raises the weight you carry without the slowdown | DATA |
 | `Composite` | display value only | applies `ApplyExtraEffectPrototypeSIDs`; the tooltip prints the bare number in grey, no unit | GAME |
-| `ArmorItemWeight` | plain kg, vanilla `-1` | `+8` (Steel inserts test) previews **-8.00 кг** on the suit (the weight line under the price) and is labelled red "Зменшення ваги -8" — a positive value also REDUCES. Pending: preview of a negative value (Ti frame `-2`) and of `+10%` (Nomex) | GAME (2026-11-29) / OPEN |
+| `ArmorItemWeight` | plain kg, **additive** | `+8` made the Panzer 30 → 38 kg and the load 70.8 → 78.8 (max carry unchanged); vanilla `-1` lightens. The engine's preview under the price shows `-8.00кг` and the item card a grey `(22,0 кг)` for `+8` — both treat every value as a reduction and can't be changed by config. The effect line gets our label "Вага костюма +8 кг" (`MRG_suitw_<p|m><kg>`, value hidden) | GAME (2026-11-29, user before/after screenshots) |
 | `MovementSpeedEffect` | `5%` | speed | DATA |
 | `RegenStamina` | `10%` | stamina regeneration | GAME (tooltip) |
 | protection types (Strike/Burn/Shock/Chem/Rad/PSY) | `%` of the suit's **base** value | added protection | DATA |

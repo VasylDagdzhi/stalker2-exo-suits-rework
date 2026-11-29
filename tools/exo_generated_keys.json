@@ -15,6 +15,54 @@
   "Збільшення максимальної ваги +15 кг",
   "Max carry weight +15 kg"
  ],
+ "sid_effects_MRG_suitw_p8_name": [
+  "Вага костюма +8 кг",
+  "Suit weight +8 kg"
+ ],
+ "sid_effects_MRG_suitw_m2_name": [
+  "Вага костюма -2 кг",
+  "Suit weight -2 kg"
+ ],
+ "sid_effects_MRG_suitw_m3_name": [
+  "Вага костюма -3 кг",
+  "Suit weight -3 kg"
+ ],
+ "sid_effects_MRG_suitw_p4_name": [
+  "Вага костюма +4 кг",
+  "Suit weight +4 kg"
+ ],
+ "sid_effects_MRG_suitw_p0_5_name": [
+  "Вага костюма +0,5 кг",
+  "Suit weight +0,5 kg"
+ ],
+ "sid_effects_MRG_suitw_p1_name": [
+  "Вага костюма +1 кг",
+  "Suit weight +1 kg"
+ ],
+ "sid_effects_MRG_suitw_p1_5_name": [
+  "Вага костюма +1,5 кг",
+  "Suit weight +1,5 kg"
+ ],
+ "sid_effects_MRG_suitw_p3_name": [
+  "Вага костюма +3 кг",
+  "Suit weight +3 kg"
+ ],
+ "sid_effects_MRG_suitw_p2_name": [
+  "Вага костюма +2 кг",
+  "Suit weight +2 kg"
+ ],
+ "sid_effects_MRG_suitw_m4_name": [
+  "Вага костюма -4 кг",
+  "Suit weight -4 kg"
+ ],
+ "sid_effects_MRG_suitw_p10_name": [
+  "Вага костюма +10 кг",
+  "Suit weight +10 kg"
+ ],
+ "sid_effects_MRG_suitw_p5_name": [
+  "Вага костюма +5 кг",
+  "Suit weight +5 kg"
+ ],
  "sid_upgrades_MRG_Pz_EXOprotectionPhysical_Left_1_1_name": [
   "Сталеві вставки",
   "Steel inserts"
@@ -118,6 +166,10 @@
  "sid_upgrades_MRG_Pz_protectionThermal_protectionChemica_Left_3_1_description": [
   "Військова композитна оболонка проти вогню і хімії.",
   "Military fire-and-chemical composite outer shell."
+ ],
+ "sid_effects_MRG_suitw_p2_5_name": [
+  "Вага костюма +2,5 кг",
+  "Suit weight +2,5 kg"
  ],
  "sid_upgrades_MRG_Pz_MRG_Rebreather_name": [
   "Ребризер",
