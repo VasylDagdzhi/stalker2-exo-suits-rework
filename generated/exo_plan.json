@@ -1,0 +1,5234 @@
+{
+ "Exoskeleton_Neutral_Armor": {
+  "class": "std",
+  "label": "Exoskeleton (Loners)",
+  "base": {
+   "Strike": 4.55,
+   "Fire": 23,
+   "Electro": 32.5,
+   "Chem": 32.5,
+   "Rad": 60,
+   "Psy": 50
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+18%",
+     "Dur+20%"
+    ],
+    "kg": 8,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_1_1",
+    "vanilla_was": [
+     "Strike+15%",
+     "Dur+20%",
+     "+8kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+6%",
+     "Fire+7%"
+    ],
+    "kg": 1.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+18%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -2,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_1_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-2kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+55%",
+     "Dur+10%"
+    ],
+    "kg": 4,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+4kg"
+    ],
+    "blueprint": [],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -3,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+49%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_1",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+44%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+40%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_2",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+99%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+55%",
+     "Rad+5%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+80%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+71%",
+     "Chem+11%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionTherma_Left_3_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "Fire+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+44%",
+     "Rad+20%"
+    ],
+    "kg": 2.5,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+40%",
+     "Chem+11%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Right_1_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+10%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+10%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_2_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+5%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -2,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "EXOMaxDurability_Left_2_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-2kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+30%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_1",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 8.96,
+   "Fire": 74.98,
+   "Electro": 84.5,
+   "Chem": 86.12,
+   "Rad": 84.0,
+   "Psy": 65.0
+  },
+  "dropped": [
+   [
+    "PSY_Left_2_3",
+    [
+     "Psy+5%"
+    ]
+   ]
+  ]
+ },
+ "Exoskeleton_Mercenaries_Armor": {
+  "class": "std",
+  "label": "Mercenary exoskeleton",
+  "base": {
+   "Strike": 5.6,
+   "Fire": 30.5,
+   "Electro": 30.5,
+   "Chem": 34.5,
+   "Rad": 60,
+   "Psy": 20
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+15%",
+     "Dur+20%"
+    ],
+    "kg": 8,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_2_1",
+    "vanilla_was": [
+     "Strike+10%",
+     "Dur+20%",
+     "+8kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+5%",
+     "Fire+5%"
+    ],
+    "kg": 1.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+15%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -2,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_1_1",
+    "vanilla_was": [
+     "Dur+25%",
+     "-2kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+45%",
+     "Dur+10%"
+    ],
+    "kg": 4,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+4kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -3,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+37%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_2",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+42%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_1_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+43%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_1",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+75%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+52%",
+     "Rad+5%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+85%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+53%",
+     "Chem+10%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionThermal_protectionChemica_Left_3_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+42%",
+     "Rad+20%"
+    ],
+    "kg": 2.5,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+43%",
+     "Chem+10%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_2",
+    "vanilla_was": [
+     "Chem+20%",
+     "Electro+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+10%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_1_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [
+     "3"
+    ],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+5%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_1",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -2,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+75%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_2_2",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "4"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 82.35,
+   "Electro": 82.66,
+   "Chem": 88.32,
+   "Rad": 84.0,
+   "Psy": 35.0
+  },
+  "dropped": []
+ },
+ "Exoskeleton_Svoboda_Armor": {
+  "class": "std",
+  "label": "Freedom exoskeleton",
+  "base": {
+   "Strike": 5.6,
+   "Fire": 36,
+   "Electro": 36,
+   "Chem": 32.5,
+   "Rad": 80,
+   "Psy": 40
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+15%",
+     "Dur+20%"
+    ],
+    "kg": 8,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_1_1",
+    "vanilla_was": [
+     "Strike+10%",
+     "Dur+20%",
+     "+8kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+5%",
+     "Fire+5%"
+    ],
+    "kg": 1.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+15%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -2,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_2_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-2kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+45%",
+     "Dur+10%"
+    ],
+    "kg": 4,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+4kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -3,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+32%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_1_2",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+44%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_2_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+36%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_1_1",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+63%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+55%",
+     "Rad+4%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+72%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+45%",
+     "Chem+11%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionThermal_protectionChemica_Left_3_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+44%",
+     "Rad+15%"
+    ],
+    "kg": 2.5,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+36%",
+     "Chem+11%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_2",
+    "vanilla_was": [
+     "Electro+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Right_1_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+8%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+5%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "Backpack_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_2_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+4%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_2",
+    "vanilla_was": [
+     "Rad+5%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -2,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+38%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_2",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "4"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 88.2,
+   "Electro": 87.84,
+   "Chem": 86.12,
+   "Rad": 85,
+   "Psy": 55.2
+  },
+  "dropped": [
+   [
+    "PSY_Left_2_3",
+    [
+     "Psy+10%"
+    ]
+   ],
+   [
+    "protectionRadiation_Left_3_1",
+    [
+     "Rad+5%",
+     "+2kg"
+    ]
+   ]
+  ]
+ },
+ "Exoskeleton_Monolith_Armor": {
+  "class": "std",
+  "label": "Monolith exoskeleton",
+  "base": {
+   "Strike": 5.6,
+   "Fire": 39,
+   "Electro": 39,
+   "Chem": 39,
+   "Rad": 80,
+   "Psy": 40
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+15%",
+     "Dur+20%"
+    ],
+    "kg": 8,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_2_1",
+    "vanilla_was": [
+     "Strike+10%",
+     "Dur+20%",
+     "+8kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+5%",
+     "Fire+4%"
+    ],
+    "kg": 1.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+15%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -2,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_1_1",
+    "vanilla_was": [
+     "Dur+15%",
+     "-2kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+45%",
+     "Dur+10%"
+    ],
+    "kg": 4,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+4kg"
+    ],
+    "blueprint": [],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -3,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+29%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+37%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_1_1",
+    "vanilla_was": [
+     "Chem+20%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+33%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_2",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+58%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+46%",
+     "Rad+4%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+67%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+42%",
+     "Chem+9%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionThermal_protectionChemica_Left_3_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+37%",
+     "Rad+15%"
+    ],
+    "kg": 2.5,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+33%",
+     "Chem+9%"
+    ],
+    "kg": 1.5,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_2",
+    "vanilla_was": [
+     "Electro+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Left_3_2",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+8%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Right_1_1",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_2_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+4%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_1",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -2,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+38%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_1",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 90,
+   "Electro": 90,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 55.2
+  },
+  "dropped": [
+   [
+    "PSY_Left_2_2",
+    [
+     "Psy+10%"
+    ]
+   ]
+  ]
+ },
+ "BattleExoskeleton_Varta_Armor": {
+  "class": "battle",
+  "label": "Varta battle exoskeleton",
+  "base": {
+   "Strike": 5.6,
+   "Fire": 34,
+   "Electro": 34,
+   "Chem": 34.5,
+   "Rad": 70,
+   "Psy": 30
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+19%",
+     "Dur+20%"
+    ],
+    "kg": 10,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_2_2",
+    "vanilla_was": [
+     "Strike+10%",
+     "Dur+20%",
+     "+10kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+6%",
+     "Fire+6%"
+    ],
+    "kg": 2,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+19%",
+     "Dur+10%"
+    ],
+    "kg": 6,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -3,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_2_1",
+    "vanilla_was": [
+     "Dur+15%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+56%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+5kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -4,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_1_1",
+    "vanilla_was": [
+     "-4kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+42%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_2",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+52%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_2_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+48%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_1_1",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+84%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+65%",
+     "Rad+5%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+96%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+60%",
+     "Chem+13%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+52%",
+     "Rad+21%"
+    ],
+    "kg": 3,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+48%",
+     "Chem+13%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_1",
+    "vanilla_was": [
+     "Electro+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Left_2_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+11%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Right_1_1",
+    "vanilla_was": [
+     "Rad+15%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Left_1_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+5%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Right_2_1",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -3,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "EXOMaxDurability_Left_2_2",
+    "vanilla_was": [
+     "Dur+15%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+62%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 90,
+   "Electro": 90,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 48.6
+  },
+  "dropped": [
+   [
+    "protectionThermal_Left_3_2",
+    [
+     "Fire+20%",
+     "+0.5kg"
+    ]
+   ],
+   [
+    "accuracy_Left_3_1",
+    [
+     "Sway-30%",
+     "Spread-10%",
+     "Recoil-25%"
+    ]
+   ]
+  ]
+ },
+ "HeavyExoskeleton_Svoboda_Armor": {
+  "class": "heavy",
+  "label": "Heavy Freedom exoskeleton",
+  "base": {
+   "Strike": 4.9,
+   "Fire": 29,
+   "Electro": 36,
+   "Chem": 29,
+   "Rad": 70,
+   "Psy": 40
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+21%",
+     "Dur+20%"
+    ],
+    "kg": 10,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_1_1",
+    "vanilla_was": [
+     "Strike+15%",
+     "Dur+20%",
+     "+10kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+7%",
+     "Fire+7%"
+    ],
+    "kg": 2,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+21%",
+     "Dur+10%"
+    ],
+    "kg": 6,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -3,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_1_2",
+    "vanilla_was": [
+     "Dur+15%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+64%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+5kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -4,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_1",
+    "vanilla_was": [
+     "-4kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+49%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_1_2",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+62%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+45%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_1_1",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+98%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+78%",
+     "Rad+5%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+90%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+70%",
+     "Chem+16%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionThermal_protectionChemica_Left_2_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "Chem+15%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+62%",
+     "Rad+21%"
+    ],
+    "kg": 3,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+45%",
+     "Chem+16%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_1",
+    "vanilla_was": [
+     "Electro+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Right_1_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+11%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_1",
+    "vanilla_was": [
+     "Rad+5%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+5%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_3_2",
+    "vanilla_was": [
+     "Rad+5%",
+     "+2kg"
+    ],
+    "blueprint": [
+     "3"
+    ],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -3,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+47%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_1",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 90,
+   "Electro": 90,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 58.8
+  },
+  "dropped": [
+   [
+    "PSY_Left_2_2",
+    [
+     "Psy+10%"
+    ]
+   ]
+  ]
+ },
+ "HeavyExoskeleton_Dolg_Armor": {
+  "class": "heavy",
+  "label": "Heavy Duty exoskeleton",
+  "base": {
+   "Strike": 5.25,
+   "Fire": 25,
+   "Electro": 22,
+   "Chem": 23,
+   "Rad": 60,
+   "Psy": 20
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+20%",
+     "Dur+20%"
+    ],
+    "kg": 10,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_1_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+20%",
+     "+10kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+7%",
+     "Fire+8%"
+    ],
+    "kg": 2,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+20%",
+     "Dur+10%"
+    ],
+    "kg": 6,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -3,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_2_1",
+    "vanilla_was": [
+     "Dur+15%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+60%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -4,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_1",
+    "vanilla_was": [
+     "-4kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+57%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_1_2",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+78%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_1_1",
+    "vanilla_was": [
+     "Chem+20%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+74%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_1",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+114%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+98%",
+     "Rad+6%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+148%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+81%",
+     "Chem+20%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionThermal_protectionChemica_Left_3_1",
+    "vanilla_was": [
+     "Fire+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+78%",
+     "Rad+25%"
+    ],
+    "kg": 3,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+74%",
+     "Chem+20%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_2",
+    "vanilla_was": [
+     "Electro+20%",
+     "Chem+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Left_1_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+12%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "Backpack_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+6%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -3,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "EXOMaxDurability_Left_3_1",
+    "vanilla_was": [
+     "Dur+15%",
+     "-3kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+94%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_2",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "3"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 90,
+   "Electro": 87.12,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 38.8
+  },
+  "dropped": []
+ },
+ "HeavyExoskeleton_Monolith_Armor": {
+  "class": "heavy",
+  "label": "Heavy Monolith exoskeleton",
+  "base": {
+   "Strike": 5.25,
+   "Fire": 26,
+   "Electro": 36,
+   "Chem": 26,
+   "Rad": 80,
+   "Psy": 20
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+20%",
+     "Dur+20%"
+    ],
+    "kg": 10,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_2_1",
+    "vanilla_was": [
+     "Strike+10%",
+     "Dur+20%",
+     "+10kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+7%",
+     "Fire+8%"
+    ],
+    "kg": 2,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+20%",
+     "Dur+10%"
+    ],
+    "kg": 6,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -3,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Right_1_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+60%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+5kg"
+    ],
+    "blueprint": [],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -4,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-4kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+55%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_1",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+69%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionChemical_Left_1_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+45%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_2",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+109%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+87%",
+     "Rad+5%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+90%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+78%",
+     "Chem+17%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionTherma_Left_3_1",
+    "vanilla_was": [
+     "Chem+20%",
+     "Fire+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+69%",
+     "Rad+19%"
+    ],
+    "kg": 3,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+45%",
+     "Chem+17%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionElectrical_Left_3_2",
+    "vanilla_was": [
+     "Chem+20%",
+     "Electro+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Left_3_2",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+9%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "pockets_Left_1_1",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_2_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+5%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_1",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -3,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+94%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_1",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 90,
+   "Electro": 90,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 38.8
+  },
+  "dropped": [
+   [
+    "accuracy_Right_3_1",
+    [
+     "Sway-30%",
+     "Spread-10%",
+     "Recoil-25%"
+    ]
+   ],
+   [
+    "PSY_Left_2_2",
+    [
+     "Psy+10%"
+    ]
+   ]
+  ]
+ },
+ "HeavyExoskeleton_Varta_Armor": {
+  "class": "heavy",
+  "label": "«Штурм» ПСЗ-21W (Ultimate)",
+  "base": {
+   "Strike": 4.55,
+   "Fire": 23,
+   "Electro": 32.5,
+   "Chem": 32.5,
+   "Rad": 60,
+   "Psy": 50
+  },
+  "rows": [
+   {
+    "role": "EXOprotectionPhysical_Left_1_1",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Top",
+    "label": "Steel inserts",
+    "gives": [
+     "Strike+23%",
+     "Dur+20%"
+    ],
+    "kg": 10,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOprotectionPhysical_Left_1_1",
+    "vanilla_was": [
+     "Strike+15%",
+     "Dur+20%",
+     "+10kg"
+    ],
+    "blueprint": [],
+    "why": "Front and back steel plates (NIJ level III class: stop 7.62x51 FMJ rifle rounds). Cheap and heavy."
+   },
+   {
+    "role": "MRG_Aramid",
+    "part": "Barrel",
+    "tier": 1,
+    "row": "Down",
+    "label": "Aramid backer",
+    "gives": [
+     "Strike+8%",
+     "Fire+9%"
+    ],
+    "kg": 2,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Kevlar soft armour behind the plates (level IIIA class: stops pistol rounds and fragments, catches plate spall). Aramid chars instead of burning."
+   },
+   {
+    "role": "MRG_SidePlates",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Top",
+    "label": "Side plates",
+    "gives": [
+     "Strike+23%",
+     "Dur+10%"
+    ],
+    "kg": 6,
+    "needs": [
+     "EXOprotectionPhysical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Side, shoulder and groin plates on the same carrier: hits that miss the front plate are covered too."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_1",
+    "part": "Barrel",
+    "tier": 2,
+    "row": "Down",
+    "label": "Titanium frame",
+    "gives": [
+     "Dur+20%"
+    ],
+    "kg": -3,
+    "needs": [
+     "MRG_Aramid"
+    ],
+    "fd_panzer": null,
+    "vanilla": "EXOMaxDurability_Left_1_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium plate carrier and mounts instead of steel: stronger and lighter."
+   },
+   {
+    "role": "EXOprotectionPhysical_Left_3_1",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ceramic face",
+    "gives": [
+     "Strike+69%",
+     "Dur+10%"
+    ],
+    "kg": 5,
+    "needs": [
+     "MRG_SidePlates"
+    ],
+    "fd_panzer": 1,
+    "vanilla": "EXOprotectionPhysical_Left_3_1",
+    "vanilla_was": [
+     "Strike+20%",
+     "Dur+10%",
+     "+5kg"
+    ],
+    "blueprint": [],
+    "why": "Boron-carbide strike face (NIJ level IV class: stops .30-06 M2 armour-piercing). With it the Panzer reaches the strike cap: rifle rounds, AP included, stop at the plate."
+   },
+   {
+    "role": "reductionWeight_Left_2_2",
+    "part": "Barrel",
+    "tier": 3,
+    "row": "Down",
+    "label": "Carbon housings",
+    "gives": [],
+    "kg": -4,
+    "needs": [
+     "EXOMaxDurability_Left_2_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "reductionWeight_Left_2_2",
+    "vanilla_was": [
+     "-4kg"
+    ],
+    "blueprint": [],
+    "why": "Carbon-fibre covers for actuators and frame. Pure weight saving."
+   },
+   {
+    "role": "protectionThermal_Left_1_2",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Top",
+    "label": "Nomex layer",
+    "gives": [
+     "Fire+62%"
+    ],
+    "kg": 0.5,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionThermal_Left_2_1",
+    "vanilla_was": [
+     "Fire+15%",
+     "+0.5kg"
+    ],
+    "blueprint": [],
+    "why": "Flame-resistant aramid outer fabric, rated to keep the wearer alive through a few seconds of flash fire."
+   },
+   {
+    "role": "MRG_Membrane",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "None",
+    "label": "Butyl membrane",
+    "gives": [
+     "Chem+55%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Butyl-rubber barrier, the material of chemical-warfare gloves and boots. Acids and toxic liquids stop here."
+   },
+   {
+    "role": "protectionElectrical_Left_1_1",
+    "part": "Handguard",
+    "tier": 1,
+    "row": "Down",
+    "label": "Dielectric liner",
+    "gives": [
+     "Electro+50%"
+    ],
+    "kg": 1,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionElectrical_Left_2_2",
+    "vanilla_was": [
+     "Electro+15%",
+     "+1kg"
+    ],
+    "blueprint": [],
+    "why": "Insulating rubber liner like linemen class 0-4 gear (rated up to 36 kV)."
+   },
+   {
+    "role": "MRG_HeatCoat",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Top",
+    "label": "Heat coating",
+    "gives": [
+     "Fire+124%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "protectionThermal_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Aluminised proximity coating, as on airport crash-rescue suits: reflects most radiant heat. A life-saver next to a fire anomaly."
+   },
+   {
+    "role": "MRG_Seals",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "None",
+    "label": "Sealed joints",
+    "gives": [
+     "Chem+69%",
+     "Rad+6%"
+    ],
+    "kg": 0.5,
+    "needs": [
+     "MRG_Membrane"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Gasketed neck, wrist and boot cuffs and gas-tight zips: vapour-tight like a level A hazmat suit. Also keeps radioactive dust out."
+   },
+   {
+    "role": "MRG_Faraday",
+    "part": "Handguard",
+    "tier": 2,
+    "row": "Down",
+    "label": "Faraday mesh",
+    "gives": [
+     "Electro+100%"
+    ],
+    "kg": 1,
+    "needs": [
+     "protectionElectrical_Left_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive suit that routes current around the body: linemen wear these to touch live 765 kV lines bare-handed. A life-saver in an electro anomaly."
+   },
+   {
+    "role": "protectionThermal_protectionChemica_Left_3_1",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Top",
+    "label": "Fire + Chem",
+    "gives": [
+     "Fire+88%",
+     "Chem+14%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_HeatCoat"
+    ],
+    "fd_panzer": 2,
+    "vanilla": "protectionChemical_protectionTherma_Left_3_1",
+    "vanilla_was": [
+     "Chem+15%",
+     "Fire+20%",
+     "+1.5kg"
+    ],
+    "blueprint": [
+     "1"
+    ],
+    "why": "Military fire-and-chemical composite outer shell."
+   },
+   {
+    "role": "MRG_Rebreather",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "None",
+    "label": "Rebreather",
+    "gives": [
+     "Chem+55%",
+     "Rad+25%"
+    ],
+    "kg": 3,
+    "needs": [
+     "MRG_Seals"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Closed-circuit breathing set: no outside air at all. Breathing in radioactive dust is the main radiation danger in a fallout zone, so this does more than any lead layer."
+   },
+   {
+    "role": "protectionChemical_protectionElectrical_Left_3_2",
+    "part": "Handguard",
+    "tier": 3,
+    "row": "Down",
+    "label": "Electro + Chem",
+    "gives": [
+     "Electro+50%",
+     "Chem+14%"
+    ],
+    "kg": 2,
+    "needs": [
+     "MRG_Faraday"
+    ],
+    "fd_panzer": 2,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Conductive chemical-barrier composite."
+   },
+   {
+    "role": "EXOregenerationStamina_Right_1_1",
+    "part": "Body",
+    "tier": 1,
+    "row": "Top",
+    "label": "Power cell",
+    "gives": [
+     "Stam+10%",
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "EXOregenerationStamina_Right_1_1",
+    "vanilla_was": [
+     "Stam+5%"
+    ],
+    "blueprint": [],
+    "why": "Bigger battery and tuned servo controller: the actuators take more of the effort and more of the load."
+   },
+   {
+    "role": "protectionRadiation_Left_1_2",
+    "part": "Body",
+    "tier": 1,
+    "row": "Down",
+    "label": "Rad shield I",
+    "gives": [
+     "Rad+12%"
+    ],
+    "kg": 3,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_1_2",
+    "vanilla_was": [
+     "Rad+10%",
+     "+3kg"
+    ],
+    "blueprint": [],
+    "why": "Lead-polymer shield over pelvis and torso, protecting the bone marrow (like StemRad belts). Wearable lead stops little hard gamma, so the value is modest."
+   },
+   {
+    "role": "Backpack_Right_2_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "Top",
+    "label": "Back frame",
+    "gives": [
+     "Cap+25kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "carryingCapacity_Left_3_2",
+    "vanilla_was": [
+     "Cap+15kg"
+    ],
+    "blueprint": [],
+    "why": "Load-bearing frame on the back actuators: the suit carries the pack to the ground through its own legs."
+   },
+   {
+    "role": "AddRunEffect_Right_3_1",
+    "part": "Body",
+    "tier": 2,
+    "row": "None",
+    "label": "Sprint drive",
+    "gives": [
+     "Sprint"
+    ],
+    "kg": 0,
+    "needs": [
+     "EXOregenerationStamina_Right_1_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": "AddRunEffect_Right_2_1",
+    "vanilla_was": [
+     "Sprint"
+    ],
+    "blueprint": [],
+    "why": "High-output mode of the power cell: allows sprinting in the suit."
+   },
+   {
+    "role": "protectionRadiation_Left_2_2",
+    "part": "Body",
+    "tier": 2,
+    "row": "Down",
+    "label": "Rad shield II",
+    "gives": [
+     "Rad+6%"
+    ],
+    "kg": 2,
+    "needs": [
+     "protectionRadiation_Left_1_2"
+    ],
+    "fd_panzer": null,
+    "vanilla": "protectionRadiation_Left_2_2",
+    "vanilla_was": [
+     "Rad+15%",
+     "+2kg"
+    ],
+    "blueprint": [],
+    "why": "Shield extended to thighs and upper arms. Small gain for the weight, as in reality."
+   },
+   {
+    "role": "EXOMaxDurability_Left_2_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Top",
+    "label": "Ti skeleton",
+    "gives": [
+     "Dur+20%",
+     "Cap+15kg"
+    ],
+    "kg": -3,
+    "needs": [
+     "Backpack_Right_2_1"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "EXOMaxDurability_Left_2_1",
+    "vanilla_was": [
+     "Dur+20%",
+     "-3kg"
+    ],
+    "blueprint": [],
+    "why": "Titanium spine and joints: a stronger frame lets the actuators run at higher load."
+   },
+   {
+    "role": "MRG_HeavyDrives",
+    "part": "Body",
+    "tier": 3,
+    "row": "None",
+    "label": "Heavy drives",
+    "gives": [
+     "Cap+20kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "AddRunEffect_Right_3_1"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "High-torque hip and knee drives. Real powered exoskeletons (Sarcos Guardian XO) are rated for about 90 kg of payload."
+   },
+   {
+    "role": "PSY_Left_3_2",
+    "part": "Body",
+    "tier": 3,
+    "row": "Down",
+    "label": "Psy damper",
+    "gives": [
+     "Psy+38%"
+    ],
+    "kg": 0,
+    "needs": [
+     "protectionRadiation_Left_2_2"
+    ],
+    "fd_panzer": 3,
+    "vanilla": "PSY_Left_3_1",
+    "vanilla_was": [
+     "Psy+10%"
+    ],
+    "blueprint": [
+     "2"
+    ],
+    "why": "Psi-field damper in the collar unit (Zone technology, no real equivalent)."
+   },
+   {
+    "role": "MRG_HipPack",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Top",
+    "label": "Hip power pack",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Second battery on the belt feeding the leg actuators."
+   },
+   {
+    "role": "MRG_Hemostatic",
+    "part": "PistolGrip",
+    "tier": 1,
+    "row": "Down",
+    "label": "Hemostatic liner",
+    "gives": [
+     "Bleed-1"
+    ],
+    "kg": 0,
+    "needs": [],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Inner layer with kaolin hemostatic gauze (QuikClot type) under the plates: bleeding stops faster."
+   },
+   {
+    "role": "MRG_HipActuators",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Top",
+    "label": "Hip actuators",
+    "gives": [
+     "Cap+10kg"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_HipPack"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Powered hip joints that take the belt load off the wearer."
+   },
+   {
+    "role": "MRG_AutoInjector",
+    "part": "PistolGrip",
+    "tier": 2,
+    "row": "Down",
+    "label": "Auto-injector",
+    "gives": [
+     "Health regen"
+    ],
+    "kg": 0,
+    "needs": [
+     "MRG_Hemostatic"
+    ],
+    "fd_panzer": null,
+    "vanilla": null,
+    "vanilla_was": null,
+    "blueprint": [],
+    "why": "Military-style auto-injector with painkiller and coagulant, fired by the suit when it senses a wound: slow health regeneration."
+   }
+  ],
+  "totals": {
+   "Strike": 10,
+   "Fire": 88.09,
+   "Electro": 90,
+   "Chem": 90,
+   "Rad": 85,
+   "Psy": 69.0
+  },
+  "dropped": [
+   [
+    "PSY_Left_2_3",
+    [
+     "Psy+5%"
+    ]
+   ]
+  ]
+ }
+}
